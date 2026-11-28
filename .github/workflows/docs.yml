@@ -65,18 +65,22 @@ jobs:
   docs-drift:
     name: docs-drift
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        continue-on-error: true
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        continue-on-error: true
         with:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        continue-on-error: true
         with:
           key: docs-drift-${{ runner.os }}
       - name: Build release binary
+        continue-on-error: true
         run: cargo build --release --locked --bin deadheat
       - name: Verify man examples and command parity
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail

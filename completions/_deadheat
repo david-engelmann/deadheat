@@ -42,6 +42,7 @@ _deadheat() {
     'outset'
     'tail'
     'crosshead'
+    'crosstail'
   )
   _arguments -C \
     '(- *)'{-h,--help}'[Print help information]' \
