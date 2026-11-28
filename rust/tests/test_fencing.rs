@@ -21,6 +21,7 @@ use deadheat::clusters::cluster_report;
 use deadheat::comebacks::comeback_report;
 use deadheat::crosshead::crosshead_report;
 use deadheat::crossings::crossings_report;
+use deadheat::crosstail::crosstail_report;
 use deadheat::deadlocks::deadlock_report;
 use deadheat::depths::depths_report;
 use deadheat::distances::distance_report;
@@ -2132,5 +2133,47 @@ fn the_crosshead_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-crosshead.txt"))
         .expect("the crosshead golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_crosstail_report_fences_its_fields() {
+    // The Round 40 enrolment. The crosstail report
+    // of the championship example standing whole at
+    // its two lines, the header and the closing, no
+    // section standing for either series, both series
+    // standing reign longer, its lines carrying no
+    // field a break can forge, the report standing as
+    // its golden stands. It falls under HH-5 alone,
+    // the classes standing exchanged there and both
+    // series drawing sections and the lines parting.
+    // It stands under HH-1 and HH-4, the longest and
+    // last spells standing at nought there, under
+    // HH-2 and HH-3, the longest and first reigns
+    // standing above the first spells of none there,
+    // under HH-6, the sections standing for the
+    // matched series and this championship carrying
+    // none, under HH-7, the closing runs leaving both
+    // series reign longer there, and under HH-8, the
+    // last stands of one and none leaving both
+    // series reign longer there. It fails on
+    // the pre round tree by compile absence, the crosstail
+    // module standing absent there.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = crosstail_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "crosstail",
+            "crosstail, 2 series, 2 reign longer, 0 spell longer, 0 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-crosstail.txt"))
+        .expect("the crosstail golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
