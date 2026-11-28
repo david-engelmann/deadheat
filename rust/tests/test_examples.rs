@@ -4402,3 +4402,132 @@ fn every_enrolled_crosshead_golden_matches_the_library_report() {
         assert_eq!(rendered, golden, "{stem}");
     }
 }
+
+#[test]
+fn the_survey_championship_matches_its_crosstail_golden() {
+    // The Round 40 enrolment. The survey championship
+    // under the crosstail command standing byte for
+    // byte as its crosstail golden stands, at the
+    // closing DH-79's examples entry states, the
+    // command surface and the library surface both
+    // asserted over the same file. It falls under
+    // HH-2, HH-5, HH-6, HH-7, and HH-8, the survey fields
+    // moving under each, and stands under HH-1,
+    // HH-3, and HH-4, the survey render
+    // standing as before under each.
+    let source = examples().join("survey-championship.json");
+    let out = run_ok(&["crosstail", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("survey-championship-crosstail.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("crosstail, 6 series, 4 reign longer, 0 spell longer, 2 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("survey-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::crosstail::crosstail_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_league_championship_matches_its_crosstail_golden() {
+    // The Round 40 enrolment. The league championship
+    // under the crosstail command standing byte for
+    // byte as its crosstail golden stands, at the
+    // closing DH-79's examples entry states, the
+    // command surface and the library surface both
+    // asserted over the same file. It falls under
+    // HH-3, HH-4, HH-5, HH-6, HH-7, and HH-8, the league fields
+    // moving under each, and stands under HH-1
+    // and HH-2, the league render standing as
+    // before under each.
+    let source = examples().join("league-championship.json");
+    let out = run_ok(&["crosstail", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("league-championship-crosstail.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("crosstail, 10 series, 7 reign longer, 1 spell longer, 2 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("league-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::crosstail::crosstail_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn every_enrolled_crosstail_golden_matches_the_library_report() {
+    // The Round 40 enrolment. The golden census pin
+    // of the crosstail reading, standing over the
+    // thirty one enrolled championships, each
+    // crosstail golden standing byte for byte as the
+    // library report over its championship renders,
+    // and the count of crosstail goldens in the
+    // examples directory standing at thirty one.
+    // It falls under every variant of the family,
+    // each variant moving at least one enrolled
+    // championship's report.
+    let stems = [
+        "championship",
+        "survey-championship",
+        "league-championship",
+        "constructed-closing",
+        "constructed-cluster",
+        "constructed-comeback",
+        "constructed-crossings",
+        "constructed-deadlock",
+        "constructed-depths",
+        "constructed-distance",
+        "constructed-laststand",
+        "constructed-lead",
+        "constructed-opening",
+        "constructed-peak",
+        "constructed-place",
+        "constructed-rally",
+        "constructed-recovery",
+        "constructed-reigns",
+        "constructed-spells",
+        "constructed-streak",
+        "constructed-tenure",
+        "constructed-turns",
+        "constructed-firststand",
+        "constructed-firststrike",
+        "constructed-firstreign",
+        "constructed-lastreign",
+        "constructed-leadchanges",
+        "constructed-outset",
+        "constructed-tail",
+        "constructed-crosshead",
+        "constructed-crosstail",
+    ];
+    let mut count = 0;
+    for entry in std::fs::read_dir(examples()).expect("the examples directory") {
+        let name = entry
+            .expect("an entry")
+            .file_name()
+            .to_string_lossy()
+            .into_owned();
+        if name.ends_with("-crosstail.txt") {
+            count += 1;
+        }
+    }
+    assert_eq!(count, 31);
+    for stem in stems {
+        let (championship, defects) = deadheat::championship::load_championship_file(
+            &examples().join(format!("{stem}.json")),
+        );
+        assert_eq!(defects, Vec::<String>::new(), "{stem}");
+        let rendered =
+            deadheat::crosstail::crosstail_report(&championship.expect("a championship"))
+                .join("\n")
+                + "\n";
+        let golden = read_text(&examples().join(format!("{stem}-crosstail.txt")));
+        assert_eq!(rendered, golden, "{stem}");
+    }
+}

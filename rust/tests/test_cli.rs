@@ -714,7 +714,7 @@ sys.exit(1 if failed else 0)
 }
 
 #[test]
-fn the_depths_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_depths_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 23 enrolment, its brace list restated at the Round 25
     // enrolment as the charged mechanical consequence of the spells command
     // joining the list and restated again at the Round 26 enrolment as the
@@ -740,14 +740,16 @@ fn the_depths_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     // the Round 38 enrolment as the charged mechanical consequence of the
     // tail command joining it and restated again at the Round 39 enrolment
     // as the charged mechanical consequence of the crosshead command
-    // joining it. The top level help names all thirty eight commands in
-    // their standing order with depths standing after tenure and crosshead
-    // last after tail, and the subcommand list carries the depths line with
-    // its own text.
+    // joining it and restated again at the Round 40 enrolment as the
+    // charged mechanical consequence of the crosstail command joining it.
+    // The top level help names all thirty nine commands in their standing
+    // order with depths standing after tenure and crosstail last after
+    // crosshead, and the subcommand list carries the depths line with its
+    // own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the depths report for one championship file"));
 }
@@ -757,7 +759,7 @@ fn the_depths_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 23 enrolment. The depths command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name depth is refused as an invalid choice
-    // naming all thirty eight commands, the choice list restated at the
+    // naming all thirty nine commands, the choice list restated at the
     // Round 25 enrolment as the charged mechanical consequence of the
     // spells command joining it and restated again at the Round 26
     // enrolment as the charged mechanical consequence of the reigns command
@@ -782,8 +784,9 @@ fn the_depths_command_refuses_a_missing_file_and_a_near_miss_name() {
     // and restated again at the Round 38 enrolment as the charged
     // mechanical consequence of the tail command joining it and restated
     // again at the Round 39 enrolment as the charged mechanical consequence
-    // of the crosshead command joining it, as every sibling near miss
-    // stands refused.
+    // of the crosshead command joining it and restated again at the Round
+    // 40 enrolment as the charged mechanical consequence of the crosstail
+    // command joining it, as every sibling near miss stands refused.
     let (_, err, code) = run_cli(&["depths"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -797,7 +800,7 @@ fn the_depths_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'depth' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -820,7 +823,7 @@ fn the_depths_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_spells_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_spells_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 25 enrolment, its brace list restated at the Round 26
     // enrolment as the charged mechanical consequence of the reigns command
     // joining the list and restated again at the Round 28 enrolment as the
@@ -844,14 +847,15 @@ fn the_spells_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     // and restated again at the Round 38 enrolment as the charged
     // mechanical consequence of the tail command joining it and restated
     // again at the Round 39 enrolment as the charged mechanical consequence
-    // of the crosshead command joining it. The top level help names all
-    // thirty eight commands in their standing order with crosshead last
-    // after tail, and the subcommand list carries the spells line with its
-    // own text.
+    // of the crosshead command joining it and restated again at the Round
+    // 40 enrolment as the charged mechanical consequence of the crosstail
+    // command joining it. The top level help names all thirty nine commands
+    // in their standing order with crosstail last after crosshead, and the
+    // subcommand list carries the spells line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the spells report for one championship file"));
 }
@@ -861,7 +865,7 @@ fn the_spells_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 25 enrolment. The spells command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name spell is refused as an invalid choice
-    // naming all thirty eight commands, the choice list restated at the
+    // naming all thirty nine commands, the choice list restated at the
     // Round 26 enrolment as the charged mechanical consequence of the
     // reigns command joining it and restated again at the Round 28
     // enrolment as the charged mechanical consequence of the place command
@@ -884,8 +888,10 @@ fn the_spells_command_refuses_a_missing_file_and_a_near_miss_name() {
     // joining it and restated again at the Round 38 enrolment as the
     // charged mechanical consequence of the tail command joining it and
     // restated again at the Round 39 enrolment as the charged mechanical
-    // consequence of the crosshead command joining it, as every sibling
-    // near miss stands refused.
+    // consequence of the crosshead command joining it and restated again at
+    // the Round 40 enrolment as the charged mechanical consequence of the
+    // crosstail command joining it, as every sibling near miss stands
+    // refused.
     let (_, err, code) = run_cli(&["spells"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -899,7 +905,7 @@ fn the_spells_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'spell' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -923,7 +929,7 @@ fn the_spells_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_reigns_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_reigns_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 26 enrolment, its brace list restated at the Round 28
     // enrolment as the charged mechanical consequence of the place command
     // joining the list and restated again at the Round 29 enrolment as the
@@ -945,14 +951,16 @@ fn the_reigns_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     // joining it and restated again at the Round 38 enrolment as the
     // charged mechanical consequence of the tail command joining it and
     // restated again at the Round 39 enrolment as the charged mechanical
-    // consequence of the crosshead command joining it. The top level help
-    // names all thirty eight commands in their standing order with
-    // crosshead last after tail, and the subcommand list carries the reigns
-    // line with its own text.
+    // consequence of the crosshead command joining it and restated again at
+    // the Round 40 enrolment as the charged mechanical consequence of the
+    // crosstail command joining it. The top level help names all thirty
+    // nine commands in their standing order with crosstail last after
+    // crosshead, and the subcommand list carries the reigns line with its
+    // own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the reigns report for one championship file"));
 }
@@ -962,7 +970,7 @@ fn the_reigns_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 26 enrolment. The reigns command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name reign is refused as an invalid choice
-    // naming all thirty eight commands, the choice list restated at the
+    // naming all thirty nine commands, the choice list restated at the
     // Round 28 enrolment as the charged mechanical consequence of the place
     // command joining it and restated again at the Round 29 enrolment as
     // the charged mechanical consequence of the peak command joining it and
@@ -983,8 +991,10 @@ fn the_reigns_command_refuses_a_missing_file_and_a_near_miss_name() {
     // joining it and restated again at the Round 38 enrolment as the
     // charged mechanical consequence of the tail command joining it and
     // restated again at the Round 39 enrolment as the charged mechanical
-    // consequence of the crosshead command joining it, as every sibling
-    // near miss stands refused.
+    // consequence of the crosshead command joining it and restated again at
+    // the Round 40 enrolment as the charged mechanical consequence of the
+    // crosstail command joining it, as every sibling near miss stands
+    // refused.
     let (_, err, code) = run_cli(&["reigns"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -998,7 +1008,7 @@ fn the_reigns_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'reign' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -1022,7 +1032,7 @@ fn the_reigns_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_place_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_place_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 28 enrolment, its brace list restated at the Round 29
     // enrolment as the charged mechanical consequence of the peak command
     // joining the list and restated again at the Round 30 enrolment as the
@@ -1042,14 +1052,16 @@ fn the_place_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     // the outset command joining it and restated again at the Round 38
     // enrolment as the charged mechanical consequence of the tail command
     // joining it and restated again at the Round 39 enrolment as the
-    // charged mechanical consequence of the crosshead command joining it.
-    // The top level help names all thirty eight commands in their standing
-    // order with crosshead last after tail, and the subcommand list carries
+    // charged mechanical consequence of the crosshead command joining it
+    // and restated again at the Round 40 enrolment as the charged
+    // mechanical consequence of the crosstail command joining it. The top
+    // level help names all thirty nine commands in their standing order
+    // with crosstail last after crosshead, and the subcommand list carries
     // the place line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the place report for one championship file"));
 }
@@ -1059,7 +1071,7 @@ fn the_place_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 28 enrolment. The place command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name plac is refused as an invalid choice
-    // naming all thirty eight commands, the choice list restated at the
+    // naming all thirty nine commands, the choice list restated at the
     // Round 29 enrolment as the charged mechanical consequence of the peak
     // command joining it and restated again at the Round 30 enrolment as
     // the charged mechanical consequence of the recovery command joining it
@@ -1079,7 +1091,9 @@ fn the_place_command_refuses_a_missing_file_and_a_near_miss_name() {
     // the Round 38 enrolment as the charged mechanical consequence of the
     // tail command joining it and restated again at the Round 39 enrolment
     // as the charged mechanical consequence of the crosshead command
-    // joining it, as every sibling near miss stands refused.
+    // joining it and restated again at the Round 40 enrolment as the
+    // charged mechanical consequence of the crosstail command joining it,
+    // as every sibling near miss stands refused.
     let (_, err, code) = run_cli(&["place"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -1093,7 +1107,7 @@ fn the_place_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'plac' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -1117,7 +1131,7 @@ fn the_place_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_peak_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_peak_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 29 enrolment, its brace list restated at the Round 30
     // enrolment as the charged mechanical consequence of the recovery
     // command joining it and restated again at the Round 31 enrolment as
@@ -1136,13 +1150,15 @@ fn the_peak_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     // again at the Round 38 enrolment as the charged mechanical consequence
     // of the tail command joining it and restated again at the Round 39
     // enrolment as the charged mechanical consequence of the crosshead
-    // command joining it. The top level help names all thirty eight
-    // commands in their standing order with crosshead last after tail, and
-    // the subcommand list carries the peak line with its own text.
+    // command joining it and restated again at the Round 40 enrolment as
+    // the charged mechanical consequence of the crosstail command joining
+    // it. The top level help names all thirty nine commands in their
+    // standing order with crosstail last after crosshead, and the
+    // subcommand list carries the peak line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the peak report for one championship file"));
 }
@@ -1152,7 +1168,7 @@ fn the_peak_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 29 enrolment. The peak command with no file named draws the
     // required argument refusal in its own name at exit status 2, and the
     // near miss command name pea is refused as an invalid choice naming all
-    // thirty eight commands, the choice list restated at the Round 30
+    // thirty nine commands, the choice list restated at the Round 30
     // enrolment as the charged mechanical consequence of the recovery
     // command joining it and restated again at the Round 31 enrolment as
     // the charged mechanical consequence of the laststand command joining
@@ -1170,7 +1186,9 @@ fn the_peak_command_refuses_a_missing_file_and_a_near_miss_name() {
     // again at the Round 38 enrolment as the charged mechanical consequence
     // of the tail command joining it and restated again at the Round 39
     // enrolment as the charged mechanical consequence of the crosshead
-    // command joining it, as every sibling near miss stands refused.
+    // command joining it and restated again at the Round 40 enrolment as
+    // the charged mechanical consequence of the crosstail command joining
+    // it, as every sibling near miss stands refused.
     let (_, err, code) = run_cli(&["peak"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -1184,7 +1202,7 @@ fn the_peak_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'pea' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -1208,7 +1226,7 @@ fn the_peak_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_recovery_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_recovery_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 30 enrolment, its brace list restated at the Round 31
     // enrolment as the charged mechanical consequence of the laststand
     // command joining it and restated again at the Round 32 enrolment as
@@ -1225,14 +1243,15 @@ fn the_recovery_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     // and restated again at the Round 38 enrolment as the charged
     // mechanical consequence of the tail command joining it and restated
     // again at the Round 39 enrolment as the charged mechanical consequence
-    // of the crosshead command joining it. The top level help names all
-    // thirty eight commands in their standing order with crosshead last
-    // after tail, and the subcommand list carries the recovery line with
-    // its own text.
+    // of the crosshead command joining it and restated again at the Round
+    // 40 enrolment as the charged mechanical consequence of the crosstail
+    // command joining it. The top level help names all thirty nine commands
+    // in their standing order with crosstail last after crosshead, and the
+    // subcommand list carries the recovery line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the recovery report for one championship file"));
 }
@@ -1242,7 +1261,7 @@ fn the_recovery_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 30 enrolment. The recovery command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name recover is refused as an invalid choice
-    // naming all thirty eight commands, the choice list restated at the
+    // naming all thirty nine commands, the choice list restated at the
     // Round 31 enrolment as the charged mechanical consequence of the
     // laststand command joining it and restated again at the Round 32
     // enrolment as the charged mechanical consequence of the firststand
@@ -1258,8 +1277,10 @@ fn the_recovery_command_refuses_a_missing_file_and_a_near_miss_name() {
     // joining it and restated again at the Round 38 enrolment as the
     // charged mechanical consequence of the tail command joining it and
     // restated again at the Round 39 enrolment as the charged mechanical
-    // consequence of the crosshead command joining it, as every sibling
-    // near miss stands refused.
+    // consequence of the crosshead command joining it and restated again at
+    // the Round 40 enrolment as the charged mechanical consequence of the
+    // crosstail command joining it, as every sibling near miss stands
+    // refused.
     let (_, err, code) = run_cli(&["recovery"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -1273,7 +1294,7 @@ fn the_recovery_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'recover' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -1297,7 +1318,7 @@ fn the_recovery_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_laststand_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_laststand_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 31 enrolment, its brace list restated at the Round 32
     // enrolment as the charged mechanical consequence of the firststand
     // command joining it and restated again at the Round 33 enrolment as
@@ -1312,14 +1333,16 @@ fn the_laststand_command_stands_named_among_the_thirty_eight_in_the_help_text() 
     // joining it and restated again at the Round 38 enrolment as the
     // charged mechanical consequence of the tail command joining it and
     // restated again at the Round 39 enrolment as the charged mechanical
-    // consequence of the crosshead command joining it. The top level help
-    // names all thirty eight commands in their standing order with
-    // crosshead last after tail, and the subcommand list carries the
-    // laststand line with its own text.
+    // consequence of the crosshead command joining it and restated again at
+    // the Round 40 enrolment as the charged mechanical consequence of the
+    // crosstail command joining it. The top level help names all thirty
+    // nine commands in their standing order with crosstail last after
+    // crosshead, and the subcommand list carries the laststand line with
+    // its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the laststand report for one championship file"));
 }
@@ -1329,7 +1352,7 @@ fn the_laststand_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 31 enrolment. The laststand command with no file named
     // draws the required argument refusal in its own name at exit status 2,
     // and the near miss command name laststan is refused as an invalid
-    // choice naming all thirty eight commands, the choice list restated at
+    // choice naming all thirty nine commands, the choice list restated at
     // the Round 32 enrolment as the charged mechanical consequence of the
     // firststand command joining it and restated again at the Round 33
     // enrolment as the charged mechanical consequence of the firststrike
@@ -1343,8 +1366,10 @@ fn the_laststand_command_refuses_a_missing_file_and_a_near_miss_name() {
     // the outset command joining it and restated again at the Round 38
     // enrolment as the charged mechanical consequence of the tail command
     // joining it and restated again at the Round 39 enrolment as the
-    // charged mechanical consequence of the crosshead command joining it,
-    // as every sibling near miss stands refused.
+    // charged mechanical consequence of the crosshead command joining it
+    // and restated again at the Round 40 enrolment as the charged
+    // mechanical consequence of the crosstail command joining it, as every
+    // sibling near miss stands refused.
     let (_, err, code) = run_cli(&["laststand"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -1358,7 +1383,7 @@ fn the_laststand_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'laststan' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail')"
     ));
 }
 
@@ -1437,7 +1462,7 @@ fn the_firststand_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firststand_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_firststand_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 32 enrolment, its brace list restated at the Round 33
     // enrolment as the charged mechanical consequence of the firststrike
     // command joining it and restated again at the Round 34 enrolment as
@@ -1450,10 +1475,12 @@ fn the_firststand_command_stands_named_among_the_thirty_eight_in_the_help_text()
     // the outset command joining it and restated again at the Round 38
     // enrolment as the charged mechanical consequence of the tail command
     // joining it and restated again at the Round 39 enrolment as the
-    // charged mechanical consequence of the crosshead command joining it.
-    // The firststand command standing named among all thirty eight commands
-    // in the help text, the command table declared and counted at thirty
-    // eight with crosshead standing last in it after tail, and the
+    // charged mechanical consequence of the crosshead command joining it
+    // and restated again at the Round 40 enrolment as the charged
+    // mechanical consequence of the crosstail command joining it. The
+    // firststand command standing named among all thirty nine commands in
+    // the help text, the command table declared and counted at thirty nine
+    // with crosstail standing last in it after crosshead, and the
     // subcommand list carrying the firststand line with its own text. The
     // pin is characterization under the variant family, the table's own
     // statement standing outside DH-62's reading, so it falls under no
@@ -1461,7 +1488,7 @@ fn the_firststand_command_stands_named_among_the_thirty_eight_in_the_help_text()
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the firststand report for one championship file"));
 }
@@ -1529,7 +1556,7 @@ fn the_firststrike_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firststrike_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_firststrike_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 33 enrolment, its brace list restated at the Round 34
     // enrolment as the charged mechanical consequence of the firstreign
     // command joining it and restated again at the Round 35 enrolment as
@@ -1541,17 +1568,19 @@ fn the_firststrike_command_stands_named_among_the_thirty_eight_in_the_help_text(
     // the Round 38 enrolment as the charged mechanical consequence of the
     // tail command joining it and restated again at the Round 39 enrolment
     // as the charged mechanical consequence of the crosshead command
-    // joining it. The firststrike command standing named among all thirty
-    // eight commands in the help text, the command table declared and
-    // counted at thirty eight with crosshead standing last in it after
-    // tail, and the subcommand list carrying the firststrike line with its
-    // own text. The pin is characterization under the variant family, the
-    // table's own statement standing outside DH-64's reading, so it falls
-    // under no variant of AA-1 to AA-8.
+    // joining it and restated again at the Round 40 enrolment as the
+    // charged mechanical consequence of the crosstail command joining it.
+    // The firststrike command standing named among all thirty nine commands
+    // in the help text, the command table declared and counted at thirty
+    // nine with crosstail standing last in it after crosshead, and the
+    // subcommand list carrying the firststrike line with its own text. The
+    // pin is characterization under the variant family, the table's own
+    // statement standing outside DH-64's reading, so it falls under no
+    // variant of AA-1 to AA-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the firststrike report for one championship file"));
 }
@@ -1618,7 +1647,7 @@ fn the_firstreign_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firstreign_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_firstreign_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 34 enrolment, its brace list restated at the Round 35
     // enrolment as the charged mechanical consequence of the lastreign
     // command joining it and restated again at the Round 36 enrolment as
@@ -1628,17 +1657,19 @@ fn the_firstreign_command_stands_named_among_the_thirty_eight_in_the_help_text()
     // again at the Round 38 enrolment as the charged mechanical consequence
     // of the tail command joining it and restated again at the Round 39
     // enrolment as the charged mechanical consequence of the crosshead
-    // command joining it. The firstreign command standing named among all
-    // thirty eight commands in the help text, the command table declared
-    // and counted at thirty eight with crosshead standing last in it after
-    // tail, and the subcommand list carrying the firstreign line with its
-    // own text. The pin is characterization under the variant family, the
-    // table's own statement standing outside DH-66's reading, so it falls
-    // under no variant of BB-1 to BB-8.
+    // command joining it and restated again at the Round 40 enrolment as
+    // the charged mechanical consequence of the crosstail command joining
+    // it. The firstreign command standing named among all thirty nine
+    // commands in the help text, the command table declared and counted at
+    // thirty nine with crosstail standing last in it after crosshead, and
+    // the subcommand list carrying the firstreign line with its own text.
+    // The pin is characterization under the variant family, the table's own
+    // statement standing outside DH-66's reading, so it falls under no
+    // variant of BB-1 to BB-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the firstreign report for one championship file"));
 }
@@ -1705,7 +1736,7 @@ fn the_lastreign_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_lastreign_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_lastreign_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 35 enrolment, its brace list restated at the Round 36
     // enrolment as the charged mechanical consequence of the leadchanges
     // command joining it and restated again at the Round 37 enrolment as
@@ -1713,17 +1744,19 @@ fn the_lastreign_command_stands_named_among_the_thirty_eight_in_the_help_text() 
     // and restated again at the Round 38 enrolment as the charged
     // mechanical consequence of the tail command joining it and restated
     // again at the Round 39 enrolment as the charged mechanical consequence
-    // of the crosshead command joining it. The lastreign command standing
-    // named among all thirty eight commands in the help text, the command
-    // table declared and counted at thirty eight with crosshead standing
-    // last in it after tail, and the subcommand list carrying the lastreign
-    // line with its own text. The pin is characterization under the variant
-    // family, the table's own statement standing outside DH-68's reading,
-    // so it falls under no variant of CC-1 to CC-8.
+    // of the crosshead command joining it and restated again at the Round
+    // 40 enrolment as the charged mechanical consequence of the crosstail
+    // command joining it. The lastreign command standing named among all
+    // thirty nine commands in the help text, the command table declared and
+    // counted at thirty nine with crosstail standing last in it after
+    // crosshead, and the subcommand list carrying the lastreign line with
+    // its own text. The pin is characterization under the variant family,
+    // the table's own statement standing outside DH-68's reading, so it
+    // falls under no variant of CC-1 to CC-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the lastreign report for one championship file"));
 }
@@ -1792,24 +1825,25 @@ fn the_leadchanges_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_leadchanges_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_leadchanges_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 36 enrolment, its brace list restated at the Round 37
     // enrolment as the charged mechanical consequence of the outset command
     // joining it and restated again at the Round 38 enrolment as the
     // charged mechanical consequence of the tail command joining it and
     // restated again at the Round 39 enrolment as the charged mechanical
-    // consequence of the crosshead command joining it. The leadchanges
-    // command standing named among all thirty eight commands in the help
-    // text, the command table declared and counted at thirty eight with
-    // crosshead standing last in it after tail, and the subcommand list
-    // carrying the leadchanges line with its own text. The pin is
-    // characterization under the variant family, the table's own statement
-    // standing outside DH-70's reading, so it falls under no variant of
-    // DD-1 to DD-8.
+    // consequence of the crosshead command joining it and restated again at
+    // the Round 40 enrolment as the charged mechanical consequence of the
+    // crosstail command joining it. The leadchanges command standing named
+    // among all thirty nine commands in the help text, the command table
+    // declared and counted at thirty nine with crosstail standing last in
+    // it after crosshead, and the subcommand list carrying the leadchanges
+    // line with its own text. The pin is characterization under the variant
+    // family, the table's own statement standing outside DH-70's reading,
+    // so it falls under no variant of DD-1 to DD-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the leadchanges report for one championship file"));
 }
@@ -1877,14 +1911,16 @@ fn the_outset_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_outset_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_outset_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 37 enrolment, its brace list restated at the Round 38
     // enrolment as the charged mechanical consequence of the tail command
     // joining it and restated again at the Round 39 enrolment as the
-    // charged mechanical consequence of the crosshead command joining it.
-    // The outset command standing named among all thirty eight commands in
-    // the help text, the command table declared and counted at thirty eight
-    // with crosshead standing last in it after tail, and the subcommand
+    // charged mechanical consequence of the crosshead command joining it
+    // and restated again at the Round 40 enrolment as the charged
+    // mechanical consequence of the crosstail command joining it. The
+    // outset command standing named among all thirty nine commands in the
+    // help text, the command table declared and counted at thirty nine with
+    // crosstail standing last in it after crosshead, and the subcommand
     // list carrying the outset line with its own text. The pin is
     // characterization under the variant family, the table's own statement
     // standing outside DH-72's reading, so it falls under no variant of
@@ -1892,7 +1928,7 @@ fn the_outset_command_stands_named_among_the_thirty_eight_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the outset report for one championship file"));
 }
@@ -1959,20 +1995,22 @@ fn the_tail_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_tail_command_stands_named_among_the_thirty_eight_in_the_help_text() {
+fn the_tail_command_stands_named_among_the_thirty_nine_in_the_help_text() {
     // The Round 38 enrolment, its brace list restated at the Round 39
     // enrolment as the charged mechanical consequence of the crosshead
-    // command joining it. The tail command standing named among all thirty
-    // eight commands in the help text, the command table declared and
-    // counted at thirty eight with crosshead standing last in it after
-    // tail, and the subcommand list carrying the tail line with its own
-    // text. The pin is characterization under the variant family, the
-    // table's own statement standing outside DH-74's reading, so it falls
-    // under no variant of FF-1 to FF-8.
+    // command joining it and restated again at the Round 40 enrolment as
+    // the charged mechanical consequence of the crosstail command joining
+    // it. The tail command standing named among all thirty nine commands in
+    // the help text, the command table declared and counted at thirty nine
+    // with crosstail standing last in it after crosshead, and the
+    // subcommand list carrying the tail line with its own text. The pin is
+    // characterization under the variant family, the table's own statement
+    // standing outside DH-74's reading, so it falls under no variant of
+    // FF-1 to FF-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the tail report for one championship file"));
 }
@@ -2039,21 +2077,102 @@ fn the_crosshead_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_crosshead_command_stands_named_among_the_thirty_eight_in_the_help_text() {
-    // The Round 39 enrolment. The crosshead command
-    // standing named among all thirty eight commands in
-    // the help text, the command table declared and
-    // counted at thirty eight with crosshead standing
-    // last in it after tail, and the subcommand
-    // list carrying the crosshead line with its own
-    // text. The pin is characterization under the
-    // variant family, the table's own statement
-    // standing outside DH-76's reading, so it falls
-    // under no variant of GG-1 to GG-8.
+fn the_crosshead_command_stands_named_among_the_thirty_nine_in_the_help_text() {
+    // The Round 39 enrolment, its brace list restated at the Round 40
+    // enrolment as the charged mechanical consequence of the crosstail
+    // command joining it. The crosshead command standing named among all
+    // thirty nine commands in the help text, the command table declared and
+    // counted at thirty nine with crosstail standing last in it after
+    // crosshead, and the subcommand list carrying the crosshead line with
+    // its own text. The pin is characterization under the variant family,
+    // the table's own statement standing outside DH-76's reading, so it
+    // falls under no variant of GG-1 to GG-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
     ));
     assert!(out.contains("print the crosshead report for one championship file"));
+}
+
+#[test]
+fn the_crosstail_command_prints_the_survey_report() {
+    // The Round 40 enrolment. The crosstail command
+    // at the survey championship, its output standing
+    // byte for byte as the survey crosstail golden
+    // stands, the report the library renders over the
+    // same file, so the command surface and the library
+    // surface stand unable to part on the new reading.
+    // It falls under HH-2, the longest reigns of the
+    // survey fields standing as their first figures
+    // there, under HH-5, the classes standing exchanged
+    // there, under HH-6, its matched series drawing
+    // sections there, under HH-7, the closing runs
+    // standing as their first figures there, and
+    // under HH-8, the last stands standing as the
+    // second figures there. It stands under HH-1, the
+    // longest spells standing at the first spells at
+    // every survey series there, under HH-3, the first
+    // reigns classing the survey series as the last
+    // reigns do there, and under HH-4, the last
+    // spells standing at the first spells at the survey
+    // seats the closing reads there.
+    let source = examples().join("survey-championship.json");
+    let (out, _, code) = run_cli(&["crosstail", source.to_str().expect("utf8")]);
+    assert_eq!(code, 0);
+    let golden = std::fs::read_to_string(examples().join("survey-championship-crosstail.txt"))
+        .expect("a golden");
+    assert_eq!(out, golden);
+}
+
+#[test]
+fn the_crosstail_command_prints_the_championship_example_report() {
+    // The Round 40 enrolment. The crosstail command
+    // at the championship example, its output standing
+    // byte for byte as the championship crosstail golden
+    // stands, the full report over a championship
+    // whose two series both stand reign longer and
+    // neither section standing. It falls under HH-5
+    // alone, the classes standing exchanged there and
+    // both series drawing their sections. It stands
+    // under HH-1 and HH-4, the longest and last
+    // spells standing at none as the first spells do
+    // over both series there, under HH-2 and HH-3, the
+    // longest and first reigns standing above the
+    // first spells of none there, under HH-6, the
+    // sections standing for the matched series and
+    // this championship carrying none, under HH-7,
+    // the closing runs leaving both series reign
+    // longer there, and under HH-8, the last stands
+    // of one and none leaving both series reign
+    // longer there.
+    let source = examples().join("championship.json");
+    let (out, _, code) = run_cli(&["crosstail", source.to_str().expect("utf8")]);
+    assert_eq!(code, 0);
+    let golden =
+        std::fs::read_to_string(examples().join("championship-crosstail.txt")).expect("a golden");
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("crosstail, 2 series, 2 reign longer, 0 spell longer, 0 matched, 0 no winner"));
+}
+
+#[test]
+fn the_crosstail_command_stands_named_among_the_thirty_nine_in_the_help_text() {
+    // The Round 40 enrolment. The crosstail command
+    // standing named among all thirty nine commands in
+    // the help text, the command table declared and
+    // counted at thirty nine with crosstail standing
+    // last in it after crosshead, and the subcommand
+    // list carrying the crosstail line with its own
+    // text. The pin is characterization under the
+    // variant family, the table's own statement
+    // standing outside DH-78's reading, so it falls
+    // under no variant of HH-1 to HH-8.
+    let (out, _, code) = run_cli(&["--help"]);
+    assert_eq!(code, 0);
+    assert!(out.contains(
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail}"
+    ));
+    assert!(out.contains("print the crosstail report for one championship file"));
 }
