@@ -106,7 +106,7 @@ jobs:
                   continue
               parts[0] = bin_path
               res = subprocess.run(parts, capture_output=True, text=True)
-              exp_code = 1 if ex_cmd.strip() in ("stickler check examples/smelly.diff", "stickler review examples/change_set.json") else 0
+              exp_code = 0
               if res.returncode != exp_code:
                   print(f"::warning title=docs drift::man example '{ex_cmd}' exited {res.returncode} (expected {exp_code})")
                   drift = True

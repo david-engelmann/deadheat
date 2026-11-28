@@ -23,5 +23,5 @@ The v0.1.0 tag published on 2026-11-07 is a seed tag without release binaries, a
 - Local two lane duel runner executing competing model commands in isolated workspace directories and recording structured version 1 race artifacts.
 - Deterministic race scorer combining verification check pass or fail status, elapsed wall clock seconds, per attempt handicaps, and the fixed five percent close call band.
 - Recorded close call seat adjudication, dual judge panel synthesis, and loser patch adoption or discard commands.
-- Thirty five offline analytical readings across races, standings, series, and championships including comeback, rally, deadlock, streak, cluster, reign, spell, recovery, and crosshead reports.
+- Eight offline analytical readings across races, standings, series, and championships, comprising the race, standings, close call, series, championship, flip, totals, and pairing reports.
 - Consolidated version 1 JSON format specifications in FORMATS.md with full defect reporting and terminal width aware help rendering.
