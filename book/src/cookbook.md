@@ -269,7 +269,7 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
 `deadheat` ships a root composite `action.yml` so any workflow can install `deadheat` onto `PATH` and run a check or reading in two lines of YAML.
 
 ```yaml
-- uses: david-engelmann/deadheat@v0.1.0
+- uses: david-engelmann/deadheat@v0.2.0
   with:
     command: race
     target-path: examples/shadow-wins.json

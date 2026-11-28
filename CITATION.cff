@@ -6,7 +6,7 @@ abstract: "Deadheat is a head to head coding agent duel runner, close call adjud
 authors:
   - family-names: "Engelmann"
     given-names: "David"
-version: "0.1.0"
+version: "0.2.0"
 license: "MIT"
 repository-code: "https://github.com/david-engelmann/deadheat"
 url: "https://github.com/david-engelmann/deadheat"

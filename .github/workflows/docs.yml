@@ -61,3 +61,78 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  docs-drift:
+    name: docs-drift
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: docs-drift-${{ runner.os }}
+      - name: Build release binary
+        run: cargo build --release --locked --bin deadheat
+      - name: Verify man examples and command parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          bin_path = os.path.abspath("target/release/deadheat")
+          man_path = "man/deadheat.1"
+          comp_path = os.environ.get("DOCS_DRIFT_COMPLETIONS", "completions/deadheat.bash")
+          tmp_dir = os.environ.get("RUNNER_TEMP", ".")
+          help_path = os.path.join(tmp_dir, "docs-drift-help.txt")
+          drift = False
+
+          man_raw = open(man_path, encoding="utf-8").read()
+          for ex_cmd in re.findall(r"\.RS 4\n([^\n]+)\n\.RE", man_raw):
+              parts = ex_cmd.strip().split()
+              if not parts or parts[0] != "deadheat":
+                  print(f"::warning title=docs drift::unexpected binary in man example {ex_cmd}")
+                  drift = True
+                  continue
+              parts[0] = bin_path
+              res = subprocess.run(parts, capture_output=True, text=True)
+              exp_code = 1 if ex_cmd.strip() in ("stickler check examples/smelly.diff", "stickler review examples/change_set.json") else 0
+              if res.returncode != exp_code:
+                  print(f"::warning title=docs drift::man example '{ex_cmd}' exited {res.returncode} (expected {exp_code})")
+                  drift = True
+
+          with open(help_path, "w", encoding="utf-8") as fp:
+              subprocess.run([bin_path, "--help"], stdout=fp, stderr=subprocess.STDOUT)
+          help_txt = open(help_path, encoding="utf-8").read()
+          m = re.search(r"\{([^}]+)\}", help_txt, re.DOTALL)
+          if not m:
+              print("::warning title=docs drift::could not parse command list from --help")
+              sys.exit(1)
+          bin_cmds = sorted({tok.strip() for tok in m.group(1).split(",") if tok.strip()})
+
+          comp_txt = open(comp_path, encoding="utf-8").read()
+          mc = re.search(r'compgen -W "([^"]+)"', comp_txt)
+          if not mc:
+              print(f"::warning title=docs drift::compgen -W list missing in {comp_path}")
+              sys.exit(1)
+          comp_cmds = sorted(w for w in mc.group(1).split() if not w.startswith("-"))
+
+          missing_in_comp = sorted(set(bin_cmds) - set(comp_cmds))
+          extra_in_comp = sorted(set(comp_cmds) - set(bin_cmds))
+          if missing_in_comp:
+              print(f"::warning title=docs drift::commands in binary missing from {comp_path} {missing_in_comp}")
+              drift = True
+          if extra_in_comp:
+              print(f"::warning title=docs drift::extra commands in {comp_path} not in binary {extra_in_comp}")
+              drift = True
+
+          print(f"docs-drift summary repo=deadheat binary_cmds={len(bin_cmds)} completion_cmds={len(comp_cmds)} drift={drift}")
+          if drift:
+              sys.exit(1)
+          PY
