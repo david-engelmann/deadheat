@@ -1,6 +1,6 @@
 //! The deadheat command line surface, as a library function.
 //!
-//! Thirty eight commands work on recorded races, series,
+//! Thirty nine commands work on recorded races, series,
 //! championships, and the standings file. The dispatch mirrors the Python argparse
 //! surface of the same name, the help and usage text wraps at
 //! the width the Python surface wraps at under PORT-7, the
