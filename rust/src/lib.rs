@@ -16,6 +16,7 @@ pub mod clusters;
 pub mod comebacks;
 pub mod crosshead;
 pub mod crossings;
+pub mod crosstail;
 pub mod deadlocks;
 pub mod depths;
 pub mod distances;

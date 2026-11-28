@@ -1,0 +1,220 @@
+{
+ "models": [
+  "crosstail-ash",
+  "crosstail-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "crosstail-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79401
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crosstail-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79424
+    }
+   ],
+   "task": "crosstail drill two race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crosstail-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79447
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "crosstail-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79470
+    }
+   ],
+   "task": "crosstail drill two race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "crosstail-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79493
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crosstail-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79516
+    }
+   ],
+   "task": "crosstail drill two race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "crosstail-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79539
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crosstail-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79562
+    }
+   ],
+   "task": "crosstail drill two race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crosstail-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79585
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "crosstail-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79608
+    }
+   ],
+   "task": "crosstail drill two race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crosstail-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79631
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "crosstail-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79654
+    }
+   ],
+   "task": "crosstail drill two race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "crosstail-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79677
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crosstail-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79700
+    }
+   ],
+   "task": "crosstail drill two race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crosstail-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79723
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "crosstail-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79746
+    }
+   ],
+   "task": "crosstail drill two race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crosstail-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79769
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "crosstail-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79792
+    }
+   ],
+   "task": "crosstail drill two race nine"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crosstail-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 79815
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "crosstail-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 79838
+    }
+   ],
+   "task": "crosstail drill two race ten"
+  }
+ ],
+ "task": "the constructed crosstail drill two",
+ "wins_target": 6
+}

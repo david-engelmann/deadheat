@@ -1,0 +1,30 @@
+closing
+series 1, the constructed crosstail drill one
+crosstail-ash against crosstail-birch, first to 6 wins
+race 1, crosstail drill one race one, crosstail-ash wins
+race 2, crosstail drill one race two, crosstail-ash wins
+race 3, crosstail drill one race three, crosstail-birch wins
+race 4, crosstail drill one race four, crosstail-birch wins
+race 5, crosstail drill one race five, crosstail-ash wins
+race 6, crosstail drill one race six, crosstail-birch wins
+race 7, crosstail drill one race seven, crosstail-ash wins
+race 8, crosstail drill one race eight, crosstail-birch wins
+race 9, crosstail drill one race nine, crosstail-birch wins
+race 10, crosstail drill one race ten, crosstail-birch wins
+closing run of 3 consecutive decided race wins
+series winner, crosstail-birch, crosstail-ash 4 race wins, crosstail-birch 6 race wins, 0 no results
+series 2, the constructed crosstail drill two
+crosstail-ash against crosstail-birch, first to 6 wins
+race 1, crosstail drill two race one, crosstail-birch wins
+race 2, crosstail drill two race two, crosstail-ash wins
+race 3, crosstail drill two race three, crosstail-birch wins
+race 4, crosstail drill two race four, crosstail-birch wins
+race 5, crosstail drill two race five, crosstail-ash wins
+race 6, crosstail drill two race six, crosstail-ash wins
+race 7, crosstail drill two race seven, crosstail-birch wins
+race 8, crosstail drill two race eight, crosstail-ash wins
+race 9, crosstail drill two race nine, crosstail-ash wins
+race 10, crosstail drill two race ten, crosstail-ash wins
+closing run of 3 consecutive decided race wins
+series winner, crosstail-ash, crosstail-ash 6 race wins, crosstail-birch 4 race wins, 0 no results
+closing, 2 series, 2 in a run, 0 alone, 0 no winner
