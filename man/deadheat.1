@@ -2,7 +2,9 @@
 .SH NAME
 deadheat \- two-lane coding agent duel runner, close-call adjudicator, and series analytics tool
 .SH SYNOPSIS
-\fBdeadheat\fR [\fB-h\fR | \fB--help\fR] \fICOMMAND\fR [\fIOPTIONS\fR] \fIFILE\fR ...
+\fBdeadheat\fR \fB-h\fR | \fB--help\fR
+.br
+\fBdeadheat\fR \fICOMMAND\fR [\fIOPTIONS\fR] \fIFILE\fR ...
 .SH DESCRIPTION
 \fBdeadheat\fR races two competing model attempts at one task in isolated workspace directories, decides the winner from suite pass/fail status, elapsed wall-clock seconds, optional handicaps, and the fixed five-percent close-call band, salvages defeated patches, and prints thirty-five offline analytical readings across races, standings, series, and championships.
 .SH COMMANDS
@@ -36,7 +38,7 @@ Run the twenty-seven trajectory, momentum, reign, and deficit championship readi
 .SH EXIT STATUS
 .TP
 \fB0\fR
-Race executed cleanly (run), patch adopted or discarded (adopt or discard), or report printed cleanly.
+Help text printed, race executed cleanly (run), patch adopted or discarded (adopt or discard), or report printed cleanly.
 .TP
 \fB1\fR
 Malformed JSON refused with structured defect lines on stdout, unreadable or non-UTF-8 input file, existing workspace directory or malformed attempt result on run, 4300-digit integer overflow, adopt or discard invoked on a valid race with no winner, filesystem write failure, or closed stdout pipe on large output (>= 8192 bytes).
@@ -47,6 +49,9 @@ Unknown subcommand, unrecognized option, or wrong argument count on stderr.
 \fB120\fR
 Failed stderr stream write, or closed stdout pipe on short output (<= 4096 bytes).
 .SH EXAMPLES
+From a repository checkout containing the shipped synthetic fixtures under
+.I examples/
+.PP
 Score a recorded race
 .nf
 .RS 4

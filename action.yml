@@ -71,7 +71,7 @@ runs:
             INSTALLED="${DEST_DIR}/deadheat"
           else
             rc=$?
-            if [ "$INPUT_VERSION" = "latest" ] && ! grep -Eqi '(SHA-256|SHA256SUMS|unsupported)' "$LOG_FILE"; then
+            if [ "$INPUT_VERSION" = "latest" ] && [ "$rc" -eq 4 ]; then
               echo "note latest prebuilt release unavailable; building v${CRATE_VER} from source" >&2
             else
               cat "$LOG_FILE" >&2
@@ -85,12 +85,13 @@ runs:
           fi
         fi
         if [ -z "$INSTALLED" ]; then
-          cargo build --release --locked --manifest-path "${ACT_MIXED}/Cargo.toml" --target-dir "$BUILD_TARGET_DIR" --bin deadheat
+          HOST_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
+          cargo build --release --locked --manifest-path "${ACT_MIXED}/Cargo.toml" --target "$HOST_TRIPLE" --target-dir "$BUILD_TARGET_DIR" --bin deadheat
           if [ "${RUNNER_OS}" = "Windows" ]; then
-            cp "${BUILD_TARGET_DIR}/release/deadheat.exe" "${DEST_DIR}/deadheat.exe"
+            cp "${BUILD_TARGET_DIR}/${HOST_TRIPLE}/release/deadheat.exe" "${DEST_DIR}/deadheat.exe"
             INSTALLED="${DEST_DIR}/deadheat.exe"
           else
-            cp "${BUILD_TARGET_DIR}/release/deadheat" "${DEST_DIR}/deadheat"
+            cp "${BUILD_TARGET_DIR}/${HOST_TRIPLE}/release/deadheat" "${DEST_DIR}/deadheat"
             chmod 0755 "${DEST_DIR}/deadheat"
             INSTALLED="${DEST_DIR}/deadheat"
           fi
