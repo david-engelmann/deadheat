@@ -275,7 +275,7 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
     target-path: examples/shadow-wins.json
 ```
 
-The path given to `target-path` resolves from the working directory of the consuming workflow, so the named file must already stand in the consuming workspace at that path, placed there by an earlier step such as a checkout.
+A relative path given to `target-path` resolves from the directory named by the `working-directory` input and an absolute path is read as given, so the named file must stand at the resolved path when the step runs, placed there by an earlier step such as a checkout.
 
 Leave `command` empty if you want to install `deadheat` once and invoke multiple commands in subsequent workflow steps.
 
