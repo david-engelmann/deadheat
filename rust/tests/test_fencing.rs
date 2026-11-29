@@ -31,6 +31,7 @@ use deadheat::firststand::firststand_report;
 use deadheat::firststrike::firststrike_report;
 use deadheat::flips::flip_report;
 use deadheat::lastreign::lastreign_report;
+use deadheat::lastspell::lastspell_report;
 use deadheat::laststand::laststand_report;
 use deadheat::leadchanges::leadchanges_report;
 use deadheat::leads::lead_report;
@@ -2216,5 +2217,45 @@ fn the_firstspell_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-firstspell.txt"))
         .expect("the firstspell golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_lastspell_report_fences_its_fields() {
+    // The Round 42 enrolment. The lastspell report
+    // of the championship example standing whole at
+    // its two lines, the header and the closing, no
+    // section standing for either series, both series
+    // standing never behind, its lines carrying no
+    // field a break can forge, the report standing as
+    // its golden stands. It falls under KK-3, the
+    // first reigns moving the closing there, under
+    // KK-7, the closing runs moving it there, and
+    // under KK-8, the first stands moving it there.
+    // It stands under KK-1, KK-2, and KK-4, the
+    // longest spells, the first spells, and the
+    // behind counts standing at nought there, under
+    // KK-5, never behind standing unchanged under
+    // the exchange there, and under KK-6, the
+    // sections standing for the single series and
+    // this championship carrying none there. It fails on
+    // the pre round tree by compile absence, the lastspell
+    // module standing absent there.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = lastspell_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "lastspell",
+            "lastspell, 2 series, 0 held, 0 single, 2 never behind, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-lastspell.txt"))
+        .expect("the lastspell golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
