@@ -1,0 +1,241 @@
+{
+ "models": [
+  "firstspell-ash",
+  "firstspell-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "firstspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83101
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "firstspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83124
+    }
+   ],
+   "task": "firstspell drill one race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "firstspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83147
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "firstspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83170
+    }
+   ],
+   "task": "firstspell drill one race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "firstspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83193
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "firstspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83216
+    }
+   ],
+   "task": "firstspell drill one race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "firstspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83239
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "firstspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83262
+    }
+   ],
+   "task": "firstspell drill one race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "firstspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83285
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "firstspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83308
+    }
+   ],
+   "task": "firstspell drill one race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "firstspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83331
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "firstspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83354
+    }
+   ],
+   "task": "firstspell drill one race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "firstspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83377
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "firstspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83400
+    }
+   ],
+   "task": "firstspell drill one race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "firstspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83423
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "firstspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83446
+    }
+   ],
+   "task": "firstspell drill one race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "firstspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83469
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "firstspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83492
+    }
+   ],
+   "task": "firstspell drill one race nine"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "firstspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83515
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "firstspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83538
+    }
+   ],
+   "task": "firstspell drill one race ten"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "firstspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 83561
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "firstspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 83584
+    }
+   ],
+   "task": "firstspell drill one race eleven"
+  }
+ ],
+ "task": "the constructed firstspell drill one",
+ "wins_target": 6
+}

@@ -1,6 +1,6 @@
 # Deadheat User Guide
 
-Deadheat runs head-to-head duels between two model attempts on the same coding or engineering task, adjudicates close calls, adopts or discards loser patches, and prints thirty-six analytical reports across races, standings, first-to-N series, and multi-series championships.
+Deadheat runs head-to-head duels between two model attempts on the same coding or engineering task, adjudicates close calls, adopts or discards loser patches, and prints thirty-seven analytical reports across races, standings, first-to-N series, and multi-series championships.
 
 ## Installation
 
@@ -48,7 +48,7 @@ Clean up the local scratch artifacts created by `duel-spec.json` at any time wit
 2. **Adjusted finish time and exact ties.** Each finished attempt's effective time is `finished_at + adjustment` (`DH-11`). When both attempts finish `"green"` at the exact same adjusted finish (`gap == 0`), the tie lies outside the close-call band and the first attempt in record order wins outright (`DH-2`, `FIX-DH-9`).
 3. **Five-percent close-call band and both-red adjudication.** A race enters the close-call band when both attempts finish `"green"` with `0 < gap <= 5%` of the slower adjusted finish, **or when both attempts finish `"red"`** (`DH-5`). Outside the band on `"green"`, the faster attempt wins outright. Inside the band, `deadheat` consults a recorded single-judge `adjudication` (`confidence >= 0.8`, `DH-5`) or two-judge `panel` (`DH-9`, crowning a winner when both judges decide at `>= 0.8` for the same model, or when one judge decides at `>= 0.8` while the other abstains below `0.8` or stands as a one-judge panel). Unadjudicated, low-confidence, or split-panel close calls record no result.
 
-## Command Reference Matrix (39 Commands)
+## Command Reference Matrix (40 Commands)
 
 All input JSON schemas stand documented in [../FORMATS.md](../FORMATS.md).
 
@@ -73,14 +73,14 @@ All input JSON schemas stand documented in [../FORMATS.md](../FORMATS.md).
 | `totals` | Races entered, won, lost, no-results, and total token spend up to each series decision |
 | `pairing` | Head-to-head series and race records for every model pair that met in the championship |
 
-### Championship momentum, lead, and trajectory commands (28 commands, take `<championship.json>`)
+### Championship momentum, lead, and trajectory commands (29 commands, take `<championship.json>`)
 
 | Family | Commands | What they classify across decided series |
 | --- | --- | --- |
 | Opening & closing (6) | `comeback`, `opening`, `closing`, `firststrike`, `firststand`, `laststand` | Whether the champion dropped the first decided race (`comeback`), opened/closed in a multi-win run, or faced a multi-win loser stand |
 | Competitiveness & swings (6) | `distance`, `rally`, `deadlock`, `turns`, `leadchanges`, `crossings` | Full-distance deciders, trailing deficits (`rally`), tied tallies (`deadlock`), momentum handovers, and lead changes |
 | Run lengths (2) | `streak`, `cluster` | Longest consecutive win streak by the champion (`streak`) or by the defeated opponent (`cluster`) |
-| Ahead & behind spells (7) | `lead`, `tenure`, `depths`, `spells`, `reigns`, `firstreign`, `lastreign` | Peak lead vs final margin, races spent ahead vs behind, deepest deficit, and unbroken/broken reigns and spells |
+| Ahead & behind spells (8) | `lead`, `tenure`, `depths`, `spells`, `reigns`, `firstreign`, `lastreign`, `firstspell` | Peak lead vs final margin, races spent ahead vs behind, deepest deficit, and unbroken/broken reigns and spells |
 | Timing & symmetry (7) | `place`, `peak`, `recovery`, `outset`, `tail`, `crosshead`, `crosstail` | Where the winner first reached its deepest deficit (`place`), where peak lead arrived (`peak`), speed of deficit recovery (`recovery`), and reign-vs-spell comparisons (`outset`, `tail`, `crosshead`, `crosstail`) |
 
 ## Multi-Agent Pipeline Integration Recipe
