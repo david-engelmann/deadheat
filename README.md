@@ -680,6 +680,17 @@ firstspell
 firstspell, 2 series, 0 held, 0 single, 2 never behind, 0 no winner
 ```
 
+The lastspell command reads a championship file and reports the series that stood held, whose winner last stood behind at two standings or more over the decided record, standing the decided races of each beside the last spell of the series and its race split.
+
+```sh
+deadheat lastspell examples/championship.json
+```
+
+```text
+lastspell
+lastspell, 2 series, 0 held, 0 single, 2 never behind, 0 no winner
+```
+
 The standings command prints the standings table held in a standings file. The adopt command writes the losing attempt patch into a patches folder and the discard command removes it.
 
 ## Status
