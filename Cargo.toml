@@ -246,6 +246,10 @@ name = "test_crosstail"
 path = "rust/tests/test_crosstail.rs"
 
 [[test]]
+name = "test_firstspell"
+path = "rust/tests/test_firstspell.rs"
+
+[[test]]
 name = "test_fold"
 path = "rust/tests/test_fold.rs"
 
