@@ -38,7 +38,7 @@ Run the twenty-eight trajectory, momentum, reign, and deficit championship readi
 .SH EXIT STATUS
 .TP
 \fB0\fR
-Help text printed, race executed cleanly (run), patch adopted or discarded (adopt or discard), or report printed cleanly.
+Help text printed, race executed cleanly (run), patch adopted or discarded (adopt or discard), or report printed cleanly. An output from 4097 to 8191 bytes is attempted only at the end and the failure is absorbed on a closed pipe, the command exiting with the status it carries on a live pipe.
 .TP
 \fB1\fR
 Malformed JSON refused with structured defect lines on stdout, unreadable or non-UTF-8 input file, existing workspace directory or malformed attempt result on run, 4300-digit integer overflow, adopt or discard invoked on a valid race with no winner, filesystem write failure, or closed stdout pipe on large output (>= 8192 bytes).
