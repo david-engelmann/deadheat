@@ -774,6 +774,6 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 41 have closed, with a
 - The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-13.
 - Local gate, cargo run --bin codepoint_scan, cargo fmt --check, cargo clippy --all-targets -- -D warnings, and cargo test. CI runs the same commands.
 
-## Licence
+## License
 
 MIT. See LICENSE.
