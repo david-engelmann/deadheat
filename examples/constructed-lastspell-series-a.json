@@ -1,0 +1,220 @@
+{
+ "models": [
+  "lastspell-ash",
+  "lastspell-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86101
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "lastspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86124
+    }
+   ],
+   "task": "lastspell drill one race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "lastspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86147
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86170
+    }
+   ],
+   "task": "lastspell drill one race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86193
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "lastspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86216
+    }
+   ],
+   "task": "lastspell drill one race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "lastspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86239
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86262
+    }
+   ],
+   "task": "lastspell drill one race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86285
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "lastspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86308
+    }
+   ],
+   "task": "lastspell drill one race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastspell-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86331
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "lastspell-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86354
+    }
+   ],
+   "task": "lastspell drill one race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "lastspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86377
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86400
+    }
+   ],
+   "task": "lastspell drill one race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "lastspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86423
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86446
+    }
+   ],
+   "task": "lastspell drill one race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "lastspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86469
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86492
+    }
+   ],
+   "task": "lastspell drill one race nine"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "lastspell-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 86515
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastspell-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 86538
+    }
+   ],
+   "task": "lastspell drill one race ten"
+  }
+ ],
+ "task": "the constructed lastspell drill one",
+ "wins_target": 6
+}
