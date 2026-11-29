@@ -43,6 +43,7 @@ _deadheat() {
     'tail'
     'crosshead'
     'crosstail'
+    'firstspell'
   )
   _arguments -C \
     '(- *)'{-h,--help}'[Print help information]' \

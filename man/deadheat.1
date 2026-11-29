@@ -6,7 +6,7 @@ deadheat \- two-lane coding agent duel runner, close-call adjudicator, and serie
 .br
 \fBdeadheat\fR \fICOMMAND\fR [\fIOPTIONS\fR] \fIFILE\fR ...
 .SH DESCRIPTION
-\fBdeadheat\fR races two competing model attempts at one task in isolated workspace directories, decides the winner from suite pass/fail status, elapsed wall-clock seconds, optional handicaps, and the fixed five-percent close-call band, salvages defeated patches, and prints thirty-six offline analytical readings across races, standings, series, and championships.
+\fBdeadheat\fR races two competing model attempts at one task in isolated workspace directories, decides the winner from suite pass/fail status, elapsed wall-clock seconds, optional handicaps, and the fixed five-percent close-call band, salvages defeated patches, and prints thirty-seven offline analytical readings across races, standings, series, and championships.
 .SH COMMANDS
 .TP
 \fBrun <spec.json>\fR
@@ -33,12 +33,12 @@ Compare each race's scratch winner against its handicap-adjusted winner (flipped
 \fBchampionship | totals | pairing <championship.json>\fR
 Summarize multi-series championships, aggregate model totals, and head-to-head pairings.
 .TP
-\fBcomeback | distance | rally | deadlock | streak | cluster | closing | opening | turns | lead | crossings | tenure | depths | spells | reigns | place | peak | recovery | laststand | firststand | firststrike | firstreign | lastreign | leadchanges | outset | tail | crosshead | crosstail <championship.json>\fR
-Run the twenty-eight trajectory, momentum, reign, and deficit championship readings.
+\fBcomeback | distance | rally | deadlock | streak | cluster | closing | opening | turns | lead | crossings | tenure | depths | spells | reigns | place | peak | recovery | laststand | firststand | firststrike | firstreign | lastreign | leadchanges | outset | tail | crosshead | crosstail | firstspell <championship.json>\fR
+Run the twenty-nine trajectory, momentum, reign, and deficit championship readings.
 .SH EXIT STATUS
 .TP
 \fB0\fR
-Help text printed, race executed cleanly (run), patch adopted or discarded (adopt or discard), or report printed cleanly.
+Help text printed, race executed cleanly (run), patch adopted or discarded (adopt or discard), or report printed cleanly. An output from 4097 to 8191 bytes is attempted on stdout only at the end and the failure is absorbed on a closed pipe, the command exiting with the status it carries on a live pipe.
 .TP
 \fB1\fR
 Malformed JSON refused with structured defect lines on stdout, unreadable or non-UTF-8 input file, existing workspace directory or malformed attempt result on run, 4300-digit integer overflow, adopt or discard invoked on a valid race with no winner, filesystem write failure, or closed stdout pipe on large output (>= 8192 bytes).

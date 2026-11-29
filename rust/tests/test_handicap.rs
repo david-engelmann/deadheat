@@ -1262,6 +1262,37 @@ fn every_standing_golden_still_matches_byte_for_byte() {
             assert_eq!(rendered, golden, "{name}");
             continue;
         }
+        // Altered at the Round 41 slice for its named mechanical
+        // consequence. The firstspell examples of DH-81 add thirty
+        // two goldens whose stems name championships rather than a race,
+        // so the sweep reads them through the championship loader
+        // and the firstspell report before the generic race
+        // reading can misread their sources. The two counts
+        // below rise by forty five each this round, the thirty
+        // two firstspell goldens here and the thirteen constructed
+        // sibling goldens the standing streak, cluster, rally,
+        // deadlock, distance, comebacks, closing, opening,
+        // crossings, tenure, depths, spells, and reigns arms
+        // already read over the constructed firstspell stem, the
+        // unadjusted count rising with them because every race
+        // of the championships stands unadjusted.
+        if let Some(stem) = name.strip_suffix("-firstspell.txt") {
+            let source = golden_path.with_file_name(format!("{stem}.json"));
+            let (championship, defects) = deadheat::championship::load_championship_file(&source);
+            assert_eq!(defects, Vec::<String>::new(), "{name}");
+            let championship = championship.expect("a championship");
+            if championship
+                .series
+                .iter()
+                .flat_map(|series| series.races.iter())
+                .all(race_is_unadjusted)
+            {
+                unadjusted += 1;
+            }
+            let rendered = deadheat::firstspell::firstspell_report(&championship).join("\n") + "\n";
+            assert_eq!(rendered, golden, "{name}");
+            continue;
+        }
         // Altered at the Round 40 slice for its named mechanical
         // consequence. The crosstail examples of DH-79 add thirty
         // one goldens whose stems name championships rather than a race,
@@ -1524,10 +1555,14 @@ fn every_standing_golden_still_matches_byte_for_byte() {
         assert_eq!(rendered, golden, "{name}");
     }
     // The counts stand at seven hundred
-    // goldens and six hundred ninety six
-    // unadjusted after the Round 40 enrolment
-    // counted at the crosstail arm above, forty
-    // four of each over the six hundred fifty
+    // forty five goldens and seven hundred
+    // forty one unadjusted after the Round 41 enrolment
+    // counted at the firstspell arm above, forty
+    // five of each over the seven hundred
+    // and six hundred ninety six the Round 40
+    // enrolment left standing after counting
+    // at the crosstail arm, forty four of
+    // each over the six hundred fifty
     // six and six hundred fifty two the Round 39
     // enrolment left standing after counting
     // at the crosshead arm, forty three of
@@ -1591,6 +1626,6 @@ fn every_standing_golden_still_matches_byte_for_byte() {
     // golden standing byte for byte as it stood, so no
     // golden joins at that round, no arm joins the
     // chain, and the counts stand unmoved.
-    assert_eq!(goldens.len(), 700);
-    assert_eq!(unadjusted, 696);
+    assert_eq!(goldens.len(), 745);
+    assert_eq!(unadjusted, 741);
 }

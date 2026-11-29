@@ -1,0 +1,32 @@
+comebacks
+series 1, the constructed firstspell drill one
+firstspell-ash against firstspell-birch, first to 6 wins
+race 1, firstspell drill one race one, firstspell-ash wins
+race 2, firstspell drill one race two, firstspell-ash wins
+race 3, firstspell drill one race three, firstspell-ash wins
+race 4, firstspell drill one race four, firstspell-birch wins
+race 5, firstspell drill one race five, firstspell-birch wins
+race 6, firstspell drill one race six, firstspell-birch wins
+race 7, firstspell drill one race seven, firstspell-ash wins
+race 8, firstspell drill one race eight, firstspell-birch wins
+race 9, firstspell drill one race nine, firstspell-ash wins
+race 10, firstspell drill one race ten, firstspell-birch wins
+race 11, firstspell drill one race eleven, firstspell-birch wins
+first decided race, race 1, firstspell-birch lost to firstspell-ash
+series winner, firstspell-birch, firstspell-ash 5 race wins, firstspell-birch 6 race wins, 0 no results
+series 2, the constructed firstspell drill two
+firstspell-ash against firstspell-birch, first to 6 wins
+race 1, firstspell drill two race one, firstspell-birch wins
+race 2, firstspell drill two race two, firstspell-ash wins
+race 3, firstspell drill two race three, firstspell-birch wins
+race 4, firstspell drill two race four, firstspell-birch wins
+race 5, firstspell drill two race five, firstspell-birch wins
+race 6, firstspell drill two race six, firstspell-ash wins
+race 7, firstspell drill two race seven, firstspell-ash wins
+race 8, firstspell drill two race eight, firstspell-ash wins
+race 9, firstspell drill two race nine, firstspell-birch wins
+race 10, firstspell drill two race ten, firstspell-ash wins
+race 11, firstspell drill two race eleven, firstspell-ash wins
+first decided race, race 1, firstspell-ash lost to firstspell-birch
+series winner, firstspell-ash, firstspell-ash 6 race wins, firstspell-birch 5 race wins, 0 no results
+comebacks, 2 series, 2 from behind, 0 from the front
