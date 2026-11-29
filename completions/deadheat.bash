@@ -4,7 +4,7 @@ _deadheat() {
   COMPREPLY=()
   cur="${COMP_WORDS[COMP_CWORD]}"
   if [[ $COMP_CWORD -eq 1 ]]; then
-    COMPREPLY=( $(compgen -W "run race closecall adopt discard standings series flip championship totals pairing comeback distance rally deadlock streak cluster closing opening turns lead crossings tenure depths spells reigns place peak recovery laststand firststand firststrike firstreign lastreign leadchanges outset tail crosshead crosstail -h --help" -- "$cur") )
+    COMPREPLY=( $(compgen -W "run race closecall adopt discard standings series flip championship totals pairing comeback distance rally deadlock streak cluster closing opening turns lead crossings tenure depths spells reigns place peak recovery laststand firststand firststrike firstreign lastreign leadchanges outset tail crosshead crosstail firstspell -h --help" -- "$cur") )
     return 0
   fi
   if [[ "${COMP_WORDS[1]}" == "race" && "$cur" == -* ]]; then
