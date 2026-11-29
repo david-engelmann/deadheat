@@ -1,0 +1,30 @@
+deadlock
+series 1, the constructed lastspell drill one
+lastspell-ash against lastspell-birch, first to 6 wins
+race 1, lastspell drill one race one, lastspell-ash wins
+race 2, lastspell drill one race two, lastspell-birch wins
+race 3, lastspell drill one race three, lastspell-ash wins
+race 4, lastspell drill one race four, lastspell-birch wins
+race 5, lastspell drill one race five, lastspell-ash wins
+race 6, lastspell drill one race six, lastspell-ash wins
+race 7, lastspell drill one race seven, lastspell-birch wins
+race 8, lastspell drill one race eight, lastspell-birch wins
+race 9, lastspell drill one race nine, lastspell-birch wins
+race 10, lastspell drill one race ten, lastspell-birch wins
+stood level after 3 of its decided races
+series winner, lastspell-birch, lastspell-ash 4 race wins, lastspell-birch 6 race wins, 0 no results
+series 2, the constructed lastspell drill two
+lastspell-ash against lastspell-birch, first to 6 wins
+race 1, lastspell drill two race one, lastspell-birch wins
+race 2, lastspell drill two race two, lastspell-ash wins
+race 3, lastspell drill two race three, lastspell-birch wins
+race 4, lastspell drill two race four, lastspell-birch wins
+race 5, lastspell drill two race five, lastspell-ash wins
+race 6, lastspell drill two race six, lastspell-ash wins
+race 7, lastspell drill two race seven, lastspell-birch wins
+race 8, lastspell drill two race eight, lastspell-ash wins
+race 9, lastspell drill two race nine, lastspell-ash wins
+race 10, lastspell drill two race ten, lastspell-ash wins
+stood level after 3 of its decided races
+series winner, lastspell-ash, lastspell-ash 6 race wins, lastspell-birch 4 race wins, 0 no results
+deadlock, 2 series, 2 deadlocked, 0 clear, 0 no winner

@@ -250,6 +250,10 @@ name = "test_firstspell"
 path = "rust/tests/test_firstspell.rs"
 
 [[test]]
+name = "test_lastspell"
+path = "rust/tests/test_lastspell.rs"
+
+[[test]]
 name = "test_fold"
 path = "rust/tests/test_fold.rs"
 

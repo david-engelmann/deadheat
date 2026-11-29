@@ -27,6 +27,7 @@ pub mod firststrike;
 pub mod flips;
 pub mod json;
 pub mod lastreign;
+pub mod lastspell;
 pub mod laststand;
 pub mod leadchanges;
 pub mod leads;
