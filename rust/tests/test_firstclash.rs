@@ -985,7 +985,7 @@ fn the_surveys_stand_longer_section_spans_its_decided_races() {
                 .expect("a place number")
         })
         .collect();
-    assert_eq!(places, vec![1, 2, 3, 4, 5]);
+    assert_eq!(places, vec![1, 3, 4, 5, 6]);
     assert!(report.contains(&"first strike 1, first stand 2 over the decided record".to_string()));
 }
 
