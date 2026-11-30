@@ -23,6 +23,7 @@ use crate::crosstail::crosstail_report;
 use crate::deadlocks::deadlock_report;
 use crate::depths::depths_report;
 use crate::distances::distance_report;
+use crate::firstclash::firstclash_report;
 use crate::firstreign::firstreign_report;
 use crate::firstspell::firstspell_report;
 use crate::firststand::firststand_report;
@@ -386,7 +387,7 @@ fn spec_max_invocation(spec: &ParserSpec) -> usize {
 
 fn top_spec() -> ParserSpec {
     let mut commands = action(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell}",
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}",
         None,
     );
     commands.subactions = vec![
@@ -545,16 +546,20 @@ fn top_spec() -> ParserSpec {
             "lastspell",
             Some("print the lastspell report for one championship file"),
         ),
+        action(
+            "firstclash",
+            Some("print the firstclash report for one championship file"),
+        ),
     ];
     let mut spec = ParserSpec {
         prog: "deadheat",
         description: Some("Race two attempts at one task and keep the standings."),
         opt_usage: "[-h]",
         pos_usage:
-            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell} ...",
+            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash} ...",
         opt_parts: vec!["[-h]"],
         pos_parts: vec![
-            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell}",
+            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}",
             "...",
         ],
         positionals: vec![commands],
@@ -903,6 +908,14 @@ fn sub_spec(command: &str) -> ParserSpec {
         ),
         "lastspell" => (
             "deadheat lastspell",
+            vec![action("file", None)],
+            vec![help_action()],
+            "[-h]",
+            "file",
+            vec!["file"],
+        ),
+        "firstclash" => (
+            "deadheat firstclash",
             vec![action("file", None)],
             vec![help_action()],
             "[-h]",
@@ -1346,7 +1359,7 @@ fn is_help_token(text: &PText, has_standings: bool) -> bool {
     false
 }
 
-const COMMANDS: [&str; 41] = [
+const COMMANDS: [&str; 42] = [
     "race",
     "adopt",
     "discard",
@@ -1388,6 +1401,7 @@ const COMMANDS: [&str; 41] = [
     "crosstail",
     "firstspell",
     "lastspell",
+    "firstclash",
 ];
 
 /// Run the command line over the given arguments at the given
@@ -1463,7 +1477,7 @@ fn invalid_choice(spec: &ParserSpec, columns: usize, value: &PText) -> Outcome {
         spec,
         columns,
         &format!(
-            "argument command: invalid choice: {} (choose from 'race', 'adopt', 'discard', 'standings', 'closecall', 'series', 'championship', 'flip', 'totals', 'pairing', 'comeback', 'distance', 'run', 'rally', 'deadlock', 'streak', 'cluster', 'closing', 'opening', 'turns', 'lead', 'crossings', 'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell')",
+            "argument command: invalid choice: {} (choose from 'race', 'adopt', 'discard', 'standings', 'closecall', 'series', 'championship', 'flip', 'totals', 'pairing', 'comeback', 'distance', 'run', 'rally', 'deadlock', 'streak', 'cluster', 'closing', 'opening', 'turns', 'lead', 'crossings', 'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')",
             py_repr(value)
         ),
     )
@@ -1657,6 +1671,7 @@ fn run_subcommand(
         "crosstail" => command_crosstail(&values[0]),
         "firstspell" => command_firstspell(&values[0]),
         "lastspell" => command_lastspell(&values[0]),
+        "firstclash" => command_firstclash(&values[0]),
         _ => unreachable!("a known command"),
     }
 }
@@ -2004,6 +2019,17 @@ fn command_firstspell(file: &PText) -> Outcome {
     }
     Outcome::plain(
         firstspell_report(&championship.expect("a clean championship")),
+        0,
+    )
+}
+
+fn command_firstclash(file: &PText) -> Outcome {
+    let (championship, defects) = load_championship_file(&path_from_arg(file));
+    if !defects.is_empty() {
+        return print_defects("invalid championship file", defects);
+    }
+    Outcome::plain(
+        firstclash_report(&championship.expect("a clean championship")),
         0,
     )
 }

@@ -25,6 +25,7 @@ use deadheat::crosstail::crosstail_report;
 use deadheat::deadlocks::deadlock_report;
 use deadheat::depths::depths_report;
 use deadheat::distances::distance_report;
+use deadheat::firstclash::firstclash_report;
 use deadheat::firstreign::firstreign_report;
 use deadheat::firstspell::firstspell_report;
 use deadheat::firststand::firststand_report;
@@ -2257,5 +2258,42 @@ fn the_lastspell_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-lastspell.txt"))
         .expect("the lastspell golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+#[test]
+fn the_firstclash_report_fences_its_fields() {
+    // The Round 43 enrolment. The firstclash report
+    // of the championship example standing whole at
+    // its two lines, the header and the closing, no
+    // section standing for either series, both series
+    // standing strike longer, its lines carrying no
+    // field a break can forge, the report standing as
+    // its golden stands. It falls under LL-1, the
+    // closing runs moving the closing there, under
+    // LL-5, the classes standing exchanged there, and
+    // under LL-6, the sections standing for the strike
+    // longer series there. It stands under LL-2,
+    // LL-3, LL-4, LL-7, and LL-8, the last stands, the
+    // first reigns, the first spells, the longest
+    // runs, and the longest stands leaving both series
+    // strike longer there. It fails on
+    // the pre round tree by compile absence, the firstclash
+    // module standing absent there.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = firstclash_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "firstclash",
+            "firstclash, 2 series, 2 strike longer, 0 stand longer, 0 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-firstclash.txt"))
+        .expect("the firstclash golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
