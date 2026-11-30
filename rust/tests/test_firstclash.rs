@@ -939,9 +939,9 @@ fn the_surveys_stand_longer_section_spans_its_decided_races() {
     // championship. Its section's race lines
     // stand numbered by the counting walk's
     // place among the decided races at the
-    // record places one to five entire, every
-    // race of its record standing decided and
-    // no place standing skipped inside the
+    // record places one, three, four, five,
+    // and six, the second race standing as a
+    // no result, its place skipped inside the
     // span, and its figure line stands at a
     // first strike of one and a first stand of
     // two. Fails under LL-1, its closing run
