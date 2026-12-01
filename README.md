@@ -88,7 +88,7 @@ verdict, prime-1 wins
 | Decide a close call from recorded adjudication entries at confidence four fifths or higher | Ask a model to adjudicate, or name a winner for a close call no entry decides |
 | Print race, series, championship, and reading reports over the files it is given | Make network calls from its own code |
 | Run one shell command per attempt with `run`, each in its own directory under one workspace | Sandbox those commands, which run in the local shell and may use the network |
-| Write the losing patch into a patches folder with `adopt` and remove it with `discard` | Check that folder for symlinks, so a patch path that is a symlink is followed to its target |
+| Write the losing patch into a patches folder with `adopt` and remove it with `discard` | Check that folder for symlinks, so `adopt` writes through a symlinked patch path to its target and `discard` removes only the link |
 
 ## Related repos
 
