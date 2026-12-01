@@ -70,7 +70,7 @@ loser prime-1 in home worktree went red in 812.4 seconds
 margin 171.65 seconds between the two finishes
 ```
 
-When both attempts go green and the finishes differ by a nonzero gap of at most five percent of the slower one, the race is a close call. An exact tie is not a close call and goes to the attempt that stands first in the record. `./target/debug/deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
+When both attempts go green and their adjusted finishes differ by a nonzero gap of at most five percent of the slower one, the race is a close call. An exact tie of adjusted finishes is not a close call and goes to the attempt that stands first in the record. `./target/debug/deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
 
 ```text
 closecall tighten the retry budget
@@ -88,7 +88,7 @@ verdict, prime-1 wins
 | Decide a close call from recorded adjudication entries at confidence four fifths or higher | Ask a model to adjudicate, or name a winner for a close call no entry decides |
 | Print race, series, championship, and reading reports over the files it is given | Make network calls from its own code |
 | Run one shell command per attempt with `run`, each in its own directory under one workspace | Sandbox those commands, which run in the local shell and may use the network |
-| Write the losing patch into a patches folder with `adopt` and remove it with `discard` | Write anywhere outside the patches folder it is named |
+| Write the losing patch into a patches folder with `adopt` and remove it with `discard` | Check that folder for symlinks, so a patch path that is a symlink is followed to its target |
 
 ## Related repos
 
