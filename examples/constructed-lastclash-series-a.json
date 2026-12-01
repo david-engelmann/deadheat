@@ -1,0 +1,199 @@
+{
+ "models": [
+  "lastclash-ash",
+  "lastclash-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "lastclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92101
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92124
+    }
+   ],
+   "task": "lastclash drill one race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92147
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "lastclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92170
+    }
+   ],
+   "task": "lastclash drill one race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92193
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "lastclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92216
+    }
+   ],
+   "task": "lastclash drill one race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "lastclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92239
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92262
+    }
+   ],
+   "task": "lastclash drill one race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92285
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "lastclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92308
+    }
+   ],
+   "task": "lastclash drill one race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "lastclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92331
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92354
+    }
+   ],
+   "task": "lastclash drill one race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "lastclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92377
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92400
+    }
+   ],
+   "task": "lastclash drill one race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "lastclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92423
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "lastclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92446
+    }
+   ],
+   "task": "lastclash drill one race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "lastclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 92469
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "lastclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 92492
+    }
+   ],
+   "task": "lastclash drill one race nine"
+  }
+ ],
+ "task": "the constructed lastclash drill one",
+ "wins_target": 5
+}
