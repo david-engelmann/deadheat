@@ -718,7 +718,7 @@ sys.exit(1 if failed else 0)
 }
 
 #[test]
-fn the_depths_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_depths_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 23 enrolment, its brace list restated at the Round 25
     // enrolment as the charged mechanical consequence of the spells command
     // joining the list and restated again at the Round 26 enrolment as the
@@ -751,14 +751,14 @@ fn the_depths_command_stands_named_among_the_forty_two_in_the_help_text() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it. The top level help names all forty two
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top level help names all forty three
     // commands in their standing order with depths standing after tenure
-    // and firstclash last after lastspell, and the subcommand list carries
+    // and lastclash last after firstclash, and the subcommand list carries
     // the depths line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the depths report for one championship file"));
 }
@@ -768,7 +768,7 @@ fn the_depths_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 23 enrolment. The depths command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name depth is refused as an invalid choice
-    // naming all forty two commands, the choice list restated at the Round
+    // naming all forty three commands, the choice list restated at the Round
     // 25 enrolment as the charged mechanical consequence of the spells
     // command joining it and restated again at the Round 26 enrolment as
     // the charged mechanical consequence of the reigns command joining it
@@ -800,7 +800,7 @@ fn the_depths_command_refuses_a_missing_file_and_a_near_miss_name() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it, as every sibling near miss stands
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every sibling near miss stands
     // refused.
     let (_, err, code) = run_cli(&["depths"]);
     assert_eq!(code, 2);
@@ -815,7 +815,7 @@ fn the_depths_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'depth' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -838,7 +838,7 @@ fn the_depths_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_spells_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_spells_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 25 enrolment, its brace list restated at the Round 26
     // enrolment as the charged mechanical consequence of the reigns command
     // joining the list and restated again at the Round 28 enrolment as the
@@ -869,14 +869,13 @@ fn the_spells_command_stands_named_among_the_forty_two_in_the_help_text() {
     // it and restated again at the Round 42 enrolment as the charged
     // mechanical consequence of the lastspell command joining it and
     // restated again at the Round 43 enrolment as the charged mechanical
-    // consequence of the firstclash command joining it. The top level help
-    // names all forty two commands in their standing order with firstclash
-    // last after lastspell, and the subcommand list carries the spells line
+    // consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top level help
+    // names all forty three commands in their standing order with lastclash last after firstclash, and the subcommand list carries the spells line
     // with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the spells report for one championship file"));
 }
@@ -886,7 +885,7 @@ fn the_spells_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 25 enrolment. The spells command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name spell is refused as an invalid choice
-    // naming all forty two commands, the choice list restated at the Round
+    // naming all forty three commands, the choice list restated at the Round
     // 26 enrolment as the charged mechanical consequence of the reigns
     // command joining it and restated again at the Round 28 enrolment as
     // the charged mechanical consequence of the place command joining it
@@ -916,7 +915,7 @@ fn the_spells_command_refuses_a_missing_file_and_a_near_miss_name() {
     // it and restated again at the Round 42 enrolment as the charged
     // mechanical consequence of the lastspell command joining it and
     // restated again at the Round 43 enrolment as the charged mechanical
-    // consequence of the firstclash command joining it, as every sibling
+    // consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every sibling
     // near miss stands refused.
     let (_, err, code) = run_cli(&["spells"]);
     assert_eq!(code, 2);
@@ -931,7 +930,7 @@ fn the_spells_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'spell' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -955,7 +954,7 @@ fn the_spells_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_reigns_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_reigns_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 26 enrolment, its brace list restated at the Round 28
     // enrolment as the charged mechanical consequence of the place command
     // joining the list and restated again at the Round 29 enrolment as the
@@ -984,14 +983,14 @@ fn the_reigns_command_stands_named_among_the_forty_two_in_the_help_text() {
     // command joining it and restated again at the Round 42 enrolment as
     // the charged mechanical consequence of the lastspell command joining
     // it and restated again at the Round 43 enrolment as the charged
-    // mechanical consequence of the firstclash command joining it. The top
-    // level help names all forty two commands in their standing order with
-    // firstclash last after lastspell, and the subcommand list carries the
+    // mechanical consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top
+    // level help names all forty three commands in their standing order with
+    // lastclash last after firstclash, and the subcommand list carries the
     // reigns line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the reigns report for one championship file"));
 }
@@ -1001,7 +1000,7 @@ fn the_reigns_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 26 enrolment. The reigns command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name reign is refused as an invalid choice
-    // naming all forty two commands, the choice list restated at the Round
+    // naming all forty three commands, the choice list restated at the Round
     // 28 enrolment as the charged mechanical consequence of the place
     // command joining it and restated again at the Round 29 enrolment as
     // the charged mechanical consequence of the peak command joining it and
@@ -1029,7 +1028,7 @@ fn the_reigns_command_refuses_a_missing_file_and_a_near_miss_name() {
     // command joining it and restated again at the Round 42 enrolment as
     // the charged mechanical consequence of the lastspell command joining
     // it and restated again at the Round 43 enrolment as the charged
-    // mechanical consequence of the firstclash command joining it, as every
+    // mechanical consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every
     // sibling near miss stands refused.
     let (_, err, code) = run_cli(&["reigns"]);
     assert_eq!(code, 2);
@@ -1044,7 +1043,7 @@ fn the_reigns_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'reign' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -1068,7 +1067,7 @@ fn the_reigns_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_place_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_place_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 28 enrolment, its brace list restated at the Round 29
     // enrolment as the charged mechanical consequence of the peak command
     // joining the list and restated again at the Round 30 enrolment as the
@@ -1096,13 +1095,13 @@ fn the_place_command_stands_named_among_the_forty_two_in_the_help_text() {
     // at the Round 42 enrolment as the charged mechanical consequence of
     // the lastspell command joining it and restated again at the Round 43
     // enrolment as the charged mechanical consequence of the firstclash
-    // command joining it. The top level help names all forty two commands
-    // in their standing order with firstclash last after lastspell, and the
+    // command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top level help names all forty three commands
+    // in their standing order with lastclash last after firstclash, and the
     // subcommand list carries the place line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the place report for one championship file"));
 }
@@ -1112,7 +1111,7 @@ fn the_place_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 28 enrolment. The place command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name plac is refused as an invalid choice
-    // naming all forty two commands, the choice list restated at the Round
+    // naming all forty three commands, the choice list restated at the Round
     // 29 enrolment as the charged mechanical consequence of the peak
     // command joining it and restated again at the Round 30 enrolment as
     // the charged mechanical consequence of the recovery command joining it
@@ -1139,7 +1138,7 @@ fn the_place_command_refuses_a_missing_file_and_a_near_miss_name() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it, as every sibling near miss stands
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every sibling near miss stands
     // refused.
     let (_, err, code) = run_cli(&["place"]);
     assert_eq!(code, 2);
@@ -1154,7 +1153,7 @@ fn the_place_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'plac' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -1178,7 +1177,7 @@ fn the_place_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_peak_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_peak_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 29 enrolment, its brace list restated at the Round 30
     // enrolment as the charged mechanical consequence of the recovery
     // command joining it and restated again at the Round 31 enrolment as
@@ -1204,14 +1203,13 @@ fn the_peak_command_stands_named_among_the_forty_two_in_the_help_text() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it. The top level help names all forty two
-    // commands in their standing order with firstclash last after
-    // lastspell, and the subcommand list carries the peak line with its own
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top level help names all forty three
+    // commands in their standing order with lastclash last after firstclash, and the subcommand list carries the peak line with its own
     // text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the peak report for one championship file"));
 }
@@ -1221,7 +1219,7 @@ fn the_peak_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 29 enrolment. The peak command with no file named draws the
     // required argument refusal in its own name at exit status 2, and the
     // near miss command name pea is refused as an invalid choice naming all
-    // forty two commands, the choice list restated at the Round 30
+    // forty three commands, the choice list restated at the Round 30
     // enrolment as the charged mechanical consequence of the recovery
     // command joining it and restated again at the Round 31 enrolment as
     // the charged mechanical consequence of the laststand command joining
@@ -1246,7 +1244,7 @@ fn the_peak_command_refuses_a_missing_file_and_a_near_miss_name() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it, as every sibling near miss stands
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every sibling near miss stands
     // refused.
     let (_, err, code) = run_cli(&["peak"]);
     assert_eq!(code, 2);
@@ -1261,7 +1259,7 @@ fn the_peak_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'pea' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -1285,7 +1283,7 @@ fn the_peak_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_recovery_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_recovery_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 30 enrolment, its brace list restated at the Round 31
     // enrolment as the charged mechanical consequence of the laststand
     // command joining it and restated again at the Round 32 enrolment as
@@ -1309,14 +1307,13 @@ fn the_recovery_command_stands_named_among_the_forty_two_in_the_help_text() {
     // it and restated again at the Round 42 enrolment as the charged
     // mechanical consequence of the lastspell command joining it and
     // restated again at the Round 43 enrolment as the charged mechanical
-    // consequence of the firstclash command joining it. The top level help
-    // names all forty two commands in their standing order with firstclash
-    // last after lastspell, and the subcommand list carries the recovery
+    // consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top level help
+    // names all forty three commands in their standing order with lastclash last after firstclash, and the subcommand list carries the recovery
     // line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the recovery report for one championship file"));
 }
@@ -1326,7 +1323,7 @@ fn the_recovery_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 30 enrolment. The recovery command with no file named draws
     // the required argument refusal in its own name at exit status 2, and
     // the near miss command name recover is refused as an invalid choice
-    // naming all forty two commands, the choice list restated at the Round
+    // naming all forty three commands, the choice list restated at the Round
     // 31 enrolment as the charged mechanical consequence of the laststand
     // command joining it and restated again at the Round 32 enrolment as
     // the charged mechanical consequence of the firststand command joining
@@ -1349,7 +1346,7 @@ fn the_recovery_command_refuses_a_missing_file_and_a_near_miss_name() {
     // it and restated again at the Round 42 enrolment as the charged
     // mechanical consequence of the lastspell command joining it and
     // restated again at the Round 43 enrolment as the charged mechanical
-    // consequence of the firstclash command joining it, as every sibling
+    // consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every sibling
     // near miss stands refused.
     let (_, err, code) = run_cli(&["recovery"]);
     assert_eq!(code, 2);
@@ -1364,7 +1361,7 @@ fn the_recovery_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'recover' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -1388,7 +1385,7 @@ fn the_recovery_command_prints_the_report_for_the_constructed_pair() {
 }
 
 #[test]
-fn the_laststand_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_laststand_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 31 enrolment, its brace list restated at the Round 32
     // enrolment as the charged mechanical consequence of the firststand
     // command joining it and restated again at the Round 33 enrolment as
@@ -1410,14 +1407,14 @@ fn the_laststand_command_stands_named_among_the_forty_two_in_the_help_text() {
     // command joining it and restated again at the Round 42 enrolment as
     // the charged mechanical consequence of the lastspell command joining
     // it and restated again at the Round 43 enrolment as the charged
-    // mechanical consequence of the firstclash command joining it. The top
-    // level help names all forty two commands in their standing order with
-    // firstclash last after lastspell, and the subcommand list carries the
+    // mechanical consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The top
+    // level help names all forty three commands in their standing order with
+    // lastclash last after firstclash, and the subcommand list carries the
     // laststand line with its own text.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the laststand report for one championship file"));
 }
@@ -1427,7 +1424,7 @@ fn the_laststand_command_refuses_a_missing_file_and_a_near_miss_name() {
     // The Round 31 enrolment. The laststand command with no file named
     // draws the required argument refusal in its own name at exit status 2,
     // and the near miss command name laststan is refused as an invalid
-    // choice naming all forty two commands, the choice list restated at the
+    // choice naming all forty three commands, the choice list restated at the
     // Round 32 enrolment as the charged mechanical consequence of the
     // firststand command joining it and restated again at the Round 33
     // enrolment as the charged mechanical consequence of the firststrike
@@ -1449,7 +1446,7 @@ fn the_laststand_command_refuses_a_missing_file_and_a_near_miss_name() {
     // at the Round 42 enrolment as the charged mechanical consequence of
     // the lastspell command joining it and restated again at the Round 43
     // enrolment as the charged mechanical consequence of the firstclash
-    // command joining it, as every sibling near miss stands refused.
+    // command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it, as every sibling near miss stands refused.
     let (_, err, code) = run_cli(&["laststand"]);
     assert_eq!(code, 2);
     let last = err.lines().last().expect("an error line").to_string();
@@ -1463,7 +1460,7 @@ fn the_laststand_command_refuses_a_missing_file_and_a_near_miss_name() {
     let last = err.lines().last().expect("an error line").to_string();
     assert!(last.contains("invalid choice: 'laststan' (choose from 'race'"));
     assert!(last.ends_with(
-        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash')"
+        "'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash')"
     ));
 }
 
@@ -1542,7 +1539,7 @@ fn the_firststand_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firststand_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_firststand_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 32 enrolment, its brace list restated at the Round 33
     // enrolment as the charged mechanical consequence of the firststrike
     // command joining it and restated again at the Round 34 enrolment as
@@ -1563,17 +1560,16 @@ fn the_firststand_command_stands_named_among_the_forty_two_in_the_help_text() {
     // at the Round 42 enrolment as the charged mechanical consequence of
     // the lastspell command joining it and restated again at the Round 43
     // enrolment as the charged mechanical consequence of the firstclash
-    // command joining it. The firststand command standing named among all
-    // forty two commands in the help text, the command table declared and
-    // counted at forty two with firstclash standing last in it after
-    // lastspell, and the subcommand list carrying the firststand line with
+    // command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The firststand command standing named among all
+    // forty three commands in the help text, the command table declared and
+    // counted at forty three with lastclash standing last in it after firstclash, and the subcommand list carrying the firststand line with
     // its own text. The pin is characterization under the variant family,
     // the table's own statement standing outside DH-62's reading, so it
     // falls under no variant of Z-1 to Z-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the firststand report for one championship file"));
 }
@@ -1641,7 +1637,7 @@ fn the_firststrike_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firststrike_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_firststrike_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 33 enrolment, its brace list restated at the Round 34
     // enrolment as the charged mechanical consequence of the firstreign
     // command joining it and restated again at the Round 35 enrolment as
@@ -1660,17 +1656,16 @@ fn the_firststrike_command_stands_named_among_the_forty_two_in_the_help_text() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it. The firststrike command standing named
-    // among all forty two commands in the help text, the command table
-    // declared and counted at forty two with firstclash standing last in it
-    // after lastspell, and the subcommand list carrying the firststrike
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The firststrike command standing named
+    // among all forty three commands in the help text, the command table
+    // declared and counted at forty three with lastclash standing last in it after firstclash, and the subcommand list carrying the firststrike
     // line with its own text. The pin is characterization under the variant
     // family, the table's own statement standing outside DH-64's reading,
     // so it falls under no variant of AA-1 to AA-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the firststrike report for one championship file"));
 }
@@ -1737,7 +1732,7 @@ fn the_firstreign_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firstreign_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_firstreign_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 34 enrolment, its brace list restated at the Round 35
     // enrolment as the charged mechanical consequence of the lastreign
     // command joining it and restated again at the Round 36 enrolment as
@@ -1754,17 +1749,16 @@ fn the_firstreign_command_stands_named_among_the_forty_two_in_the_help_text() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it. The firstreign command standing named
-    // among all forty two commands in the help text, the command table
-    // declared and counted at forty two with firstclash standing last in it
-    // after lastspell, and the subcommand list carrying the firstreign line
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The firstreign command standing named
+    // among all forty three commands in the help text, the command table
+    // declared and counted at forty three with lastclash standing last in it after firstclash, and the subcommand list carrying the firstreign line
     // with its own text. The pin is characterization under the variant
     // family, the table's own statement standing outside DH-66's reading,
     // so it falls under no variant of BB-1 to BB-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the firstreign report for one championship file"));
 }
@@ -1831,7 +1825,7 @@ fn the_lastreign_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_lastreign_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_lastreign_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 35 enrolment, its brace list restated at the Round 36
     // enrolment as the charged mechanical consequence of the leadchanges
     // command joining it and restated again at the Round 37 enrolment as
@@ -1846,17 +1840,16 @@ fn the_lastreign_command_stands_named_among_the_forty_two_in_the_help_text() {
     // it and restated again at the Round 42 enrolment as the charged
     // mechanical consequence of the lastspell command joining it and
     // restated again at the Round 43 enrolment as the charged mechanical
-    // consequence of the firstclash command joining it. The lastreign
-    // command standing named among all forty two commands in the help text,
-    // the command table declared and counted at forty two with firstclash
-    // standing last in it after lastspell, and the subcommand list carrying
+    // consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The lastreign
+    // command standing named among all forty three commands in the help text,
+    // the command table declared and counted at forty three with lastclash standing last in it after firstclash, and the subcommand list carrying
     // the lastreign line with its own text. The pin is characterization
     // under the variant family, the table's own statement standing outside
     // DH-68's reading, so it falls under no variant of CC-1 to CC-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the lastreign report for one championship file"));
 }
@@ -1925,7 +1918,7 @@ fn the_leadchanges_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_leadchanges_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_leadchanges_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 36 enrolment, its brace list restated at the Round 37
     // enrolment as the charged mechanical consequence of the outset command
     // joining it and restated again at the Round 38 enrolment as the
@@ -1938,10 +1931,10 @@ fn the_leadchanges_command_stands_named_among_the_forty_two_in_the_help_text() {
     // command joining it and restated again at the Round 42 enrolment as
     // the charged mechanical consequence of the lastspell command joining
     // it and restated again at the Round 43 enrolment as the charged
-    // mechanical consequence of the firstclash command joining it. The
-    // leadchanges command standing named among all forty two commands in
-    // the help text, the command table declared and counted at forty two
-    // with firstclash standing last in it after lastspell, and the
+    // mechanical consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The
+    // leadchanges command standing named among all forty three commands in
+    // the help text, the command table declared and counted at forty three
+    // with lastclash standing last in it after firstclash, and the
     // subcommand list carrying the leadchanges line with its own text. The
     // pin is characterization under the variant family, the table's own
     // statement standing outside DH-70's reading, so it falls under no
@@ -1949,7 +1942,7 @@ fn the_leadchanges_command_stands_named_among_the_forty_two_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the leadchanges report for one championship file"));
 }
@@ -2017,7 +2010,7 @@ fn the_outset_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_outset_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_outset_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 37 enrolment, its brace list restated at the Round 38
     // enrolment as the charged mechanical consequence of the tail command
     // joining it and restated again at the Round 39 enrolment as the
@@ -2029,17 +2022,16 @@ fn the_outset_command_stands_named_among_the_forty_two_in_the_help_text() {
     // at the Round 42 enrolment as the charged mechanical consequence of
     // the lastspell command joining it and restated again at the Round 43
     // enrolment as the charged mechanical consequence of the firstclash
-    // command joining it. The outset command standing named among all
-    // forty two commands in the help text, the command table declared and
-    // counted at forty two with firstclash standing last in it after
-    // lastspell, and the subcommand list carrying the outset line with its
+    // command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The outset command standing named among all
+    // forty three commands in the help text, the command table declared and
+    // counted at forty three with lastclash standing last in it after firstclash, and the subcommand list carrying the outset line with its
     // own text. The pin is characterization under the variant family, the
     // table's own statement standing outside DH-72's reading, so it falls
     // under no variant of EE-1 to EE-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the outset report for one championship file"));
 }
@@ -2106,7 +2098,7 @@ fn the_tail_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_tail_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_tail_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 38 enrolment, its brace list restated at the Round 39
     // enrolment as the charged mechanical consequence of the crosshead
     // command joining it and restated again at the Round 40 enrolment as
@@ -2116,17 +2108,16 @@ fn the_tail_command_stands_named_among_the_forty_two_in_the_help_text() {
     // restated again at the Round 42 enrolment as the charged mechanical
     // consequence of the lastspell command joining it and restated again at
     // the Round 43 enrolment as the charged mechanical consequence of the
-    // firstclash command joining it. The tail command standing named among
-    // all forty two commands in the help text, the command table declared
-    // and counted at forty two with firstclash standing last in it after
-    // lastspell, and the subcommand list carrying the tail line with its
+    // firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The tail command standing named among
+    // all forty three commands in the help text, the command table declared
+    // and counted at forty three with lastclash standing last in it after firstclash, and the subcommand list carrying the tail line with its
     // own text. The pin is characterization under the variant family, the
     // table's own statement standing outside DH-74's reading, so it falls
     // under no variant of FF-1 to FF-8.
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the tail report for one championship file"));
 }
@@ -2193,7 +2184,7 @@ fn the_crosshead_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_crosshead_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_crosshead_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 39 enrolment, its brace list restated at the Round 40
     // enrolment as the charged mechanical consequence of the crosstail
     // command joining it and restated again at the Round 41 enrolment as
@@ -2201,10 +2192,10 @@ fn the_crosshead_command_stands_named_among_the_forty_two_in_the_help_text() {
     // it and restated again at the Round 42 enrolment as the charged
     // mechanical consequence of the lastspell command joining it and
     // restated again at the Round 43 enrolment as the charged mechanical
-    // consequence of the firstclash command joining it. The crosshead
-    // command standing named among all forty two commands in the help
-    // text, the command table declared and counted at forty two with
-    // firstclash standing last in it after lastspell, and the subcommand
+    // consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The crosshead
+    // command standing named among all forty three commands in the help
+    // text, the command table declared and counted at forty three with
+    // lastclash standing last in it after firstclash, and the subcommand
     // list carrying the crosshead line with its own text. The pin is
     // characterization under the variant family, the table's own statement
     // standing outside DH-76's reading, so it falls under no variant of
@@ -2212,7 +2203,7 @@ fn the_crosshead_command_stands_named_among_the_forty_two_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the crosshead report for one championship file"));
 }
@@ -2280,16 +2271,16 @@ fn the_crosstail_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_crosstail_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_crosstail_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 40 enrolment, its brace list restated at the Round 41
     // enrolment as the charged mechanical consequence of the firstspell
     // command joining it and restated again at the Round 42 enrolment as
     // the charged mechanical consequence of the lastspell command joining
     // it and restated again at the Round 43 enrolment as the charged
-    // mechanical consequence of the firstclash command joining it. The
-    // crosstail command standing named among all forty two commands in the
-    // help text, the command table declared and counted at forty two with
-    // firstclash standing last in it after lastspell, and the subcommand
+    // mechanical consequence of the firstclash command joining it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The
+    // crosstail command standing named among all forty three commands in the
+    // help text, the command table declared and counted at forty three with
+    // lastclash standing last in it after firstclash, and the subcommand
     // list carrying the crosstail line with its own text. The pin is
     // characterization under the variant family, the table's own statement
     // standing outside DH-78's reading, so it falls under no variant of
@@ -2297,7 +2288,7 @@ fn the_crosstail_command_stands_named_among_the_forty_two_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the crosstail report for one championship file"));
 }
@@ -2360,14 +2351,14 @@ fn the_firstspell_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firstspell_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_firstspell_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 41 enrolment, its brace list restated at the Round 42
     // enrolment as the charged mechanical consequence of the lastspell
     // command joining it and restated again at the Round 43 enrolment as
     // the charged mechanical consequence of the firstclash command joining
-    // it. The firstspell command standing named among all forty two
+    // it and restated again at the Round 44 enrolment as the charged mechanical consequence of the lastclash command joining it. The firstspell command standing named among all forty three
     // commands in the help text, the command table declared and counted at
-    // forty two with firstclash standing last in it after lastspell, and
+    // forty three with lastclash standing last in it after firstclash, and
     // the subcommand list carrying the firstspell line with its own text.
     // The pin is characterization under the variant family, the table's own
     // statement standing outside DH-80's reading, so it falls under no
@@ -2375,7 +2366,7 @@ fn the_firstspell_command_stands_named_among_the_forty_two_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the firstspell report for one championship file"));
 }
@@ -2438,12 +2429,11 @@ fn the_lastspell_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_lastspell_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_lastspell_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 42 enrolment. The lastspell command
-    // standing named among all forty two commands in
+    // standing named among all forty three commands in
     // the help text, the command table declared and
-    // counted at forty two with firstclash standing
-    // last in it after lastspell, and the subcommand
+    // counted at forty three with lastclash standing last in it after firstclash, and the subcommand
     // list carrying the lastspell line with its own
     // text. The pin is characterization under the
     // variant family, the table's own statement
@@ -2452,7 +2442,7 @@ fn the_lastspell_command_stands_named_among_the_forty_two_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the lastspell report for one championship file"));
 }
@@ -2507,12 +2497,11 @@ fn the_firstclash_command_prints_the_championship_example_report() {
 }
 
 #[test]
-fn the_firstclash_command_stands_named_among_the_forty_two_in_the_help_text() {
+fn the_firstclash_command_stands_named_among_the_forty_three_in_the_help_text() {
     // The Round 43 enrolment. The firstclash command
-    // standing named among all forty two commands in
+    // standing named among all forty three commands in
     // the help text, the command table declared and
-    // counted at forty two with firstclash standing
-    // last in it after lastspell, and the subcommand
+    // counted at forty three with lastclash standing last in it after firstclash, and the subcommand
     // list carrying the firstclash line with its own
     // text. The pin is characterization under the
     // variant family, the table's own statement
@@ -2521,7 +2510,80 @@ fn the_firstclash_command_stands_named_among_the_forty_two_in_the_help_text() {
     let (out, _, code) = run_cli(&["--help"]);
     assert_eq!(code, 0);
     assert!(out.contains(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash}"
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
     ));
     assert!(out.contains("print the firstclash report for one championship file"));
+}
+
+#[test]
+fn the_lastclash_command_prints_the_survey_report() {
+    // The Round 44 enrolment. The lastclash command
+    // at the survey championship, its output standing
+    // byte for byte as the survey lastclash golden
+    // stands, the report the library renders over the
+    // same file, so the command surface and the library
+    // surface stand unable to part on the new reading.
+    // It falls under MM-1, MM-2, MM-3, MM-4, MM-5,
+    // MM-6, and MM-7, the first strikes, the first
+    // stands, the first reigns, the first spells, the
+    // exchange, the sections, and the longest runs
+    // moving the render there. It stands under MM-8,
+    // the longest stands classing the survey series
+    // as their last stands do there.
+    let source = examples().join("survey-championship.json");
+    let (out, _, code) = run_cli(&["lastclash", source.to_str().expect("utf8")]);
+    assert_eq!(code, 0);
+    let golden = std::fs::read_to_string(examples().join("survey-championship-lastclash.txt"))
+        .expect("a golden");
+    assert_eq!(out, golden);
+}
+
+#[test]
+fn the_lastclash_command_prints_the_championship_example_report() {
+    // The Round 44 enrolment. The lastclash command
+    // at the championship example, its output standing
+    // byte for byte as the championship lastclash
+    // golden stands, the full report over a
+    // championship whose two series stand matched and
+    // closing longer and neither section standing. It
+    // falls under MM-1, the first strike of its first
+    // series moving the render there, under MM-3, its
+    // first reign moving it there, under MM-4, its
+    // first spell of none moving it there, under MM-5,
+    // the classes standing exchanged there, under
+    // MM-6, the sections standing for the closing
+    // longer series there, and under MM-7, its first
+    // series' longest run moving the render there. It
+    // stands under MM-2 and MM-8, the first stands and
+    // the longest stands leaving both series at their
+    // lastclash classes there.
+    let source = examples().join("championship.json");
+    let (out, _, code) = run_cli(&["lastclash", source.to_str().expect("utf8")]);
+    assert_eq!(code, 0);
+    let golden =
+        std::fs::read_to_string(examples().join("championship-lastclash.txt")).expect("a golden");
+    assert_eq!(out, golden);
+    assert!(out.trim_end().ends_with(
+        "lastclash, 2 series, 1 closing longer, 0 stand longer, 1 matched, 0 no winner"
+    ));
+}
+
+#[test]
+fn the_lastclash_command_stands_named_among_the_forty_three_in_the_help_text() {
+    // The Round 44 enrolment. The lastclash command
+    // standing named among all forty three commands in
+    // the help text, the command table declared and
+    // counted at forty three with lastclash standing
+    // last in it after firstclash, and the subcommand
+    // list carrying the lastclash line with its own
+    // text. The pin is characterization under the
+    // variant family, the table's own statement
+    // standing outside DH-86's reading, so it falls
+    // under no variant of MM-1 to MM-8.
+    let (out, _, code) = run_cli(&["--help"]);
+    assert_eq!(code, 0);
+    assert!(out.contains(
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash}"
+    ));
+    assert!(out.contains("print the lastclash report for one championship file"));
 }
