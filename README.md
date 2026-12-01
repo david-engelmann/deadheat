@@ -70,7 +70,7 @@ loser prime-1 in home worktree went red in 812.4 seconds
 margin 171.65 seconds between the two finishes
 ```
 
-When both attempts go green and the finishes land within five percent of each other, the race is a close call. `./target/debug/deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
+When both attempts go green and the finishes differ by a nonzero gap of at most five percent of the slower one, the race is a close call. An exact tie is not a close call and goes to the attempt that stands first in the record. `./target/debug/deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
 
 ```text
 closecall tighten the retry budget

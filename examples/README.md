@@ -40,4 +40,4 @@ Every file here is a synthetic record written for this repo. Each JSON record si
 
 ## Running attempts
 
-`duel-spec.json` is a race specification for `deadheat run`. Its two attempts are shell commands that each write a patch file in their own directory, and the second one exits 1. Running it creates `duel-workspace` and `duel-record.json` in the current directory.
+`duel-spec.json` is a race specification for `deadheat run`. Its two attempts are shell commands that each write a patch file in their own directory, and the second one exits 1. Running it empties `duel-workspace/attempt-1` and `duel-workspace/attempt-2` before the attempts start and writes `duel-record.json`, replacing any file of that name, all in the current directory. Run it from an empty directory.
