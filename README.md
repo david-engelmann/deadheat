@@ -48,6 +48,64 @@ totals, 2 series, 14 races, 2 models
   </picture>
 </p>
 
+## Run it
+
+Clone the repository, build it, and decide the recorded race in `examples/shadow-wins.json`. The home attempt went red and the shadow attempt went green, so the shadow attempt wins whatever the clock says.
+
+```sh
+git clone https://github.com/david-engelmann/deadheat.git
+cd deadheat
+cargo build --quiet
+./target/debug/deadheat race examples/shadow-wins.json
+```
+
+```text
+race land the settings migration
+prime-1 in home worktree, red in 812.4 seconds, 152300 tokens
+shadow-1 in shadow worktree, green in 640.75 seconds, 121900 tokens
+verdict, shadow-1 wins
+funeral for land the settings migration
+winner shadow-1 in shadow worktree went green in 640.75 seconds
+loser prime-1 in home worktree went red in 812.4 seconds
+margin 171.65 seconds between the two finishes
+```
+
+When both attempts go green and the finishes land within five percent of each other, the race is a close call. `./target/debug/deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
+
+```text
+closecall tighten the retry budget
+in the band, both attempts went green and the gap of 12 seconds is within five percent of the slower finish of 300 seconds
+adjudication by judge-2 chose prime-1 at confidence 0.87, the race is decided for prime-1
+verdict, prime-1 wins
+```
+
+## Scope and boundaries
+
+| deadheat does | deadheat does not |
+|---|---|
+| Decide one race between exactly two attempts from the recorded results | Race three or more attempts, or map branches without naming a winner |
+| Rank a green attempt over one that did not go green, then the earlier adjusted finish | Rerun a recorded attempt or score its suite again |
+| Decide a close call from recorded adjudication entries at confidence four fifths or higher | Ask a model to adjudicate, or name a winner for a close call no entry decides |
+| Print race, series, championship, and reading reports over the files it is given | Make network calls from its own code |
+| Run one shell command per attempt with `run`, each in its own directory under one workspace | Sandbox those commands, which run in the local shell and may use the network |
+| Write the losing patch into a patches folder with `adopt` and remove it with `discard` | Write anywhere outside the patches folder it is named |
+
+## Related repos
+
+Deadheat is one tool in the Spectacle line. Each tool reads recorded files offline and answers a different question.
+
+- [stickler](https://github.com/david-engelmann/stickler) reviews code against named rules, checks a diff with a built in checker, and prints readings over recorded verdicts.
+- [myriad](https://github.com/david-engelmann/myriad) reads logs of branching investigations of a question and prints readings over them, and never declares a winner.
+- [paceghost](https://github.com/david-engelmann/paceghost) reads recorded task runs and field days and prints reports over them.
+- [grandjury](https://github.com/david-engelmann/grandjury) aggregates recorded answers to a question and prints readings over them.
+
+## Docs
+
+- [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
+- [examples/](examples/README.md) lists the committed records and the output each command prints for them.
+- [FORMATS.md](FORMATS.md) defines the JSON and text input formats.
+- [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
+
 ## Install
 
 Install a prebuilt release binary on Linux or macOS, install via `cargo binstall`, or build from source on Rust `1.80` or newer.
