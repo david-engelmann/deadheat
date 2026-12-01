@@ -1,7 +1,7 @@
 //! Deadheat races two attempts at one task in isolated workspaces, scores
 //! finishes by passing verification checks, elapsed seconds, and optional
 //! handicaps, adjudicates close calls from recorded model verdicts, adopts
-//! or discards loser patches, and renders thirty nine analytical readings
+//! or discards loser patches, and renders forty analytical readings
 //! across races, series, and championships.
 //!
 //! The loaders, readings, and renderers stand as pure functions over
@@ -27,6 +27,7 @@ pub mod firststand;
 pub mod firststrike;
 pub mod flips;
 pub mod json;
+pub mod lastclash;
 pub mod lastreign;
 pub mod lastspell;
 pub mod laststand;

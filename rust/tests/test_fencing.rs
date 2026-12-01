@@ -31,6 +31,7 @@ use deadheat::firstspell::firstspell_report;
 use deadheat::firststand::firststand_report;
 use deadheat::firststrike::firststrike_report;
 use deadheat::flips::flip_report;
+use deadheat::lastclash::lastclash_report;
 use deadheat::lastreign::lastreign_report;
 use deadheat::lastspell::lastspell_report;
 use deadheat::laststand::laststand_report;
@@ -2295,5 +2296,47 @@ fn the_firstclash_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-firstclash.txt"))
         .expect("the firstclash golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_lastclash_report_fences_its_fields() {
+    // The Round 44 enrolment. The lastclash report
+    // of the championship example standing whole at
+    // its two lines, the header and the closing, no
+    // section standing for either series, one series
+    // standing matched and one standing closing
+    // longer, its lines carrying no field a break
+    // can forge, the report standing as its golden
+    // stands. It falls under MM-1, the first strike
+    // of its first series moving the closing there,
+    // under MM-3, its first reign moving it there,
+    // under MM-4, its first spell of none moving it
+    // there, under MM-5, the classes standing
+    // exchanged there, under MM-6, the sections
+    // standing for the closing longer series there,
+    // and under MM-7, its first series' longest run
+    // moving the closing there. It stands under
+    // MM-2 and MM-8, the first stands and the longest
+    // stands leaving both series at their lastclash
+    // classes there. It fails on
+    // the pre round tree by compile absence, the lastclash
+    // module standing absent there.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = lastclash_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "lastclash",
+            "lastclash, 2 series, 1 closing longer, 0 stand longer, 1 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-lastclash.txt"))
+        .expect("the lastclash golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
