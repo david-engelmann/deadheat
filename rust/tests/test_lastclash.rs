@@ -162,10 +162,6 @@ fn load_example(name: &str) -> Championship {
     championship.expect("load example championship")
 }
 
-fn golden(name: &str) -> String {
-    std::fs::read_to_string(examples().join(name)).expect("read golden file")
-}
-
 fn decided_record(series: &Series) -> Vec<usize> {
     let mut wins = [0u64; 2];
     let mut champion: Option<usize> = None;
