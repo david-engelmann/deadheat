@@ -1,0 +1,199 @@
+{
+ "models": [
+  "crossclash-ash",
+  "crossclash-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "crossclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95401
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crossclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95424
+    }
+   ],
+   "task": "crossclash drill two race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "crossclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95447
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crossclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95470
+    }
+   ],
+   "task": "crossclash drill two race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "crossclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95493
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crossclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95516
+    }
+   ],
+   "task": "crossclash drill two race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crossclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95539
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "crossclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95562
+    }
+   ],
+   "task": "crossclash drill two race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crossclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95585
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "crossclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95608
+    }
+   ],
+   "task": "crossclash drill two race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "crossclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95631
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "crossclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95654
+    }
+   ],
+   "task": "crossclash drill two race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crossclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95677
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "crossclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95700
+    }
+   ],
+   "task": "crossclash drill two race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crossclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95723
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "crossclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95746
+    }
+   ],
+   "task": "crossclash drill two race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "crossclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 95769
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "crossclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 95792
+    }
+   ],
+   "task": "crossclash drill two race nine"
+  }
+ ],
+ "task": "the constructed crossclash drill two",
+ "wins_target": 5
+}
