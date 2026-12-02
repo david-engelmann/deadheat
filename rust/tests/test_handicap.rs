@@ -1262,6 +1262,37 @@ fn every_standing_golden_still_matches_byte_for_byte() {
             assert_eq!(rendered, golden, "{name}");
             continue;
         }
+        // Altered at the Round 45 slice for its named mechanical
+        // consequence. The crossclash examples of DH-89 add thirty
+        // six goldens whose stems name championships rather than a race,
+        // so the sweep reads them through the championship loader
+        // and the crossclash report before the generic race
+        // reading can misread their sources. The two counts
+        // below rise by forty nine each this round, the thirty
+        // six crossclash goldens here and the thirteen constructed
+        // sibling goldens the standing streak, cluster, rally,
+        // deadlock, distance, comebacks, closing, opening,
+        // crossings, tenure, depths, spells, and reigns arms
+        // already read over the constructed crossclash stem, the
+        // unadjusted count rising with them because every race
+        // of the championships stands unadjusted.
+        if let Some(stem) = name.strip_suffix("-crossclash.txt") {
+            let source = golden_path.with_file_name(format!("{stem}.json"));
+            let (championship, defects) = deadheat::championship::load_championship_file(&source);
+            assert_eq!(defects, Vec::<String>::new(), "{name}");
+            let championship = championship.expect("a championship");
+            if championship
+                .series
+                .iter()
+                .flat_map(|series| series.races.iter())
+                .all(race_is_unadjusted)
+            {
+                unadjusted += 1;
+            }
+            let rendered = deadheat::crossclash::crossclash_report(&championship).join("\n") + "\n";
+            assert_eq!(rendered, golden, "{name}");
+            continue;
+        }
         // Altered at the Round 44 slice for its named mechanical
         // consequence. The lastclash examples of DH-87 add thirty
         // five goldens whose stems name championships rather than a race,
@@ -1723,6 +1754,6 @@ fn every_standing_golden_still_matches_byte_for_byte() {
     // golden standing byte for byte as it stood, so no
     // golden joins at that round, no arm joins the
     // chain, and the counts stand unmoved.
-    assert_eq!(goldens.len(), 886);
-    assert_eq!(unadjusted, 882);
+    assert_eq!(goldens.len(), 935);
+    assert_eq!(unadjusted, 931);
 }
