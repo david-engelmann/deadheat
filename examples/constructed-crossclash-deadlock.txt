@@ -1,0 +1,28 @@
+deadlock
+series 1, the constructed crossclash drill one
+crossclash-ash against crossclash-birch, first to 5 wins
+race 1, crossclash drill one race one, crossclash-ash wins
+race 2, crossclash drill one race two, crossclash-ash wins
+race 3, crossclash drill one race three, crossclash-ash wins
+race 4, crossclash drill one race four, crossclash-birch wins
+race 5, crossclash drill one race five, crossclash-ash wins
+race 6, crossclash drill one race six, crossclash-birch wins
+race 7, crossclash drill one race seven, crossclash-birch wins
+race 8, crossclash drill one race eight, crossclash-birch wins
+race 9, crossclash drill one race nine, crossclash-birch wins
+stood level after 1 of its decided races
+series winner, crossclash-birch, crossclash-ash 4 race wins, crossclash-birch 5 race wins, 0 no results
+series 2, the constructed crossclash drill two
+crossclash-ash against crossclash-birch, first to 5 wins
+race 1, crossclash drill two race one, crossclash-birch wins
+race 2, crossclash drill two race two, crossclash-birch wins
+race 3, crossclash drill two race three, crossclash-birch wins
+race 4, crossclash drill two race four, crossclash-ash wins
+race 5, crossclash drill two race five, crossclash-ash wins
+race 6, crossclash drill two race six, crossclash-birch wins
+race 7, crossclash drill two race seven, crossclash-ash wins
+race 8, crossclash drill two race eight, crossclash-ash wins
+race 9, crossclash drill two race nine, crossclash-ash wins
+stood level after 1 of its decided races
+series winner, crossclash-ash, crossclash-ash 5 race wins, crossclash-birch 4 race wins, 0 no results
+deadlock, 2 series, 2 deadlocked, 0 clear, 0 no winner

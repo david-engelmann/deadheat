@@ -19,6 +19,7 @@ use deadheat::championship::{championship_report, Championship};
 use deadheat::closings::closing_report;
 use deadheat::clusters::cluster_report;
 use deadheat::comebacks::comeback_report;
+use deadheat::crossclash::crossclash_report;
 use deadheat::crosshead::crosshead_report;
 use deadheat::crossings::crossings_report;
 use deadheat::crosstail::crosstail_report;
@@ -2338,5 +2339,44 @@ fn the_lastclash_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-lastclash.txt"))
         .expect("the lastclash golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_crossclash_report_fences_its_fields() {
+    // The Round 45 enrolment. The crossclash report
+    // of the championship example standing whole at
+    // its two lines, the header and the closing, no
+    // section standing for either series, both series
+    // standing strike longer, its lines carrying no
+    // field a break can forge, the report standing as
+    // its golden stands. It falls under NN-1, the
+    // closing run of its first series moving the
+    // closing there, under NN-5, the classes standing
+    // exchanged there, and under NN-6, the sections
+    // standing for the strike longer series there. It
+    // stands under NN-2, NN-3, NN-4, NN-7, and NN-8,
+    // the first stands, the first reigns, the first
+    // spells, the longest runs, and the longest
+    // stands leaving both series at their crossclash
+    // classes there. It fails on
+    // the pre round tree by compile absence, the crossclash
+    // module standing absent there.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = crossclash_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "crossclash",
+            "crossclash, 2 series, 2 strike longer, 0 stand longer, 0 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-crossclash.txt"))
+        .expect("the crossclash golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
