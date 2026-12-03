@@ -8,7 +8,7 @@
 
 ## Where does `deadheat run` capture patch diffs and token counts?
 
-Inside each attempt's lane directory (`<workspace>/attempt-1` and `<workspace>/attempt-2`), the runner checks for an optional `result.json` (`{"result": "green" | "red" | "unfinished", "tokens": 12345}`) and an optional `patch.diff` file written by your harness command (`DH-1`). When `result.json` is absent, `deadheat run` falls back to the command's exit status (`0` -> `green`, non-zero -> `red`). Note that `deadheat run` invokes `/bin/sh -c`, so native Windows environments without a POSIX `/bin/sh` record attempts as `unfinished` while all thirty-seven reading commands work natively on Windows.
+Inside each attempt's lane directory (`<workspace>/attempt-1` and `<workspace>/attempt-2`), the runner checks for an optional `result.json` (`{"result": "green" | "red" | "unfinished", "tokens": 12345}`) and an optional `patch.diff` file written by your harness command (`DH-1`). When `result.json` is absent, `deadheat run` falls back to the command's exit status (`0` -> `green`, non-zero -> `red`). Note that `deadheat run` invokes `/bin/sh -c`, so native Windows environments without a POSIX `/bin/sh` record attempts as `unfinished` while all forty-one reading commands work natively on Windows.
 
 ## Why do series and totals stop counting after `wins_target` is reached?
 
