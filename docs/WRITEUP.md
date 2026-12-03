@@ -162,7 +162,7 @@ The first two commands exit 0 and the third exits 1, because a race with no winn
 
 ### Checks that were run
 
-On a clean clone of the commit this page ships with, `cargo test --workspace --no-fail-fast` passed 1455 tests with none failing. The loop in [examples/README.md](../examples/README.md#check-the-outputs) reran 16 recorded outputs and found 0 that differ, and the loop in [docs/walkthrough/README.md](walkthrough/README.md) reran 6 more with the same result.
+On a clean clone of the commit this page ships with, `cargo test --workspace --no-fail-fast` passed 1455 tests with none failing. The check script in [examples/README.md](../examples/README.md) is `examples/verify.sh`, which reruns the committed golden outputs, and the loop in [docs/walkthrough/README.md](walkthrough/README.md) reran 6 walkthrough outputs and found 0 that differ.
 
 ### One timing
 

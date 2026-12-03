@@ -1,7 +1,7 @@
 # PowerShell completion for deadheat
 Register-ArgumentCompleter -Native -CommandName deadheat -ScriptBlock {
   param($wordToComplete, $commandAst, $cursorPosition)
-  $subcommands = @('run', 'race', 'closecall', 'adopt', 'discard', 'standings', 'series', 'flip', 'championship', 'totals', 'pairing', 'comeback', 'distance', 'rally', 'deadlock', 'streak', 'cluster', 'closing', 'opening', 'turns', 'lead', 'crossings', 'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', '-h', '--help')
+  $subcommands = @('run', 'race', 'closecall', 'adopt', 'discard', 'standings', 'series', 'flip', 'championship', 'totals', 'pairing', 'comeback', 'distance', 'rally', 'deadlock', 'streak', 'cluster', 'closing', 'opening', 'turns', 'lead', 'crossings', 'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash', 'crossclash', '-h', '--help')
   $elements = $commandAst.CommandElements
   $argIndex = 0
   for ($i = 0; $i -lt $elements.Count; $i++) {

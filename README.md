@@ -98,6 +98,7 @@ totals, 2 series, 14 races, 2 models
 </p>
 
 <p align="center">
+  <a href="docs/THESIS.md">Thesis</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="docs/GUIDE.md">Guide</a> ·
   <a href="docs/COOKBOOK.md">Cookbook</a> ·
@@ -105,6 +106,7 @@ totals, 2 series, 14 races, 2 models
   <a href="FORMATS.md">Formats</a> · <a href="docs/COMPARISON.md">Comparison</a> ·
   <a href="docs/PERFORMANCE.md">Performance</a> ·
   <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="docs/DEMO.md">Demo</a> ·
   <a href="schemas/">Schemas</a>
 </p>
 
@@ -124,9 +126,89 @@ totals, 2 series, 14 races, 2 models
   </picture>
 </p>
 
+## Run it
+
+From a clone with Rust `1.80` or newer, build `deadheat`, score a recorded race where the green suite defeats the red suite, inspect a five-percent close call decided by a recorded judge seat, and verify all 126 standing race, series, and championship golden outputs.
+
+```sh
+git clone https://github.com/david-engelmann/deadheat.git
+cd deadheat
+cargo run --release --quiet --bin deadheat -- race examples/shadow-wins.json
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
+```text
+race land the settings migration
+prime-1 in home worktree, red in 812.4 seconds, 152300 tokens
+shadow-1 in shadow worktree, green in 640.75 seconds, 121900 tokens
+verdict, shadow-1 wins
+funeral for land the settings migration
+winner shadow-1 in shadow worktree went green in 640.75 seconds
+loser prime-1 in home worktree went red in 812.4 seconds
+margin 171.65 seconds between the two finishes
+```
+
+<p align="center">
+  <img alt="deadheat scoring a recorded race, a close call, and championship totals" src="docs/media/money-shot.gif" width="840">
+</p>
+
+The animation is a recorded session of real `deadheat` runs over the files under `examples/`. [docs/DEMO.md](docs/DEMO.md) shows how to record it again.
+
+## Scope and boundaries
+
+| Deadheat does | Deadheat does not |
+| --- | --- |
+| Race two attempts at one task in isolated local directories (`run`) or score recorded JSON duels offline | Declare a winner on open-ended research without a pass/fail gate (that belongs to `myriad`) |
+| Apply exact rational finish adjustments (`DH-11`) and the fixed five-percent close-call band (`DH-5`, `DH-9`) | Call model APIs over the network during any of its forty-one reading commands |
+| Adopt or discard the defeated attempt's `.patch` file from its funeral (`adopt`, `discard`) | Schedule background agent fleets or manage token rate windows (that belongs to `paceghost`) |
+| Print forty-one deterministic race, standings, series, and championship trajectory reports | Accept malformed JSON silently, refusing the file whole with structured defect lines |
+
+## Related tools
+
+Deadheat is the two-lane competitive duel in the five-tool Spectacle Line. Read [docs/THESIS.md](docs/THESIS.md) for the architectural thesis behind the suite.
+
+| Tool | Role in the Spectacle Line |
+| --- | --- |
+| [myriad](https://github.com/david-engelmann/myriad) | Maps branching open-ended investigations and `dibs` worker claims without ever declaring a winner |
+| [stickler](https://github.com/david-engelmann/stickler) | Checks unified diffs against six built-in Python rules and arbitrates multi-route borderline verdicts |
+| [grandjury](https://github.com/david-engelmann/grandjury) | Aggregates multi-model jury ballots, abstentions, dissent, and wave swings with exact rational math |
+| [paceghost](https://github.com/david-engelmann/paceghost) | Projects mid-run token burn against standing ghosts and scores multi-day pace progressions |
+
+## Documentation
+
+The full searchable handbook is published at [david-engelmann.github.io/deadheat](https://david-engelmann.github.io/deadheat/).
+
+| Document | What it covers |
+| --- | --- |
+| [docs/THESIS.md](docs/THESIS.md) | Why isolated two-lane execution and bounded close-call bands beat vibe-judged benchmarks |
+| [docs/README.md](docs/README.md) | The documentation map and design guarantees |
+| [docs/GUIDE.md](docs/GUIDE.md) | Installation, 60-second walkthrough, and the 44-command matrix |
+| [docs/COOKBOOK.md](docs/COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Four-stage pipeline, module map, and exact arithmetic invariants |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | Spectacle Line 5-tool boundary matrix (`135` commands total) |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Measured release binary size (`1188 KiB`) and `24,765` races/s throughput |
+| [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [examples/README.md](examples/README.md) | Fixture tour, 126 standing golden checks, and `bash examples/verify.sh` |
+| [FORMATS.md](FORMATS.md) | Normative version 1 JSON schemas alongside Draft 2020-12 `schemas/` |
+| [CONTRACT.md](CONTRACT.md) | Behavioural specification and numbered round obligations |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
 ## Install
 
-Install a prebuilt release binary on Linux or macOS, install via `cargo binstall`, or build from source on Rust `1.80` or newer.
+Install directly from GitHub or build from a local checkout on Rust `1.80` or newer.
+
+```sh
+cargo install --git https://github.com/david-engelmann/deadheat --bin deadheat --locked
+```
+
+```sh
+git clone https://github.com/david-engelmann/deadheat.git
+cd deadheat
+cargo install --path . --bin deadheat --locked
+```
+
+Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh
@@ -135,12 +217,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ```sh
 cargo binstall deadheat
-```
-
-```sh
-git clone https://github.com/david-engelmann/deadheat.git
-cd deadheat
-cargo install --path . --bin deadheat --locked
 ```
 
 <p align="center">
@@ -809,6 +885,13 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 45 have closed, with a
 ## Programme status
 
 - Closed perfection rounds, 45 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed. Seeding and setup are not rounds.
+
+- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-13.
+- Local gate, cargo run --bin codepoint_scan, cargo fmt --check, cargo clippy --all-targets -- -D warnings, and cargo test. CI runs the same commands.
+
+<details>
+<summary>Verification and round closure ledger (Rounds 1 to 45)</summary>
+
 - Contract, SETUP-1 to SETUP-4 and DH-1 to DH-6 met. DH-1 to DH-4 stand in full form in CONTRACT.md with the Round 1 repair amendments, and Round 1 closed on the merged slice 2 after three reviews, a repair pass, and an approving re-review.
 - Slice 2 has landed. It carries the recorded race loader, the local runner, the winner rule, the race report and the funeral, the loser patch adopt and discard operations, the season standings, and the race, adopt, discard, and standings commands, with two synthetic recorded races and their golden renderings under examples.
 - Contract, DH-5 and DH-6 met. They stand in full form in CONTRACT.md with the Round 2 repair amendments, and Round 2 closed on the merged slice 3 after three reviews, a repair pass, and an approving re-review.
@@ -899,8 +982,8 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 45 have closed, with a
 - Contract, DH-88 and DH-89 stand met on the strength of the census and the discrimination plan of the design note, the warm-up standing executed whole at the build as the build report names it, with cand45-status standing executed as a first execution at this closure as the closure report names it. They stand in full form in CONTRACT.md under the Round 45 obligations, and Round 45 closed on the merged slice 46 after three reviews, with the spec review at slice APPROVE at no finding and at build record APPROVE at one Observation, the hosted sentence of its fifth section naming one run and two check runs alone where the head's full lists stand at six workflow runs and nineteen check runs, the standards review at slice APPROVE at one Observation, the test_cli chain comment lines standing inserted without rewrapping past the file's usual wrap at 32 of its 111 added comment lines over 100 chars with the longest at 316 where the base file carries 35 such lines among its 1,211 comment lines and no gate reading comment width, and at build record APPROVE at one Observation on the same hosted account, and the red team at slice APPROVE at no finding and at build record APPROVE at one Observation on the same hosted account, its gate standing re-executed whole at 1,456 tests and no failures with the format check and clippy at exit zero, its NN sample standing re-executed at exactly the unions of NN-5 at 20 and NN-2 at 17 with CC-12 standing in the first set and absent from the second, and its partition standing re-derived by executing the shipped binary at exactly the design's figures over the enrolments of 81 and 79. The red team's further Observation stands named beside them at records weight, against the design record and against neither the slice nor its build record, the design's partition ground stating 35 strike longer, 12 stand longer and 30 matched over a standing enrolment of 77 decided series while the shipped binary classes all 79 non-pair enrolled series, the difference standing at two matched series against the design desk's base walk count, no pin, golden, or contract sentence asserting the 77 figure, and every slice-side partition figure standing reproduced exactly. CodeRabbit stands as advisory step 0 with no inline finding on pull request 130 at either of its lists as the three slice reviews read them firsthand. The slice stands merged as pull request 130 at 111a3077, main's tree standing verified equal to the reviewed slice tree fce5bc59, the census standing at 1,456 test attributes, the sweep standing restated at 935 goldens and 931 unadjusted stands, the example JSON standing at 190 files, and the library doc and the README lede each reading forty one analytical readings with crossclash seated as the forty first. DH-88's winner's first strike under DH-64 stands measured against the loser's last stand under DH-60 over the enrolment of 77 and over the 79 of the slice enrolment, the classes standing at 35 strike longer, 12 stand longer and 30 matched over the 77 and at 35, 12 and 32 over the 79, the first strike standing distributed over the 79 at one at 38 series, two at 22, three at 13, four at four and five at two, and the last stand standing distributed at none at four, one at 51, two at 16, three at seven and four at one. DH-89's stopping rule stands satisfied in its own terms, the subset standing at 13 series in a run under DH-64 over the enrolment of 79 and over the 81, no member standing stand longer and none matched in either, neither constructed drill standing among its members and each drill's winner standing at two runs, the declined alone form standing refuted at the desk at 38 alone over the 79 and 39 over the 81 with eleven standing longer in each, and the fabricated sequence WLLWW standing named in the design record as its outside refutation. The constructed pair stands at position four of the 977 stands over nine decided races at a wins target of five, drill A at LLLWLWWWW standing matched at a first strike of one and a last stand of one, and drill B at LLLWWLWWW standing strike longer at two and one, its golden standing rendered at 89 characters. The warm-up stands executed whole at the build, the base control standing at 1,428 tests and no failures, cand45 standing executed in candidate form at exactly one E0432 on its absent module beside cand34 in whole-tree form and cand35 through cand44 in candidate form at theirs, the NN family standing executed whole as first executions over the 28-pin roster at the computed unions 21, 17, 14, 20, 20, nine, 18 and 14 summing to 133 with the sweep arm counted at every leg, 125 falls standing computed over the enumerated pins with the sweep arm's eight beside them, and the family's first launch standing faulted by its own instrument and re-executed whole with no figure from it relied on. The slice's gate stands green whole over the pushed head at 1,456 tests and no failures with the format check and clippy at exit zero, no cure commit standing in the chain, the gate standing executed over a plain copy verified byte equal to the pushed tree at 1,323 of 1,323 files, the build's first seating standing dead on a runtime database write admission timeout with its gate and hosted sections standing pending, the completion seating standing on the banked gate adopted whole on its hash verification, and the staged landing's two placeholder seats standing completed and its pushed tree file count corrected from 1,274 to 1,323 at filing, each standing in the open in the build record. cand45-status stands executed at this closure as a first execution at 1,427 passed and two failed over the base tree carrying the slice's pins file, its falls standing at exactly the round forty five pin and the round four pin, each standing as an assertion failure with no fault signature in its log, and the gate over this closure tree stands as the closure report names it. The declines stand as the design record leaves them, the crossed runs tail standing declined on the ordering ground alone with its trigger standing as the next seat in the crossings' turn, the records items standing for the errata queue with the family's thin-accounting species at the head of the queue as the Round 45 design record carries it, the design record's three errata items standing stated in the open at its own desk and the slice records' items standing as the three reviews name them beside the earlier queue, FIX-DH-34 standing free and unengaged, this round carrying no repair amendment, and no mutation of any family passing whole anywhere executed.
 - Slice 46 has landed. It carries the crossclash reading of the decided record and the crossclash report, the constructed crossclash championship beside the standing championships, and the crossclash command beside race, closecall, series, championship, flip, totals, pairing, comeback, distance, run, rally, deadlock, streak, cluster, closing, opening, turns, lead, crossings, tenure, depths, spells, reigns, place, peak, recovery, laststand, firststand, firststrike, firstreign, lastreign, leadchanges, outset, tail, crosshead, crosstail, firstspell, lastspell, firstclash, lastclash, and crossclash.
 - Slice 27 has landed. It carries the reigns reading over a recorded championship, the classification of each decided series by the longest reign of its winner over the decided record read against the front count of the series as unbroken or broken, one section for each series standing broken naming its decided races in race order and the longest reign and front count of the series and its winner with its race split, with the closing counts of series, unbroken, broken, and no winner, with the reigns example over the standing championship in its empty form and the constructed reigns example and their goldens under examples, and the reigns command beside race, closecall, series, championship, flip, totals, pairing, comeback, distance, run, rally, deadlock, streak, cluster, closing, opening, turns, lead, crossings, tenure, depths, and spells.
-- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-13.
-- Local gate, cargo run --bin codepoint_scan, cargo fmt --check, cargo clippy --all-targets -- -D warnings, and cargo test. CI runs the same commands.
+
+</details>
 
 ## License
 
