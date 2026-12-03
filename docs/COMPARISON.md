@@ -8,7 +8,7 @@
 
 # Deadheat in the Spectacle Ecosystem
 
-Deadheat is the two-lane competitive duel in the Spectacle Line. Whenever a task has an objective verification suite (`green` vs `red`) and two competing model attempts, `deadheat` runs or reads the duel, applies optional time handicaps and the five-percent close-call band, salvages loser patches, and tracks thirty-seven series and championship momentum metrics.
+Deadheat is the two-lane competitive duel in the Spectacle Line. Whenever a task has an objective verification suite (`green` vs `red`) and two competing model attempts, `deadheat` runs or reads the duel, applies optional time handicaps and the five-percent close-call band, salvages loser patches, and tracks series and championship momentum readings.
 
 ## Spectacle Line Boundary Matrix
 

@@ -8,20 +8,20 @@
 
 # Deadheat Architecture
 
-Deadheat pairs a local two-lane command runner and patch adopter with an exact race, series, and championship analytics engine. All thirty-seven analytical reading commands are pure offline functions over version 1 JSON artifacts.
+Deadheat pairs a local two-lane command runner and patch adopter with an exact race, series, and championship analytics engine. All analytical reading commands are pure offline functions over version 1 JSON artifacts.
 
 ## Four-Stage Pipeline
 
 1. **Workspace duel runner (`specs`, `runner`).** `deadheat run` validates a version 1 race specification, recreates two isolated lane directories (`attempt-1` and `attempt-2`) under `<workspace>`, executes each lane's shell command (`/bin/sh -c`) with wall-clock timing, reads optional `result.json` status/tokens and `patch.diff` text from each lane, and writes a version 1 race record.
 2. **Scratch, handicap, and close-call scoring (`races`, `seats`, `panels`).** Attempts are evaluated by suite result (`green`, `red`, `unfinished`), elapsed seconds plus optional `adjustment` (`DH-11`), and the fixed 5% close-call band (`DH-2`, `DH-5`, `DH-9`, `FIX-DH-9`). Both `green` attempts within `0 < gap <= 5%` of the slower finish and races where both attempts finish `red` consult recorded single-judge `adjudication` or two-judge `panel` entries (`confidence >= 0.8`).
 3. **Series stopping walk (`series`, `championship`).** Series records walk races sequentially under a `wins_target` ("first to N wins"), halting competitive tallying at the deciding race (`DH-6`, `DH-13`) so post-decision races never distort win margins or token spend (`DH-17`).
-4. **Thirty-seven analytical readings and patch operations (`cli` and reading modules).** Pure functions render race reports, standings tables, handicap flips, championship tables, pairings, and twenty-nine decided-series trajectory readings, while `adopt` and `discard` export or remove loser `.patch` files (`DH-3`).
+4. **Analytical readings and patch operations (`cli` and reading modules).** Pure functions render race reports, standings tables, handicap flips, championship tables, pairings, and thirty-three decided-series trajectory readings, while `adopt` and `discard` export or remove loser `.patch` files (`DH-3`).
 
 ## Module Map
 
 | Module | Responsibility |
 | --- | --- |
-| `rust/src/cli.rs` | Forty command dispatcher, `--help` terminal width detection (`COLUMNS` / `TIOCGWINSZ`), and exit routing |
+| `rust/src/cli.rs` | Command dispatcher, `--help` terminal width detection (`COLUMNS` / `TIOCGWINSZ`), and exit routing |
 | `rust/src/specs.rs`, `runner.rs` | Race specification validator and two-lane local subprocess duel runner |
 | `rust/src/races.rs` | Race record and standings loaders, winner and close-call rules, and `adopt` / `discard` patch helpers |
 | `rust/src/seats.rs`, `panels.rs` | Raw LLM route envelope parsers (`Jev` and `chat`) and two-judge panel synthesizer (`DH-7`, `DH-9`) |

@@ -8,7 +8,7 @@
 
 # Deadheat Documentation
 
-Head-to-head coding agent duel runner, close-call adjudicator, and forty-command series analytics.
+Head-to-head coding agent duel runner, close-call adjudicator, and series analytics across forty-four commands.
 
 <p align="center">
   <img alt="deadheat terminal demo" src="media/money-shot.gif" width="840">
@@ -34,7 +34,7 @@ Head-to-head coding agent duel runner, close-call adjudicator, and forty-command
 
 ## Design Guarantees
 
-- **Zero network sockets in `deadheat` itself.** `deadheat`'s own code makes zero network calls and phones home nowhere. Its thirty-seven analytical reading commands are pure read-only functions and `adopt`, `discard`, and `race --standings` touch only the named local files, while external lane commands started by `deadheat run` execute unrestricted in the local shell environment and may use the network.
+- **Zero network sockets in `deadheat` itself.** `deadheat`'s own code makes zero network calls and phones home nowhere. Its analytical reading commands are pure read-only functions and `adopt`, `discard`, and `race --standings` touch only the named local files, while external lane commands started by `deadheat run` execute unrestricted in the local shell environment and may use the network.
 - **Exact rational timing and margins.** Finish adjustments, the five-percent close-call band, and aggregate championship margins run through `BigInt` and `BigRational` arithmetic with zero float drift.
 - **Whole-input defect reporting.** Malformed specifications and records return structured defect lists naming every reachable schema violation before running or printing a report.
 - **Single-line output fencing.** Task titles, model identifiers, environment labels, and adjudicator fields reject unpaired UTF-16 surrogates and line breaks (`\n` and `\r`) at both loader and library boundaries, though untrusted text displayed in a terminal should still pass through a pager or sanitizer.
