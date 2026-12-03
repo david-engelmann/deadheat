@@ -19,10 +19,16 @@
 use crate::championship::{count_series, Championship, SeriesCount};
 use crate::series::Series;
 
+/// The class a decided series stands in under the crosstail
+/// reading, set by the last reign of its winner against the
+/// first spell of its winner.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CrosstailClass {
+    /// The last reign stands above the first spell.
     ReignLonger,
+    /// The first spell stands above the last reign.
     SpellLonger,
+    /// The last reign and the first spell stand equal.
     Matched,
 }
 

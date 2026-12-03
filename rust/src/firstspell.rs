@@ -14,10 +14,16 @@
 use crate::championship::{count_series, Championship, SeriesCount};
 use crate::series::Series;
 
+/// The class a decided series stands in under the firstspell
+/// reading, set by the count of the standings in the first run of
+/// behind standings of its winner.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum FirstspellClass {
+    /// The first spell stands at two or more.
     Held,
+    /// The first spell stands at one.
     Single,
+    /// The first spell stands at none, so the winner never stood behind.
     NeverBehind,
 }
 

@@ -18,6 +18,8 @@ Head-to-head coding agent duel runner, close-call adjudicator, and forty-four-co
 
 | Document | What it covers |
 | --- | --- |
+| [WRITEUP.md](WRITEUP.md) | The problem, why it matters, how the rule works, and results captured from real runs with the commands that reproduce them |
+| [walkthrough/](walkthrough/README.md) | Extra recordings and the output of the commands over them, with a loop that checks each output byte for byte |
 | [THESIS.md](THESIS.md) | Architectural thesis for deterministic multi-agent orchestration and the Spectacle Line |
 | [GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, categorized command matrix, and multi-agent pipeline recipes |
 | [COOKBOOK.md](COOKBOOK.md) | Five-stage closed-loop Spectacle pipeline (`myriad` -> `grandjury` -> `deadheat` -> `stickler` -> `paceghost`), reusable GitHub Action, and `man` page |
@@ -35,6 +37,8 @@ Head-to-head coding agent duel runner, close-call adjudicator, and forty-four-co
 | [../action.yml](../action.yml) | Root composite GitHub Action for installing and running checks in CI workflows |
 | [../CONTRACT.md](../CONTRACT.md) | Normative behavioural specification and numbered round obligations |
 | [../CHANGELOG.md](../CHANGELOG.md) | Release history and packaging milestones |
+| [media/deadheat-shadow-wins-race-light.svg](media/deadheat-shadow-wins-race-light.svg) | Captured output of `./target/debug/deadheat race examples/shadow-wins.json`, the 30-second run |
+| [media/deadheat-close-call-decided-closecall-light.svg](media/deadheat-close-call-decided-closecall-light.svg) | Captured output of `./target/debug/deadheat closecall examples/close-call-decided.json`, also in the 30-second run |
 
 ## Design Guarantees
 

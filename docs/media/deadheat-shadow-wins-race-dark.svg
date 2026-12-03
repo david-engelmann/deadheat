@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="224" viewBox="0 0 880 224" role="img" aria-label="deadheat race of examples/shadow-wins.json, captured from the 30-second run">
+<title>deadheat race of examples/shadow-wins.json, captured from the 30-second run</title>
+<rect width="880" height="224" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect width="880" height="8" rx="8" fill="#2a2a2a"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#7dce8a">$ ./target/debug/deadheat race examples/shadow-wins.json</tspan>
+<tspan x="16" y="52" fill="#e8e8e8">race land the settings migration</tspan>
+<tspan x="16" y="72" fill="#e8e8e8">prime-1 in home worktree, red in 812.4 seconds, 152300 tokens</tspan>
+<tspan x="16" y="92" fill="#e8e8e8">shadow-1 in shadow worktree, green in 640.75 seconds, 121900 tokens</tspan>
+<tspan x="16" y="112" fill="#e8e8e8">verdict, shadow-1 wins</tspan>
+<tspan x="16" y="132" fill="#e8e8e8">funeral for land the settings migration</tspan>
+<tspan x="16" y="152" fill="#e8e8e8">winner shadow-1 in shadow worktree went green in 640.75 seconds</tspan>
+<tspan x="16" y="172" fill="#e8e8e8">loser prime-1 in home worktree went red in 812.4 seconds</tspan>
+<tspan x="16" y="192" fill="#e8e8e8">margin 171.65 seconds between the two finishes</tspan>
+</text>
+</svg>

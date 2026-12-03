@@ -1,0 +1,8 @@
+race drop the unused import
+prime-1 in home worktree, green in 200 seconds, 30000 tokens
+shadow-1 in shadow worktree, green in 189 seconds, 31000 tokens
+verdict, shadow-1 wins
+funeral for drop the unused import
+winner shadow-1 in shadow worktree went green in 189 seconds
+loser prime-1 in home worktree went green in 200 seconds
+margin 11 seconds between the two finishes

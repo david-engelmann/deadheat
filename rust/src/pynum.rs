@@ -33,10 +33,12 @@ fn finite_int_bound() -> BigInt {
 }
 
 impl Num {
+    /// Build an integer number from a 64 bit integer.
     pub fn from_i64(value: i64) -> Num {
         Num::Int(BigInt::from(value))
     }
 
+    /// Build a float number from a double.
     pub fn from_f64(value: f64) -> Num {
         Num::Float(value)
     }
@@ -261,6 +263,7 @@ pub struct PyDecimal {
 }
 
 impl PyDecimal {
+    /// Return the decimal zero.
     pub fn zero() -> PyDecimal {
         PyDecimal {
             coefficient: BigInt::from(0),
@@ -299,6 +302,7 @@ impl PyDecimal {
         }
     }
 
+    /// Return the exact sum of this decimal and another.
     pub fn added(&self, other: &PyDecimal) -> PyDecimal {
         let exponent = self.exponent.min(other.exponent);
         let mine = &self.coefficient * pow10(self.exponent - exponent);
