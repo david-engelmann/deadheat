@@ -14,6 +14,14 @@ Head-to-head coding agent duel runner, close-call adjudicator, and series analyt
   <img alt="deadheat terminal demo" src="media/money-shot.gif" width="840">
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/deadheat-shadow-wins-race-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/deadheat-shadow-wins-race-light.svg">
+    <img alt="deadheat race of examples/shadow-wins.json, captured from the 30-second run" src="media/deadheat-shadow-wins-race-light.svg" width="880">
+  </picture>
+</p>
+
 ## Documentation Map
 
 | Document | What it covers |
@@ -31,6 +39,8 @@ Head-to-head coding agent duel runner, close-call adjudicator, and series analyt
 | [../action.yml](../action.yml) | Root composite GitHub Action for installing and running checks in CI workflows |
 | [../CONTRACT.md](../CONTRACT.md) | Normative behavioural specification and numbered round obligations |
 | [../CHANGELOG.md](../CHANGELOG.md) | Release history and packaging milestones |
+| [../examples/README.md](../examples/README.md) | Committed records and the output each command prints for them |
+| [media/deadheat-shadow-wins-race-light.svg](media/deadheat-shadow-wins-race-light.svg) | Captured output of `./target/debug/deadheat race examples/shadow-wins.json`, the 30-second run |
 
 ## Design Guarantees
 

@@ -24,6 +24,14 @@ loser prime-1 in home worktree went red in 812.4 seconds
 margin 171.65 seconds between the two finishes
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/deadheat-shadow-wins-race-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/deadheat-shadow-wins-race-light.svg">
+    <img alt="deadheat race of examples/shadow-wins.json, captured from the command above" src="docs/media/deadheat-shadow-wins-race-light.svg" width="880">
+  </picture>
+</p>
+
 When both attempts go green and their adjusted finishes differ by a nonzero gap of at most five percent of the slower one, the race is a close call. An exact tie of adjusted finishes is not a close call and goes to the attempt that stands first in the record. `./target/debug/deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
 
 ```text
@@ -58,6 +66,7 @@ Deadheat is one tool in the Spectacle line. Each tool reads recorded files offli
 - [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
 - [examples/](examples/README.md) lists the committed records and the output each command prints for them.
 - [FORMATS.md](FORMATS.md) defines the JSON and text input formats.
+- [docs/media/](docs/media/deadheat-shadow-wins-race-light.svg) holds a captured run of the race command shown above.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 
 Deadheat is a Rust library with a command line tool of the same name, scoring `24,765` two-lane races per second from a `1188 KiB` standalone binary. It reads recorded race, series, and championship files in JSON, decides each race from the record alone, and prints forty one analytical readings alongside `run`, `adopt`, and `discard`. A local runner can build a race record by running one shell command per attempt, each in its own directory, and taking the suite result, the elapsed time, the token spend, and the patch from what the command leaves behind.
