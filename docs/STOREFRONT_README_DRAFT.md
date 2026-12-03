@@ -23,6 +23,7 @@ totals, 2 series, 14 races, 2 models
 
 <p align="center">
   <a href="THESIS.md">Thesis</a> ·
+  <a href="WRITEUP.md">Write-up</a> ·
   <a href="README.md">Docs</a> ·
   <a href="GUIDE.md">Guide</a> ·
   <a href="COOKBOOK.md">Cookbook</a> ·
@@ -52,7 +53,7 @@ totals, 2 series, 14 races, 2 models
 
 ## Run it
 
-From a clone with Rust `1.80` or newer, build `deadheat`, score a recorded race where the green suite defeats the red suite, inspect a five-percent close call decided by a recorded judge seat, and verify all 126 standing race, series, and championship golden outputs.
+From a clone with Rust `1.80` or newer, build `deadheat`, decide the recorded race in `examples/shadow-wins.json` where the shadow attempt went green and wins whatever the clock says, run the in-memory Rust API example, and verify all 126 standing race, series, and championship golden outputs.
 
 ```sh
 git clone https://github.com/david-engelmann/deadheat.git
@@ -79,14 +80,31 @@ margin 171.65 seconds between the two finishes
 
 The animation is a recorded session of real `deadheat` runs over the files under `examples/`. [docs/DEMO.md](DEMO.md) shows how to record it again.
 
+When both attempts go green and their adjusted finishes differ by a nonzero gap of at most five percent of the slower one, the race is a close call. An exact tie of adjusted finishes is not a close call and goes to the attempt that stands first in the record. `deadheat closecall examples/close-call-decided.json` shows one decided by a recorded adjudication entry.
+
+```text
+closecall tighten the retry budget
+in the band, both attempts went green and the gap of 12 seconds is within five percent of the slower finish of 300 seconds
+adjudication by judge-2 chose prime-1 at confidence 0.87, the race is decided for prime-1
+verdict, prime-1 wins
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/deadheat-close-call-decided-closecall-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/deadheat-close-call-decided-closecall-light.svg">
+    <img alt="deadheat closecall of examples/close-call-decided.json" src="media/deadheat-close-call-decided-closecall-light.svg" width="880">
+  </picture>
+</p>
+
 ## Scope and boundaries
 
 | Deadheat does | Deadheat does not |
 | --- | --- |
-| Race two attempts at one task in isolated local directories (`run`) or score recorded JSON duels offline | Declare a winner on open-ended research without a pass/fail gate (that belongs to `myriad`) |
-| Apply exact rational finish adjustments (`DH-11`) and the fixed five-percent close-call band (`DH-5`, `DH-9`) | Call model APIs over the network during any of its forty-one reading commands |
-| Adopt or discard the defeated attempt's `.patch` file from its funeral (`adopt`, `discard`) | Schedule background agent fleets or manage token rate windows (that belongs to `paceghost`) |
-| Print forty-one deterministic race, standings, series, and championship trajectory reports | Accept malformed JSON silently, refusing the file whole with structured defect lines |
+| Decide one race between two attempts from the recorded results or run one shell command per attempt with `run` | Race three or more attempts, map branches without a winner (`myriad`), or sandbox `run` shell commands |
+| Apply exact rational finish adjustments (`DH-11`) and the fixed five-percent close-call band (`DH-5`, `DH-9`) | Call model APIs over the network from its own code or ask a model to adjudicate live |
+| Write the losing patch into a patches folder with `adopt` and remove it with `discard` | Check the patches folder for symlinks (`adopt` writes through a symlink and `discard` removes only the link) |
+| Print forty-one deterministic race, standings, series, and championship trajectory reports | Schedule background agent fleets or manage token rate windows (that belongs to `paceghost`) |
 
 ## Related tools
 
@@ -106,6 +124,8 @@ The full searchable handbook is published at [david-engelmann.github.io/deadheat
 | Document | What it covers |
 | --- | --- |
 | [docs/THESIS.md](THESIS.md) | Why isolated two-lane execution and bounded close-call bands beat vibe-judged benchmarks |
+| [docs/WRITEUP.md](WRITEUP.md) | The problem, why it matters, how the four-step rule works, and captured real runs |
+| [docs/walkthrough/README.md](walkthrough/README.md) | Close-call band boundary records (`exact-tie`, `edge-of-band`, `past-the-band`) and verification loop |
 | [docs/README.md](README.md) | The documentation map and design guarantees |
 | [docs/GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, and the 44-command matrix |
 | [docs/COOKBOOK.md](COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
@@ -120,7 +140,12 @@ The full searchable handbook is published at [david-engelmann.github.io/deadheat
 
 ## Install
 
-Install directly from GitHub or build from a local checkout on Rust `1.80` or newer.
+Install a prebuilt `v0.2.0` release binary on Linux or macOS with `SHA256SUMS` verification, or build from source on Rust `1.80` or newer.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh -s -- --version v0.2.0
+export PATH="$HOME/.local/bin:$PATH"
+```
 
 ```sh
 cargo install --git https://github.com/david-engelmann/deadheat --bin deadheat --locked
@@ -132,12 +157,7 @@ cd deadheat
 cargo install --path . --bin deadheat --locked
 ```
 
-Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
+`cargo binstall` activates once `v0.2.0` is also published to crates.io.
 
 ```sh
 cargo binstall deadheat

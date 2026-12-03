@@ -16,18 +16,23 @@ use std::cmp::Ordering;
 pub struct PText(Vec<u16>);
 
 impl PText {
+    /// Build text from UTF-16 code units, which may hold unpaired
+    /// surrogates.
     pub fn from_units(units: Vec<u16>) -> PText {
         PText(units)
     }
 
+    /// Build text from a Rust string by encoding it as UTF-16.
     pub fn from_text(text: &str) -> PText {
         PText(text.encode_utf16().collect())
     }
 
+    /// Return the UTF-16 code units of this text.
     pub fn units(&self) -> &[u16] {
         &self.0
     }
 
+    /// Return whether this text holds no code units.
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }

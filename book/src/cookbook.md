@@ -266,7 +266,15 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
 
 ## Reusable GitHub Action (`action.yml`)
 
-`deadheat` ships a root composite `action.yml` so any workflow can install `deadheat` onto `PATH` and run a check or reading in two lines of YAML. Use `@main` (or a full commit SHA when fixed pinning is required) with `version` set to `source` on a runner with `rustc` and `cargo` on `PATH` today, or pin `@v0.2.0` once the prebuilt release tag is cut.
+`deadheat` ships a root composite `action.yml` so any workflow can install `deadheat` onto `PATH` and run a check or reading in a few lines of YAML. Pin `@v0.2.0` with `version` set to `v0.2.0` to install the SHA-256 verified release archive on Linux and macOS (`x86_64` and `aarch64`, building from Cargo on Windows), or use `@main` (or a full commit SHA when fixed pinning is required) with `version` set to `source` on a runner that already has `rustc` and `cargo` on `PATH`.
+
+```yaml
+- uses: david-engelmann/deadheat@v0.2.0
+  with:
+    version: v0.2.0
+    command: race
+    target-path: examples/shadow-wins.json
+```
 
 ```yaml
 - uses: david-engelmann/deadheat@main
@@ -276,14 +284,7 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
     target-path: examples/shadow-wins.json
 ```
 
-```yaml
-- uses: david-engelmann/deadheat@v0.2.0
-  with:
-    command: race
-    target-path: examples/shadow-wins.json
-```
-
-A relative path given to `target-path` resolves from the directory named by the `working-directory` input and an absolute path is read as given, so the named file must stand at the resolved path when the step runs, placed there by an earlier step such as a checkout.
+A relative path given to `target-path` resolves from the directory named by the `working-directory` input and an absolute path is read as given, so the named file must stand at the resolved path when the step runs, placed there by an earlier step such as `actions/checkout`.
 
 Leave `command` empty if you want to install `deadheat` once and invoke multiple commands in subsequent workflow steps.
 

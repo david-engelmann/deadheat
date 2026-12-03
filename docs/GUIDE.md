@@ -4,9 +4,20 @@ Deadheat runs head-to-head duels between two model attempts on the same coding o
 
 ## Installation
 
-### Install or build from source (works today on Rust `1.80` or newer)
+### Prebuilt release binary on Linux and macOS (`v0.2.0`)
 
-Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart.
+Download the `v0.2.0` GitHub Release archive for Linux (`x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu`) or macOS (`x86_64-apple-darwin` or `aarch64-apple-darwin`), verify its digest against `SHA256SUMS`, and install `deadheat` into `${DEADHEAT_INSTALL_DIR:-$HOME/.local/bin}`.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh -s -- --version v0.2.0
+export PATH="${DEADHEAT_INSTALL_DIR:-$HOME/.local/bin}:$PATH"
+```
+
+Pass `--to <DIR>` to install into another directory, or omit `-s -- --version v0.2.0` to track the latest GitHub Release.
+
+### Build from source (Rust `1.80` or newer)
+
+Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart. By default `cargo install` places `deadheat` in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root`, `CARGO_INSTALL_ROOT`, or Cargo's `install.root` config key is set).
 
 ```sh
 cargo install --git https://github.com/david-engelmann/deadheat --bin deadheat --locked
@@ -17,23 +28,13 @@ git clone https://github.com/david-engelmann/deadheat.git
 cd deadheat
 cargo install --path . --bin deadheat --locked
 export PATH="${CARGO_INSTALL_ROOT:-${CARGO_HOME:-$HOME/.cargo}}/bin:$PATH"
-cargo build --release --locked --bin deadheat
 cargo run --quiet --example quickstart
 bash examples/verify.sh
 ```
 
-### Prebuilt binary and Cargo Binstall (`v0.2.0` release channel)
+### Cargo Binstall
 
-By default `cargo install` places the binary in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root` or `CARGO_INSTALL_ROOT` is set). The `install.sh` script activates once the `v0.2.0` GitHub Release is published with its binary archives, and `cargo binstall` activates once `v0.2.0` is released and published to crates.io.
-
-On Linux and macOS in a POSIX shell (`sh`, `bash`, or `zsh`), run the release installer.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
+`Cargo.toml` carries `package.metadata.binstall` pointing at the GitHub Release archives, and `cargo binstall deadheat` activates once `deadheat` is published to crates.io.
 
 ```sh
 cargo binstall deadheat

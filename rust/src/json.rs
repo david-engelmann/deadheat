@@ -108,6 +108,7 @@ impl JsonValue {
         self.get(key).is_some()
     }
 
+    /// Return the pairs of this value if it is an object.
     pub fn as_object(&self) -> Option<&Vec<(PText, JsonValue)>> {
         match self {
             JsonValue::Obj(pairs) => Some(pairs),
@@ -115,6 +116,7 @@ impl JsonValue {
         }
     }
 
+    /// Return the items of this value if it is an array.
     pub fn as_array(&self) -> Option<&Vec<JsonValue>> {
         match self {
             JsonValue::Arr(items) => Some(items),
@@ -122,6 +124,7 @@ impl JsonValue {
         }
     }
 
+    /// Return the text of this value if it is a string.
     pub fn as_text(&self) -> Option<&PText> {
         match self {
             JsonValue::Str(text) => Some(text),
@@ -129,6 +132,7 @@ impl JsonValue {
         }
     }
 
+    /// Return the number of this value if it is a number.
     pub fn as_num(&self) -> Option<&Num> {
         match self {
             JsonValue::Num(num) => Some(num),
