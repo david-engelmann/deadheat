@@ -15,7 +15,11 @@ type_command() {
 
 run() {
   type_command "$1"
-  eval "$1"
+  local rc=0
+  eval "$1" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    exit "$rc"
+  fi
   sleep "${2:-2}"
 }
 

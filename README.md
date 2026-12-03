@@ -132,7 +132,7 @@ cd deadheat
 cargo install --path . --bin deadheat --locked
 ```
 
-Prebuilt release binaries on Linux and macOS (`install.sh`) and `cargo binstall` activate when the `v0.2.0` GitHub Release is tagged.
+Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh

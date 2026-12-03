@@ -10,20 +10,24 @@ if [ -n "${DEADHEAT:-}" ]; then
   fi
 else
   target_dir="${CARGO_TARGET_DIR:-./target}"
-  if [ -x "$target_dir/release/deadheat" ]; then
-    bin="$target_dir/release/deadheat"
-  elif [ -x "$target_dir/release/deadheat.exe" ]; then
-    bin="$target_dir/release/deadheat.exe"
+  rel_dir="$target_dir/release"
+  if [ -n "${CARGO_BUILD_TARGET:-}" ]; then
+    rel_dir="$target_dir/$CARGO_BUILD_TARGET/release"
+  fi
+  if [ -x "$rel_dir/deadheat" ]; then
+    bin="$rel_dir/deadheat"
+  elif [ -x "$rel_dir/deadheat.exe" ]; then
+    bin="$rel_dir/deadheat.exe"
   elif command -v deadheat >/dev/null 2>&1; then
     bin="$(command -v deadheat)"
   else
     cargo build --release --locked --bin deadheat || exit 2
-    if [ -x "$target_dir/release/deadheat" ]; then
-      bin="$target_dir/release/deadheat"
-    elif [ -x "$target_dir/release/deadheat.exe" ]; then
-      bin="$target_dir/release/deadheat.exe"
+    if [ -x "$rel_dir/deadheat" ]; then
+      bin="$rel_dir/deadheat"
+    elif [ -x "$rel_dir/deadheat.exe" ]; then
+      bin="$rel_dir/deadheat.exe"
     else
-      echo "no binary built at $target_dir/release/deadheat" >&2
+      echo "no binary built at $rel_dir/deadheat" >&2
       exit 2
     fi
   fi
@@ -73,4 +77,4 @@ for c in championship league-championship survey-championship; do
 done
 
 echo "$checked checked, $failed failed"
-[ "$checked" -gt 0 ] && [ "$failed" -eq 0 ]
+[ "$checked" -eq 126 ] && [ "$failed" -eq 0 ]

@@ -22,7 +22,7 @@ The script exits with status `0` when every checked golden matches byte for byte
 | `NAME.txt` beside a series JSON | `deadheat series examples/NAME.json` |
 | `handicap-series-flip.txt` | `deadheat flip examples/handicap-series.json` |
 | `NAME.txt` beside a championship JSON | `deadheat championship examples/NAME.json` |
-| `NAME-READING.txt` beside a championship JSON | `deadheat READING examples/NAME.json` (using `comebacks` for `comeback` and `pairings` for `pairing`) |
+| `NAME-READING.txt` beside a championship JSON | `deadheat READING examples/NAME.json` (where filename suffix `comebacks` maps to command `deadheat comeback` and `pairings` maps to `deadheat pairing`) |
 
 ## Races, series, and championships
 
