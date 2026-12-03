@@ -29,6 +29,8 @@ pub enum SuiteResult {
 }
 
 impl SuiteResult {
+    /// Return the word the record and the report use for this
+    /// result, green, red, or unfinished.
     pub fn as_str(&self) -> &'static str {
         match self {
             SuiteResult::Green => "green",
@@ -1575,6 +1577,8 @@ impl Standings {
         &mut self.models.last_mut().expect("a pushed entry").1
     }
 
+    /// Return the standings as a JSON object holding one entry per
+    /// model, in the order the models first appeared.
     pub fn to_json(&self) -> JsonValue {
         let pairs: Vec<(PText, JsonValue)> = self
             .models

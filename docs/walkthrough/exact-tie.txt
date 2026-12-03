@@ -1,0 +1,8 @@
+race rename the config key
+prime-1 in home worktree, green in 200 seconds, 60000 tokens
+shadow-1 in shadow worktree, green in 200 seconds, 58000 tokens
+verdict, prime-1 wins
+funeral for rename the config key
+winner prime-1 in home worktree went green in 200 seconds
+loser shadow-1 in shadow worktree went green in 200 seconds
+margin 0 seconds between the two finishes

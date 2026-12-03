@@ -34,6 +34,7 @@ Head-to-head coding agent duel runner, close-call adjudicator, and series analyt
 
 | Document | What it covers |
 | --- | --- |
+| [WRITEUP.md](WRITEUP.md) | The problem, why it matters, how the rule works, and results captured from real runs with the commands that reproduce them |
 | [GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, categorized command matrix, and multi-agent pipeline recipes |
 | [COOKBOOK.md](COOKBOOK.md) | Five-stage closed-loop Spectacle pipeline (`myriad` -> `grandjury` -> `deadheat` -> `stickler` -> `paceghost`), reusable GitHub Action, and `man` page |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Four-stage processing pipeline, module map, exact arithmetic guarantees, and input fencing |

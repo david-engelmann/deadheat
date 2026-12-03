@@ -72,6 +72,7 @@ Deadheat is one tool in the Spectacle line. Each tool reads recorded files offli
 ## Docs
 
 - [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
+- [docs/WRITEUP.md](docs/WRITEUP.md) tells the story of the tool, from the problem to results captured from real runs.
 - [examples/](examples/README.md) lists the committed records and the output each command prints for them.
 - [FORMATS.md](FORMATS.md) defines the JSON and text input formats.
 - [docs/media/](docs/media/deadheat-shadow-wins-race-light.svg) holds captured runs of the race and closecall commands shown above.

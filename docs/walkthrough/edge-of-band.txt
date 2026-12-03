@@ -1,0 +1,11 @@
+race shorten the cache expiry
+prime-1 in home worktree, green in 200 seconds, 70000 tokens
+shadow-1 in shadow worktree, green in 190 seconds, 72000 tokens
+verdict, no winner
+close call, no adjudication on record
+funeral for shorten the cache expiry
+no winner, both suites went green inside the close call band
+prime-1 in home worktree went green in 200 seconds
+shadow-1 in shadow worktree went green in 190 seconds
+close call, no adjudication on record, the race stands as a dead heat
+margin 10 seconds between the two finishes

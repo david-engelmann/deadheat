@@ -14,10 +14,16 @@
 use crate::championship::{count_series, Championship, SeriesCount};
 use crate::series::Series;
 
+/// The class a decided series stands in under the lastspell
+/// reading, set by the count of the standings in the last run of
+/// behind standings of its winner.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum LastspellClass {
+    /// The last spell stands at two or more.
     Held,
+    /// The last spell stands at one.
     Single,
+    /// The last spell stands at none, so the winner never stood behind.
     NeverBehind,
 }
 
