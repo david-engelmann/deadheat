@@ -22,6 +22,14 @@ Head-to-head coding agent duel runner, close-call adjudicator, and series analyt
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/deadheat-close-call-decided-closecall-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/deadheat-close-call-decided-closecall-light.svg">
+    <img alt="deadheat closecall of examples/close-call-decided.json, captured from the 30-second run" src="media/deadheat-close-call-decided-closecall-light.svg" width="880">
+  </picture>
+</p>
+
 ## Documentation Map
 
 | Document | What it covers |
@@ -41,6 +49,7 @@ Head-to-head coding agent duel runner, close-call adjudicator, and series analyt
 | [../CHANGELOG.md](../CHANGELOG.md) | Release history and packaging milestones |
 | [../examples/README.md](../examples/README.md) | Committed records and the output each command prints for them |
 | [media/deadheat-shadow-wins-race-light.svg](media/deadheat-shadow-wins-race-light.svg) | Captured output of `./target/debug/deadheat race examples/shadow-wins.json`, the 30-second run |
+| [media/deadheat-close-call-decided-closecall-light.svg](media/deadheat-close-call-decided-closecall-light.svg) | Captured output of `./target/debug/deadheat closecall examples/close-call-decided.json`, also in the 30-second run |
 
 ## Design Guarantees
 

@@ -41,3 +41,37 @@ Every file here is a synthetic record written for this repo. Each JSON record si
 ## Running attempts
 
 `duel-spec.json` is a race specification for `deadheat run`. Its two attempts are shell commands that each write a patch file in their own directory, and the second one exits 1. Running it empties `duel-workspace/attempt-1` and `duel-workspace/attempt-2` before the attempts start and writes `duel-record.json`, replacing any file of that name, all in the current directory. It is the one example not to run from the clone root. Run it from an empty directory and pass the path to `duel-spec.json` in your clone, with the absolute path to `target/debug/deadheat` in your clone if deadheat is not installed.
+
+## Check the outputs
+
+From the root of a clone after `cargo build`, this loop reruns the race, closecall, series, flip, and championship commands for the records in the tables above and compares each output with the file beside it. It needs bash.
+
+```sh
+export PATH="$PWD/target/debug:$PATH"
+checked=0; differ=0
+check() {
+  checked=$((checked + 1))
+  $1 2>&1 | diff -q - "examples/$2" > /dev/null || { echo "differs: $2"; differ=$((differ + 1)); }
+}
+check "deadheat race examples/shadow-wins.json" shadow-wins.txt
+check "deadheat race examples/neither-green.json" neither-green.txt
+check "deadheat race examples/handicapped.json" handicapped.txt
+check "deadheat race examples/close-call-decided.json" close-call-decided.txt
+check "deadheat closecall examples/close-call-decided.json" close-call-decided-closecall.txt
+check "deadheat race examples/close-call-abstained.json" close-call-abstained.txt
+check "deadheat closecall examples/close-call-abstained.json" close-call-abstained-closecall.txt
+check "deadheat race examples/close-call-unadjudicated.json" close-call-unadjudicated.txt
+check "deadheat closecall examples/close-call-unadjudicated.json" close-call-unadjudicated-closecall.txt
+check "deadheat race examples/outside-band-adjudicated.json" outside-band-adjudicated.txt
+check "deadheat closecall examples/outside-band-adjudicated.json" outside-band-adjudicated-closecall.txt
+check "deadheat series examples/series-decided.json" series-decided.txt
+check "deadheat series examples/series-unfinished.json" series-unfinished.txt
+check "deadheat series examples/handicap-series.json" handicap-series.txt
+check "deadheat flip examples/handicap-series.json" handicap-series-flip.txt
+check "deadheat championship examples/championship.json" championship.txt
+echo "checked $checked outputs, $differ differ"
+```
+
+```text
+checked 16 outputs, 0 differ
+```

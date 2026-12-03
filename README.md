@@ -41,6 +41,14 @@ adjudication by judge-2 chose prime-1 at confidence 0.87, the race is decided fo
 verdict, prime-1 wins
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/deadheat-close-call-decided-closecall-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/deadheat-close-call-decided-closecall-light.svg">
+    <img alt="deadheat closecall of examples/close-call-decided.json, captured from the command above" src="docs/media/deadheat-close-call-decided-closecall-light.svg" width="880">
+  </picture>
+</p>
+
 ## Scope and boundaries
 
 | deadheat does | deadheat does not |
@@ -66,7 +74,7 @@ Deadheat is one tool in the Spectacle line. Each tool reads recorded files offli
 - [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
 - [examples/](examples/README.md) lists the committed records and the output each command prints for them.
 - [FORMATS.md](FORMATS.md) defines the JSON and text input formats.
-- [docs/media/](docs/media/deadheat-shadow-wins-race-light.svg) holds a captured run of the race command shown above.
+- [docs/media/](docs/media/deadheat-shadow-wins-race-light.svg) holds captured runs of the race and closecall commands shown above.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 
 Deadheat is a Rust library with a command line tool of the same name, scoring `24,765` two-lane races per second from a `1188 KiB` standalone binary. It reads recorded race, series, and championship files in JSON, decides each race from the record alone, and prints forty one analytical readings alongside `run`, `adopt`, and `discard`. A local runner can build a race record by running one shell command per attempt, each in its own directory, and taking the suite result, the elapsed time, the token spend, and the patch from what the command leaves behind.

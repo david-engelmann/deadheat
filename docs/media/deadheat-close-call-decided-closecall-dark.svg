@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="144" viewBox="0 0 1032 144" role="img" aria-label="deadheat closecall of examples/close-call-decided.json, captured from the 30-second run">
+<title>deadheat closecall of examples/close-call-decided.json, captured from the 30-second run</title>
+<rect width="1032" height="144" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect width="1032" height="8" rx="8" fill="#2a2a2a"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#7dce8a">$ ./target/debug/deadheat closecall examples/close-call-decided.json</tspan>
+<tspan x="16" y="52" fill="#e8e8e8">closecall tighten the retry budget</tspan>
+<tspan x="16" y="72" fill="#e8e8e8">in the band, both attempts went green and the gap of 12 seconds is within five percent of the slower finish of 300 seconds</tspan>
+<tspan x="16" y="92" fill="#e8e8e8">adjudication by judge-2 chose prime-1 at confidence 0.87, the race is decided for prime-1</tspan>
+<tspan x="16" y="112" fill="#e8e8e8">verdict, prime-1 wins</tspan>
+</text>
+</svg>
