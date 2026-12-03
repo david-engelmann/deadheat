@@ -1,10 +1,28 @@
 # Deadheat User Guide
 
-Deadheat runs head-to-head duels between two model attempts on the same coding or engineering task, adjudicates close calls, adopts or discards loser patches, and prints thirty-seven analytical reports across races, standings, first-to-N series, and multi-series championships.
+Deadheat runs head-to-head duels between two model attempts on the same coding or engineering task, adjudicates close calls, adopts or discards loser patches, and prints forty-one analytical reports across races, standings, first-to-N series, and multi-series championships.
 
 ## Installation
 
-### Prebuilt binary (Linux and macOS)
+### Install or build from source (works today on Rust `1.80` or newer)
+
+Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart.
+
+```sh
+cargo install --git https://github.com/david-engelmann/deadheat --bin deadheat --locked
+```
+
+```sh
+git clone https://github.com/david-engelmann/deadheat.git
+cd deadheat
+cargo install --path . --bin deadheat --locked
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
+### Prebuilt binary and Cargo Binstall (`v0.2.0` release channel)
+
+By default `cargo install` places the binary in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root` or `CARGO_INSTALL_ROOT` is set). The `install.sh` script activates once the `v0.2.0` GitHub Release is published with its binary archives, and `cargo binstall` activates once `v0.2.0` is released and published to crates.io.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/deadheat/main/install.sh | sh
@@ -13,18 +31,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
 
-### Cargo Binstall
-
 ```sh
 cargo binstall deadheat
-```
-
-### Build from source
-
-```sh
-git clone https://github.com/david-engelmann/deadheat.git
-cd deadheat
-cargo install --path . --bin deadheat --locked
 ```
 
 ## 60-Second Walkthrough
@@ -44,11 +52,11 @@ Clean up the local scratch artifacts created by `duel-spec.json` at any time wit
 
 ## How Winner Selection and Close Calls Work
 
-1. **Single green beats red or unfinished.** When one attempt finishes `"green"` and the other finishes `"red"` or `"unfinished"`, the `"green"` attempt wins outright. When neither attempt finishes `"green"` and at least one is `"unfinished"`, the race records **no result** (`DH-1`, `DH-2`).
+1. **Single green beats red or unfinished.** When one attempt finishes `"green"` and the other finishes `"red"` or `"unfinished"`, the `"green"` attempt wins outright. When one attempt finishes `"red"` and the other finishes `"unfinished"`, the race records **no result** (`DH-1`, `DH-2`).
 2. **Adjusted finish time and exact ties.** Each finished attempt's effective time is `finished_at + adjustment` (`DH-11`). When both attempts finish `"green"` at the exact same adjusted finish (`gap == 0`), the tie lies outside the close-call band and the first attempt in record order wins outright (`DH-2`, `FIX-DH-9`).
-3. **Five-percent close-call band and both-red adjudication.** A race enters the close-call band when both attempts finish `"green"` with `0 < gap <= 5%` of the slower adjusted finish, **or when both attempts finish `"red"`** (`DH-5`). Outside the band on `"green"`, the faster attempt wins outright. Inside the band, `deadheat` consults a recorded single-judge `adjudication` (`confidence >= 0.8`, `DH-5`) or two-judge `panel` (`DH-9`, crowning a winner when both judges decide at `>= 0.8` for the same model, or when one judge decides at `>= 0.8` while the other abstains below `0.8` or stands as a one-judge panel). Unadjudicated, low-confidence, or split-panel close calls record no result.
+3. **Five-percent close-call band and both-red adjudication.** A race enters the close-call band when both attempts finish `"green"` with `0 < gap <= 5%` of the slower adjusted finish, **or when both attempts finish with the same non-green status (`"red"` or `"unfinished"`, `DH-5`, `DH-11`)**. Outside the band on `"green"`, the faster attempt wins outright. Inside the band, `deadheat` consults a recorded single-judge `adjudication` (`confidence >= 0.8`, `DH-5`) or two-judge `panel` (`DH-9`, crowning a winner when both judges decide at `>= 0.8` for the same model, or when one judge decides at `>= 0.8` while the other abstains below `0.8` or stands as a one-judge panel). Unadjudicated, low-confidence, or split-panel close calls record no result.
 
-## Command Reference Matrix (40 Commands)
+## Command Reference Matrix (44 Commands)
 
 All input JSON schemas stand documented in [../FORMATS.md](../FORMATS.md).
 
@@ -73,15 +81,15 @@ All input JSON schemas stand documented in [../FORMATS.md](../FORMATS.md).
 | `totals` | Races entered, won, lost, no-results, and total token spend up to each series decision |
 | `pairing` | Head-to-head series and race records for every model pair that met in the championship |
 
-### Championship momentum, lead, and trajectory commands (29 commands, take `<championship.json>`)
+### Championship momentum, lead, and trajectory commands (33 commands, take `<championship.json>`)
 
 | Family | Commands | What they classify across decided series |
 | --- | --- | --- |
 | Opening & closing (6) | `comeback`, `opening`, `closing`, `firststrike`, `firststand`, `laststand` | Whether the champion dropped the first decided race (`comeback`), opened/closed in a multi-win run, or faced a multi-win loser stand |
 | Competitiveness & swings (6) | `distance`, `rally`, `deadlock`, `turns`, `leadchanges`, `crossings` | Full-distance deciders, trailing deficits (`rally`), tied tallies (`deadlock`), momentum handovers, and lead changes |
 | Run lengths (2) | `streak`, `cluster` | Longest consecutive win streak by the champion (`streak`) or by the defeated opponent (`cluster`) |
-| Ahead & behind spells (8) | `lead`, `tenure`, `depths`, `spells`, `reigns`, `firstreign`, `lastreign`, `firstspell` | Peak lead vs final margin, races spent ahead vs behind, deepest deficit, and unbroken/broken reigns and spells |
-| Timing & symmetry (7) | `place`, `peak`, `recovery`, `outset`, `tail`, `crosshead`, `crosstail` | Where the winner first reached its deepest deficit (`place`), where peak lead arrived (`peak`), speed of deficit recovery (`recovery`), and reign-vs-spell comparisons (`outset`, `tail`, `crosshead`, `crosstail`) |
+| Ahead & behind spells (9) | `lead`, `tenure`, `depths`, `spells`, `reigns`, `firstreign`, `lastreign`, `firstspell`, `lastspell` | Peak lead vs final margin, races spent ahead vs behind, deepest deficit, and unbroken/broken reigns and spells |
+| Timing & symmetry (10) | `place`, `peak`, `recovery`, `outset`, `tail`, `crosshead`, `crosstail`, `firstclash`, `lastclash`, `crossclash` | Where the winner first reached its deepest deficit (`place`), where peak lead arrived (`peak`), speed of deficit recovery (`recovery`), reign-vs-spell boundary comparisons (`outset`, `tail`, `crosshead`, `crosstail`), and reign-vs-spell clash comparisons (`firstclash`, `lastclash`, `crossclash`) |
 
 ## Multi-Agent Pipeline Integration Recipe
 

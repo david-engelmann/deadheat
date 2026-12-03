@@ -6,7 +6,7 @@ rust-version = "1.80"
 description = "Deadheat races two attempts at the same task, one attempt per model, and decides the winner from the recorded results."
 license = "MIT"
 repository = "https://github.com/david-engelmann/deadheat"
-homepage = "https://github.com/david-engelmann/deadheat"
+homepage = "https://david-engelmann.github.io/deadheat/"
 documentation = "https://docs.rs/deadheat"
 readme = "README.md"
 keywords = ["cli", "benchmarking", "evaluation", "agents", "llm"]
@@ -45,6 +45,10 @@ path = "rust/src/main.rs"
 [[bin]]
 name = "codepoint_scan"
 path = "rust/src/bin/codepoint_scan.rs"
+
+[[example]]
+name = "quickstart"
+path = "rust/examples/quickstart.rs"
 
 # The integration tests live beside the library under rust/tests, so
 # each one is named here with its path rather than discovered from a

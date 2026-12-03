@@ -8,7 +8,7 @@
 
 # Deadheat in the Spectacle Ecosystem
 
-Deadheat is the two-lane competitive duel in the Spectacle Line. Whenever a task has an objective verification suite (`green` vs `red`) and two competing model attempts, `deadheat` runs or reads the duel, applies optional time handicaps and the five-percent close-call band, salvages loser patches, and tracks thirty-seven series and championship momentum metrics.
+Deadheat is the two-lane competitive duel in the Spectacle Line. Whenever a task has an objective verification suite (`green` vs `red`) and two competing model attempts, `deadheat` runs or reads the duel, applies optional time handicaps and the five-percent close-call band, salvages loser patches, and prints forty-one race, series, and championship readings.
 
 ## Spectacle Line Boundary Matrix
 
@@ -17,7 +17,7 @@ Every tool in the Spectacle Line answers one sharp question over plain local fil
 | Tool | Core Question Answered | Primary Input | Declares a Winner? | Commands |
 | --- | --- | --- | --- | --- |
 | **`stickler`** | Does this Python diff violate six built-in code rules, and how did two model routes judge its borderline lines? | Unified `.diff`, change set, split, collection JSON | Verdict (`accepted` / `sent back`) | `21` |
-| **`deadheat`** | Which of two competing attempts won this task under a pass/fail check, clock, handicap, and 5% close-call band? | Race spec, race, standings, series, championship JSON | **Yes** (single winner or `no result`) | `38` |
+| **`deadheat`** | Which of two competing attempts won this task under a pass/fail check, clock, handicap, and 5% close-call band? | Race spec, race, standings, series, championship JSON | **Yes** (single winner or `no result`) | `44` |
 | **`myriad`** | What open sub-questions, settled findings, ruled-out paths, and `dibs` claims exist across this investigation over time? | Exploration, atlas, lineage JSON | **Never** (survey map only) | `21` |
 | **`paceghost`** | Will this run finish inside its timed budget window, who holds the pace record, and how is the chaser pack distributed? | Run, field, field-day, ladder, rematch, meet JSON | Record holder only (no scheduling) | `27` |
 | **`grandjury`** | Where do multi-model juror panels agree, abstain, dissent, or swing across discrete-choice poll waves, and at what cost? | Poll, prices, sequential `poll-NN.json` wave dirs | Plurality / accord (never grades right/wrong) | `22` |
