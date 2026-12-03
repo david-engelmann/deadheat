@@ -2,53 +2,7 @@
 
 Deadheat races two attempts at the same task, one attempt per model, and decides the winner from the recorded results.
 
-Deadheat is a Rust library with a command line tool of the same name, scoring `24,765` two-lane races per second from a `1188 KiB` standalone binary. It reads recorded race, series, and championship files in JSON, decides each race from the record alone, and prints forty one analytical readings alongside `run`, `adopt`, and `discard`. A local runner can build a race record by running one shell command per attempt, each in its own directory, and taking the suite result, the elapsed time, the token spend, and the patch from what the command leaves behind.
-
-[![ci](https://github.com/david-engelmann/deadheat/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/ci.yml) [![cross-platform](https://github.com/david-engelmann/deadheat/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/cross-platform.yml) [![docs](https://github.com/david-engelmann/deadheat/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/docs.yml) [![MIT license](https://img.shields.io/badge/license-MIT-c25e00.svg)](LICENSE)
-
-```text
-totals
-prime-1, 14 races, 6 wins, 1 losses, 7 no results, 1017000 tokens
-shadow-1, 14 races, 1 wins, 6 losses, 7 no results, 1073200 tokens
-totals, 2 series, 14 races, 2 models
-```
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/deadheat-lockup-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/deadheat-lockup-light.svg">
-    <img alt="deadheat" src="docs/media/deadheat-lockup-light.svg" width="360">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="docs/README.md">Docs</a> ·
-  <a href="docs/GUIDE.md">Guide</a> ·
-  <a href="docs/COOKBOOK.md">Cookbook</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="FORMATS.md">Formats</a> · <a href="docs/COMPARISON.md">Comparison</a> ·
-  <a href="docs/PERFORMANCE.md">Performance</a> ·
-  <a href="docs/FAQ.md">FAQ</a> ·
-  <a href="schemas/">Schemas</a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/deadheat-hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/deadheat-hero-light.svg">
-    <img alt="deadheat hero overview" src="docs/media/deadheat-hero-light.svg" width="880">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/spectacle-arc-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/spectacle-arc-light.svg">
-    <img alt="Spectacle Line ecosystem map" src="docs/media/spectacle-arc-light.svg" width="880">
-  </picture>
-</p>
-
-## Run it
+## 30-second run
 
 Clone the repository, build it, and decide the recorded race in `examples/shadow-wins.json`. The home attempt went red and the shadow attempt went green, so the shadow attempt wins whatever the clock says.
 
@@ -105,6 +59,52 @@ Deadheat is one tool in the Spectacle line. Each tool reads recorded files offli
 - [examples/](examples/README.md) lists the committed records and the output each command prints for them.
 - [FORMATS.md](FORMATS.md) defines the JSON and text input formats.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
+
+Deadheat is a Rust library with a command line tool of the same name, scoring `24,765` two-lane races per second from a `1188 KiB` standalone binary. It reads recorded race, series, and championship files in JSON, decides each race from the record alone, and prints forty one analytical readings alongside `run`, `adopt`, and `discard`. A local runner can build a race record by running one shell command per attempt, each in its own directory, and taking the suite result, the elapsed time, the token spend, and the patch from what the command leaves behind.
+
+[![ci](https://github.com/david-engelmann/deadheat/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/ci.yml) [![cross-platform](https://github.com/david-engelmann/deadheat/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/cross-platform.yml) [![docs](https://github.com/david-engelmann/deadheat/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/docs.yml) [![MIT license](https://img.shields.io/badge/license-MIT-c25e00.svg)](LICENSE)
+
+```text
+totals
+prime-1, 14 races, 6 wins, 1 losses, 7 no results, 1017000 tokens
+shadow-1, 14 races, 1 wins, 6 losses, 7 no results, 1073200 tokens
+totals, 2 series, 14 races, 2 models
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/deadheat-lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/deadheat-lockup-light.svg">
+    <img alt="deadheat" src="docs/media/deadheat-lockup-light.svg" width="360">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/GUIDE.md">Guide</a> ·
+  <a href="docs/COOKBOOK.md">Cookbook</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="FORMATS.md">Formats</a> · <a href="docs/COMPARISON.md">Comparison</a> ·
+  <a href="docs/PERFORMANCE.md">Performance</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="schemas/">Schemas</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/deadheat-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/deadheat-hero-light.svg">
+    <img alt="deadheat hero overview" src="docs/media/deadheat-hero-light.svg" width="880">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/spectacle-arc-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/spectacle-arc-light.svg">
+    <img alt="Spectacle Line ecosystem map" src="docs/media/spectacle-arc-light.svg" width="880">
+  </picture>
+</p>
 
 ## Install
 
