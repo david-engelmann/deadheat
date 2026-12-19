@@ -1,0 +1,199 @@
+{
+ "models": [
+  "tailclash-ash",
+  "tailclash-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "tailclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98101
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "tailclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98124
+    }
+   ],
+   "task": "tailclash drill one race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "tailclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98147
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "tailclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98170
+    }
+   ],
+   "task": "tailclash drill one race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "tailclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98193
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "tailclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98216
+    }
+   ],
+   "task": "tailclash drill one race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "tailclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98239
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "tailclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98262
+    }
+   ],
+   "task": "tailclash drill one race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "tailclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98285
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "tailclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98308
+    }
+   ],
+   "task": "tailclash drill one race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "tailclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98331
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "tailclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98354
+    }
+   ],
+   "task": "tailclash drill one race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "tailclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98377
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "tailclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98400
+    }
+   ],
+   "task": "tailclash drill one race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "tailclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98423
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "tailclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98446
+    }
+   ],
+   "task": "tailclash drill one race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "tailclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 98469
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "tailclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 98492
+    }
+   ],
+   "task": "tailclash drill one race nine"
+  }
+ ],
+ "task": "the constructed tailclash drill one",
+ "wins_target": 5
+}
