@@ -57,6 +57,7 @@ use deadheat::series::{series_report, Series};
 use deadheat::spells::spells_report;
 use deadheat::streaks::streak_report;
 use deadheat::tail::tail_report;
+use deadheat::tailclash::tailclash_report;
 use deadheat::tenure::tenure_report;
 use deadheat::totals::totals_report;
 use deadheat::turns::turns_report;
@@ -2378,5 +2379,49 @@ fn the_crossclash_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-crossclash.txt"))
         .expect("the crossclash golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_tailclash_report_fences_its_fields() {
+    // The Round 46 enrolment. The tailclash report
+    // of the championship example standing whole at
+    // its two lines, the header and the closing, no
+    // section standing for either series, its first
+    // series standing matched and its second closing
+    // longer, its lines carrying no field a break can
+    // forge, the report standing as its golden
+    // stands. It falls under OO-1, the first strike
+    // of its first series standing at two there and
+    // classing it closing longer, under OO-3, its
+    // first series' last reign of four standing as
+    // the first figure there, under OO-4, its first
+    // series' first spell of none standing as the
+    // second figure there, under OO-5, the classes
+    // standing exchanged there, under OO-6, the
+    // sections standing for the closing longer series
+    // there, and under OO-7, its first series'
+    // longest run of two standing as the first figure
+    // there. It stands under OO-2 and OO-8, the last
+    // stands and the longest stands standing at the
+    // first stands at both series there. It fails on
+    // the pre round tree by compile absence, the tailclash
+    // module standing absent there.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = tailclash_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "tailclash",
+            "tailclash, 2 series, 1 closing longer, 0 stand longer, 1 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-tailclash.txt"))
+        .expect("the tailclash golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
