@@ -254,6 +254,10 @@ name = "test_endclash"
 path = "rust/tests/test_endclash.rs"
 
 [[test]]
+name = "test_shorthand"
+path = "rust/tests/test_shorthand.rs"
+
+[[test]]
 name = "test_crosshead"
 path = "rust/tests/test_crosshead.rs"
 
