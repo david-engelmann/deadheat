@@ -665,31 +665,31 @@ fn the_championship_examples_first_series_stands_strike_longer_at_two_and_one() 
 }
 
 #[test]
-fn no_series_standing_in_a_run_stands_stand_longer_or_matched() {
+fn no_series_standing_in_a_single_run_stands_stand_longer_or_matched() {
     // CC-10. The stopping rule census of
     // DH-89 over the enrolled eighty one
-    // series, the series standing in a run
-    // under DH-64, the winner's race wins
-    // standing in a single run over the
-    // decided record, standing at thirteen
-    // series, and no series among them
-    // standing stand longer or matched under
-    // DH-88, every one standing strike
-    // longer. Fails under NN-3, the first
-    // reigns classing five of them stand
-    // longer and two of them matched there.
-    // Fails under NN-4, the first spells
-    // classing two of them stand longer and
-    // three of them matched there. Fails under
-    // NN-5, the exchange classing all thirteen
-    // stand longer there. Passes under NN-1,
-    // NN-2, NN-7, and NN-8, the closing runs,
-    // the first stands, the longest runs, and
-    // the longest stands classing all thirteen
-    // strike longer there. Passes under NN-6,
-    // the census reading the classes alone,
-    // where the sections stand outside the
-    // count.
+    // series, the series whose winner's
+    // race wins stand in a single run over
+    // the decided record, standing at
+    // thirteen series, and no series among
+    // them standing stand longer or
+    // matched under DH-88, every one
+    // standing strike longer. Fails under
+    // NN-3, the first reigns classing five
+    // of them stand longer and two of them
+    // matched there. Fails under NN-4, the
+    // first spells classing two of them
+    // stand longer and three of them
+    // matched there. Fails under NN-5, the
+    // exchange classing all thirteen stand
+    // longer there. Passes under NN-1,
+    // NN-2, NN-7, and NN-8, the closing
+    // runs, the first stands, the longest
+    // runs, and the longest stands
+    // classing all thirteen strike longer
+    // there. Passes under NN-6, the census
+    // reading the classes alone, where the
+    // sections stand outside the count.
     let mut in_a_run = 0;
     let mut stand_longer = 0;
     let mut matched = 0;
