@@ -708,16 +708,15 @@ fn the_championship_examples_first_series_stands_strike_longer_at_two_and_one() 
 }
 
 #[test]
-fn no_series_standing_in_a_run_stands_strike_longer_or_closing_longer() {
+fn no_series_standing_in_a_single_run_stands_strike_longer_or_closing_longer() {
     // PP-10. The stopping rule census of
     // DH-93 over the enrolled eighty five
-    // series, the series standing in a run
-    // under DH-36, the winner's race wins
-    // standing in a single run over the
-    // decided record, standing at thirteen
-    // series, and every one of them
-    // standing matched under DH-92, none
-    // standing strike longer and none
+    // series, the series whose winner's
+    // race wins stand in a single run over
+    // the decided record, standing at
+    // thirteen series, and every one of
+    // them standing matched under DH-92,
+    // none standing strike longer and none
     // closing longer, this round's parting
     // from the clash form, where the
     // carried subset of DH-91 stands
