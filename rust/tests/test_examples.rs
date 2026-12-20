@@ -5324,3 +5324,137 @@ fn every_enrolled_tailclash_golden_matches_the_library_report() {
         assert_eq!(rendered, golden, "{stem}");
     }
 }
+#[test]
+fn the_survey_championship_matches_its_endclash_golden() {
+    // The Round 47 enrolment. The survey championship
+    // under the endclash command standing byte for
+    // byte as its endclash golden stands, at the
+    // closing DH-93's examples entry states, the
+    // command surface and the library surface both
+    // asserted over the same file. It falls under
+    // every variant of the family, the closing moving
+    // under PP-1, PP-2, PP-3, PP-4, PP-5, PP-7, and
+    // PP-8 there and the sections moving under PP-6.
+    let source = examples().join("survey-championship.json");
+    let out = run_ok(&["endclash", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("survey-championship-endclash.txt"));
+    assert_eq!(out, golden);
+    assert!(out.trim_end().ends_with(
+        "endclash, 6 series, 2 strike longer, 3 closing longer, 1 matched, 0 no winner"
+    ));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("survey-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::endclash::endclash_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_league_championship_matches_its_endclash_golden() {
+    // The Round 47 enrolment. The league championship
+    // under the endclash command standing byte for
+    // byte as its endclash golden stands, at the
+    // closing DH-93's examples entry states, the
+    // command surface and the library surface both
+    // asserted over the same file. It falls under
+    // every variant of the family, the league fields
+    // moving under PP-1, PP-2, PP-3, PP-4, PP-7, and
+    // PP-8 there, the sections standing exchanged
+    // under PP-5 where its closing stands as before,
+    // and the sections moving under PP-6.
+    let source = examples().join("league-championship.json");
+    let out = run_ok(&["endclash", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("league-championship-endclash.txt"));
+    assert_eq!(out, golden);
+    assert!(out.trim_end().ends_with(
+        "endclash, 10 series, 3 strike longer, 3 closing longer, 4 matched, 0 no winner"
+    ));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("league-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::endclash::endclash_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn every_enrolled_endclash_golden_matches_the_library_report() {
+    // The Round 47 enrolment. The golden census pin
+    // of the endclash reading, standing over the
+    // thirty eight enrolled championships, each
+    // endclash golden standing byte for byte as the
+    // library report over its championship renders,
+    // and the count of endclash goldens in the
+    // examples directory standing at thirty eight.
+    // It falls under every variant of the family,
+    // each variant moving at least one enrolled
+    // championship's report.
+    let stems = [
+        "championship",
+        "survey-championship",
+        "league-championship",
+        "constructed-closing",
+        "constructed-cluster",
+        "constructed-comeback",
+        "constructed-crossclash",
+        "constructed-crossings",
+        "constructed-deadlock",
+        "constructed-depths",
+        "constructed-distance",
+        "constructed-laststand",
+        "constructed-lead",
+        "constructed-opening",
+        "constructed-peak",
+        "constructed-place",
+        "constructed-rally",
+        "constructed-recovery",
+        "constructed-reigns",
+        "constructed-spells",
+        "constructed-streak",
+        "constructed-tenure",
+        "constructed-turns",
+        "constructed-firststand",
+        "constructed-firststrike",
+        "constructed-firstreign",
+        "constructed-lastreign",
+        "constructed-leadchanges",
+        "constructed-outset",
+        "constructed-tail",
+        "constructed-tailclash",
+        "constructed-crosshead",
+        "constructed-crosstail",
+        "constructed-firstclash",
+        "constructed-lastclash",
+        "constructed-firstspell",
+        "constructed-lastspell",
+        "constructed-endclash",
+    ];
+    let mut count = 0;
+    for entry in std::fs::read_dir(examples()).expect("the examples directory") {
+        let name = entry
+            .expect("an entry")
+            .file_name()
+            .to_string_lossy()
+            .into_owned();
+        if name.ends_with("-endclash.txt") {
+            count += 1;
+        }
+    }
+    assert_eq!(count, 38);
+    for stem in stems {
+        let (championship, defects) = deadheat::championship::load_championship_file(
+            &examples().join(format!("{stem}.json")),
+        );
+        assert_eq!(defects, Vec::<String>::new(), "{stem}");
+        let rendered = deadheat::endclash::endclash_report(&championship.expect("a championship"))
+            .join("\n")
+            + "\n";
+        let golden = read_text(&examples().join(format!("{stem}-endclash.txt")));
+        assert_eq!(rendered, golden, "{stem}");
+    }
+}

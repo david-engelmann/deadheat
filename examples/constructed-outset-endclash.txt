@@ -1,0 +1,15 @@
+endclash
+series 1, the constructed outset drill one
+outset-ash against outset-birch, first to 5 wins
+race 1, outset drill one race one, outset-ash wins
+race 2, outset drill one race two, outset-birch wins
+race 3, outset drill one race three, outset-ash wins
+race 4, outset drill one race four, outset-ash wins
+race 5, outset drill one race five, outset-birch wins
+race 6, outset drill one race six, outset-birch wins
+race 7, outset drill one race seven, outset-ash wins
+race 8, outset drill one race eight, outset-birch wins
+race 9, outset drill one race nine, outset-birch wins
+first strike 1, closing run 2 over the decided record
+series winner, outset-birch, outset-ash 4 race wins, outset-birch 5 race wins, 0 no results
+endclash, 2 series, 0 strike longer, 1 closing longer, 1 matched, 0 no winner

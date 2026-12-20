@@ -1,0 +1,199 @@
+{
+ "models": [
+  "endclash-ash",
+  "endclash-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "endclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101401
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "endclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101424
+    }
+   ],
+   "task": "endclash drill two race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "endclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101447
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "endclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101470
+    }
+   ],
+   "task": "endclash drill two race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "endclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101493
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "endclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101516
+    }
+   ],
+   "task": "endclash drill two race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "endclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101539
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "endclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101562
+    }
+   ],
+   "task": "endclash drill two race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "endclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101585
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "endclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101608
+    }
+   ],
+   "task": "endclash drill two race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "endclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101631
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "endclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101654
+    }
+   ],
+   "task": "endclash drill two race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "endclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101677
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "endclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101700
+    }
+   ],
+   "task": "endclash drill two race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "endclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101723
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "endclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101746
+    }
+   ],
+   "task": "endclash drill two race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "endclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 101769
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "endclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 101792
+    }
+   ],
+   "task": "endclash drill two race nine"
+  }
+ ],
+ "task": "the constructed endclash drill two",
+ "wins_target": 5
+}

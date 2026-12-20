@@ -1,0 +1,26 @@
+distance
+series 1, the constructed endclash drill one
+endclash-ash against endclash-birch, first to 5 wins
+race 1, endclash drill one race one, endclash-birch wins
+race 2, endclash drill one race two, endclash-ash wins
+race 3, endclash drill one race three, endclash-ash wins
+race 4, endclash drill one race four, endclash-ash wins
+race 5, endclash drill one race five, endclash-birch wins
+race 6, endclash drill one race six, endclash-birch wins
+race 7, endclash drill one race seven, endclash-birch wins
+race 8, endclash drill one race eight, endclash-ash wins
+race 9, endclash drill one race nine, endclash-birch wins
+series winner, endclash-birch, endclash-ash 4 race wins, endclash-birch 5 race wins, 0 no results
+series 2, the constructed endclash drill two
+endclash-ash against endclash-birch, first to 5 wins
+race 1, endclash drill two race one, endclash-ash wins
+race 2, endclash drill two race two, endclash-birch wins
+race 3, endclash drill two race three, endclash-ash wins
+race 4, endclash drill two race four, endclash-birch wins
+race 5, endclash drill two race five, endclash-birch wins
+race 6, endclash drill two race six, endclash-birch wins
+race 7, endclash drill two race seven, endclash-ash wins
+race 8, endclash drill two race eight, endclash-ash wins
+race 9, endclash drill two race nine, endclash-ash wins
+series winner, endclash-ash, endclash-ash 5 race wins, endclash-birch 4 race wins, 0 no results
+distance, 2 series, 2 the distance, 0 without reply, 0 in between, 0 no winner
