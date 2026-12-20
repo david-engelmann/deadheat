@@ -234,6 +234,36 @@ fn winner_flags(decided: &[usize], winner: usize) -> Vec<bool> {
     decided.iter().map(|side| *side == winner).collect()
 }
 
+fn lastclash_figures(series: &Series) -> Option<(u64, u64)> {
+    let winner = winner_of(series)?;
+    let decided = decided_record(series);
+    let winner_runs = runs_of(&winner_flags(&decided, winner));
+    let loser_runs = runs_of(&winner_flags(&decided, 1 - winner));
+    let closing_run = *winner_runs.last()?;
+    let last_stand = loser_runs.last().copied().unwrap_or(0);
+    Some((closing_run, last_stand))
+}
+
+fn crossclash_figures(series: &Series) -> Option<(u64, u64)> {
+    let winner = winner_of(series)?;
+    let decided = decided_record(series);
+    let winner_runs = runs_of(&winner_flags(&decided, winner));
+    let loser_runs = runs_of(&winner_flags(&decided, 1 - winner));
+    let first_strike = *winner_runs.first()?;
+    let last_stand = loser_runs.last().copied().unwrap_or(0);
+    Some((first_strike, last_stand))
+}
+
+fn tailclash_figures(series: &Series) -> Option<(u64, u64)> {
+    let winner = winner_of(series)?;
+    let decided = decided_record(series);
+    let winner_runs = runs_of(&winner_flags(&decided, winner));
+    let loser_runs = runs_of(&winner_flags(&decided, 1 - winner));
+    let closing_run = *winner_runs.last()?;
+    let first_stand = loser_runs.first().copied().unwrap_or(0);
+    Some((closing_run, first_stand))
+}
+
 fn read(path: &Path) -> String {
     std::fs::read_to_string(path).expect("a text file")
 }
@@ -446,7 +476,7 @@ fn the_dh_87_falls_census_stands_at_two_series() {
     let mut falls = 0;
     for championship in enrolled() {
         for series in &championship.series {
-            let Some((_, closing_run, last_stand)) = lastclash_class(series) else {
+            let Some((closing_run, last_stand)) = lastclash_figures(series) else {
                 continue;
             };
             if closing_run >= 2 && last_stand > closing_run {
@@ -476,7 +506,7 @@ fn the_dh_89_falls_census_stands_at_one_series() {
     let mut falls = 0;
     for championship in enrolled() {
         for series in &championship.series {
-            let Some((_, first_strike, last_stand)) = crossclash_class(series) else {
+            let Some((first_strike, last_stand)) = crossclash_figures(series) else {
                 continue;
             };
             if first_strike >= 2 && last_stand > first_strike {
@@ -507,7 +537,7 @@ fn the_dh_91_falls_census_stands_at_two_series() {
     let mut falls = 0;
     for championship in enrolled() {
         for series in &championship.series {
-            let Some((_, closing_run, first_stand)) = tailclash_class(series) else {
+            let Some((closing_run, first_stand)) = tailclash_figures(series) else {
                 continue;
             };
             if closing_run >= 2 && first_stand > closing_run {
@@ -569,10 +599,10 @@ fn the_series_standing_alone_under_dh_36_stand_at_twenty_four_with_the_first_sta
     let mut above = 0;
     for championship in enrolled() {
         for series in &championship.series {
-            let Some((_, closing_run, first_stand)) = tailclash_class(series) else {
+            let Some((closing_run, first_stand)) = tailclash_figures(series) else {
                 continue;
             };
-            let Some((_, first_strike, _)) = crossclash_class(series) else {
+            let Some((first_strike, _)) = crossclash_figures(series) else {
                 continue;
             };
             if closing_run == 1 {
@@ -624,7 +654,7 @@ fn a_series_holding_no_winner_stands_in_no_class_and_no_population() {
     let championship = load(&dir);
     let series = &championship.series[0];
     assert_eq!(winner_of(series), None);
-    assert_eq!(lastclash_class(series), None);
-    assert_eq!(crossclash_class(series), None);
-    assert_eq!(tailclash_class(series), None);
+    assert_eq!(lastclash_figures(series), None);
+    assert_eq!(crossclash_figures(series), None);
+    assert_eq!(tailclash_figures(series), None);
 }
