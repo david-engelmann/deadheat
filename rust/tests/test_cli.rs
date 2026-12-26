@@ -2887,9 +2887,9 @@ fn the_standclash_command_prints_the_championship_example_report() {
     let golden =
         std::fs::read_to_string(examples().join("championship-standclash.txt")).expect("a golden");
     assert_eq!(out, golden);
-    assert!(out.trim_end().ends_with(
-        "standclash, 2 series, 0 first longer, 0 last longer, 2 matched, 0 no winner"
-    ));
+    assert!(out
+        .trim_end()
+        .ends_with("standclash, 2 series, 0 first longer, 0 last longer, 2 matched, 0 no winner"));
 }
 
 #[test]

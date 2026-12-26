@@ -5483,9 +5483,9 @@ fn the_survey_championship_matches_its_standclash_golden() {
     let out = run_ok(&["standclash", source.to_str().expect("utf8")]);
     let golden = read_text(&examples().join("survey-championship-standclash.txt"));
     assert_eq!(out, golden);
-    assert!(out.trim_end().ends_with(
-        "standclash, 6 series, 0 first longer, 1 last longer, 5 matched, 0 no winner"
-    ));
+    assert!(out
+        .trim_end()
+        .ends_with("standclash, 6 series, 0 first longer, 1 last longer, 5 matched, 0 no winner"));
     let (championship, defects) = deadheat::championship::load_championship_file(
         &examples().join("survey-championship.json"),
     );
@@ -5520,9 +5520,9 @@ fn the_league_championship_matches_its_standclash_golden() {
     let out = run_ok(&["standclash", source.to_str().expect("utf8")]);
     let golden = read_text(&examples().join("league-championship-standclash.txt"));
     assert_eq!(out, golden);
-    assert!(out.trim_end().ends_with(
-        "standclash, 10 series, 1 first longer, 0 last longer, 9 matched, 0 no winner"
-    ));
+    assert!(out
+        .trim_end()
+        .ends_with("standclash, 10 series, 1 first longer, 0 last longer, 9 matched, 0 no winner"));
     let (championship, defects) = deadheat::championship::load_championship_file(
         &examples().join("league-championship.json"),
     );

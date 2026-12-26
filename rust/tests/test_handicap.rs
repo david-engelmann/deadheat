@@ -1289,12 +1289,11 @@ fn every_standing_golden_still_matches_byte_for_byte() {
             {
                 unadjusted += 1;
             }
-            let rendered =
-                deadheat::standclash::standclash_report(&championship).join("\n") + "\n";
+            let rendered = deadheat::standclash::standclash_report(&championship).join("\n") + "\n";
             assert_eq!(rendered, golden, "{name}");
             continue;
         }
-    // Altered at the Round 47 slice for its named mechanical
+        // Altered at the Round 47 slice for its named mechanical
         // consequence. The endclash examples of DH-93 add thirty
         // eight goldens whose stems name championships rather than a race,
         // so the sweep reads them through the championship loader

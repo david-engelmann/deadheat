@@ -812,7 +812,11 @@ fn a_series_at_a_wins_target_of_one_stands_matched() {
         vec![clear_win("race one", ALPHA, BETA)],
     );
     write_json(&dir, "series.json", &series);
-    write_json(&dir, "championship.json", &championship_json(vec!["series.json"]));
+    write_json(
+        &dir,
+        "championship.json",
+        &championship_json(vec!["series.json"]),
+    );
     let championship = load(&dir);
     assert_eq!(
         standclash_class(&championship.series[0]),
@@ -844,7 +848,11 @@ fn a_series_holding_no_winner_takes_no_class_and_no_section() {
         vec![clear_win("race one", ALPHA, BETA)],
     );
     write_json(&dir, "series.json", &series);
-    write_json(&dir, "championship.json", &championship_json(vec!["series.json"]));
+    write_json(
+        &dir,
+        "championship.json",
+        &championship_json(vec!["series.json"]),
+    );
     let championship = load(&dir);
     assert_eq!(standclash_class(&championship.series[0]), None);
     assert_eq!(
@@ -871,7 +879,10 @@ fn a_championship_holding_no_series_stands_refused_at_the_load() {
     write_json(&dir, "championship.json", &championship_json(vec![]));
     let (championship, defects) = load_championship_file(&dir.join("championship.json"));
     assert!(championship.is_none());
-    assert_eq!(defects, vec!["field series holds no series files".to_string()]);
+    assert_eq!(
+        defects,
+        vec!["field series holds no series files".to_string()]
+    );
 }
 
 #[test]
@@ -943,7 +954,8 @@ fn the_first_longer_stand_at_seventeen_series() {
 }
 
 #[test]
-fn the_enrolled_championships_close_at_seventeen_first_longer_eleven_last_longer_and_fifty_nine_matched() {
+fn the_enrolled_championships_close_at_seventeen_first_longer_eleven_last_longer_and_fifty_nine_matched(
+) {
     // SC-17. The aggregate closing counts of
     // DH-97 over the enrolled eighty seven
     // series, asserting eighty seven series,
