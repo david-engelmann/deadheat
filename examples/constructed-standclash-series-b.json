@@ -1,0 +1,199 @@
+{
+ "models": [
+  "standclash-ash",
+  "standclash-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "standclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104401
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "standclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104424
+    }
+   ],
+   "task": "standclash drill two race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "standclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104447
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "standclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104470
+    }
+   ],
+   "task": "standclash drill two race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "standclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104493
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "standclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104516
+    }
+   ],
+   "task": "standclash drill two race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "standclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104539
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "standclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104562
+    }
+   ],
+   "task": "standclash drill two race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "standclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104585
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "standclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104608
+    }
+   ],
+   "task": "standclash drill two race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "standclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104631
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "standclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104654
+    }
+   ],
+   "task": "standclash drill two race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "standclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104677
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "standclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104700
+    }
+   ],
+   "task": "standclash drill two race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "standclash-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104723
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "standclash-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104746
+    }
+   ],
+   "task": "standclash drill two race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "standclash-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 104769
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "standclash-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 104792
+    }
+   ],
+   "task": "standclash drill two race nine"
+  }
+ ],
+ "task": "the constructed standclash drill two",
+ "wins_target": 5
+}
