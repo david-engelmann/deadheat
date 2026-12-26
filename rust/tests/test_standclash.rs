@@ -992,14 +992,15 @@ fn the_surveys_third_series_section_spans_its_decided_races() {
     // places one through nine, its figure
     // line reading first stand one and last
     // stand three over the decided record.
-    // Fails under RR-1, its closing run of one
+    // Fails under RR-1, its closing run of two
     // standing as the first figure and
-    // classing it matched, its section
-    // standing down. Fails under RR-2, its
+    // classing it last longer, its section
+    // standing, the pin falling at its
+    // figure line alone. Fails under RR-2, its
     // first strike of one standing as the
     // second figure and classing it matched,
     // its section standing down. Fails under
-    // RR-4, its first spell of three standing
+    // RR-4, its first spell of one standing
     // as the second figure and classing it
     // matched, its section standing down.
     // Fails under RR-5, the exchange classing
@@ -1008,7 +1009,7 @@ fn the_surveys_third_series_section_spans_its_decided_races() {
     // standing for the first longer series
     // and this series losing its section.
     // Fails under RR-7, its longest stand of
-    // one standing as the first figure and
+    // three standing as the first figure and
     // classing it matched, its section
     // standing down. Passes under RR-3, its
     // last reign of one standing as the first
