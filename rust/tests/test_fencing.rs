@@ -26,6 +26,7 @@ use deadheat::crosstail::crosstail_report;
 use deadheat::deadlocks::deadlock_report;
 use deadheat::depths::depths_report;
 use deadheat::distances::distance_report;
+use deadheat::standclash::standclash_report;
 use deadheat::endclash::endclash_report;
 use deadheat::firstclash::firstclash_report;
 use deadheat::firstreign::firstreign_report;
@@ -2469,5 +2470,42 @@ fn the_endclash_report_fences_its_fields() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-endclash.txt"))
         .expect("the endclash golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_standclash_report_stands_whole_at_the_championship_example() {
+    // Round 49. The fencing pin over the
+    // championship example, the standclash
+    // report standing whole at its header and
+    // its closing line, two matched over its
+    // two series and no section standing for
+    // either. Fails under RR-1, RR-2, RR-3,
+    // and RR-4, the closing runs, the first
+    // strikes, the last reigns, and the first
+    // spells moving the report there. Passes
+    // under RR-5, the exchange leaving both
+    // series matched. Passes under RR-6, no
+    // series standing first longer for a
+    // section to stand for under either form.
+    // Passes under RR-7 and RR-8, the longest
+    // stands standing at the first stands and
+    // the last stands at both series.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = standclash_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "standclash",
+            "standclash, 2 series, 0 first longer, 0 last longer, 2 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-standclash.txt"))
+        .expect("the standclash golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
