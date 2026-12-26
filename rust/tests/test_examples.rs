@@ -5458,3 +5458,152 @@ fn every_enrolled_endclash_golden_matches_the_library_report() {
         assert_eq!(rendered, golden, "{stem}");
     }
 }
+
+#[test]
+fn the_survey_championship_matches_its_standclash_golden() {
+    // The Round 49 enrolment. The survey
+    // championship under the standclash
+    // command standing byte for byte as its
+    // standclash golden stands, at the closing
+    // DH-97's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under RR-1, RR-2, RR-3, RR-4, RR-5,
+    // RR-6, and RR-7, the closing runs, the
+    // first strikes, the last reigns, the
+    // first spells, the exchange, the sections
+    // standing for the first longer series,
+    // and the longest stands in the first
+    // figures' place moving the rendered
+    // report there. Passes under RR-8, the
+    // longest stands classing the survey
+    // series as their last stands do and the
+    // golden standing as before.
+    let source = examples().join("survey-championship.json");
+    let out = run_ok(&["standclash", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("survey-championship-standclash.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("standclash, 6 series, 0 first longer, 1 last longer, 5 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("survey-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::standclash::standclash_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_league_championship_matches_its_standclash_golden() {
+    // The Round 49 enrolment. The league
+    // championship under the standclash
+    // command standing byte for byte as its
+    // standclash golden stands, at the closing
+    // DH-97's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under RR-1, RR-2, RR-3, RR-4, RR-5,
+    // RR-6, and RR-8, the closing runs, the
+    // first strikes, the last reigns, the
+    // first spells, the exchange, the sections
+    // standing for the first longer series,
+    // and the longest stands in the second
+    // figures' place moving the rendered
+    // report there. Passes under RR-7, the
+    // longest stands classing the league
+    // series as their first stands do and the
+    // golden standing as before.
+    let source = examples().join("league-championship.json");
+    let out = run_ok(&["standclash", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("league-championship-standclash.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("standclash, 10 series, 1 first longer, 0 last longer, 9 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("league-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::standclash::standclash_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_golden_census_covers_thirty_nine_standclash_goldens() {
+    // The Round 49 enrolment. The golden
+    // census over the thirty nine enrolled
+    // stems, the count of standclash goldens
+    // standing at thirty nine, one for each
+    // enrolled championship, the constructed
+    // standclash championship standing last
+    // among them, each golden standing byte
+    // for byte as the standclash command
+    // renders its championship. Fails under
+    // RR-1, RR-2, RR-3, RR-4, RR-5, RR-6,
+    // RR-7, and RR-8, one golden at least
+    // standing apart from the report its
+    // command renders under each of the
+    // eight.
+    let stems = [
+        "championship",
+        "constructed-closing",
+        "constructed-cluster",
+        "constructed-comeback",
+        "constructed-crossclash",
+        "constructed-crosshead",
+        "constructed-crossings",
+        "constructed-crosstail",
+        "constructed-deadlock",
+        "constructed-depths",
+        "constructed-distance",
+        "constructed-endclash",
+        "constructed-firstclash",
+        "constructed-firstreign",
+        "constructed-firstspell",
+        "constructed-firststand",
+        "constructed-firststrike",
+        "constructed-lastclash",
+        "constructed-lastreign",
+        "constructed-lastspell",
+        "constructed-laststand",
+        "constructed-lead",
+        "constructed-leadchanges",
+        "constructed-opening",
+        "constructed-outset",
+        "constructed-peak",
+        "constructed-place",
+        "constructed-rally",
+        "constructed-recovery",
+        "constructed-reigns",
+        "constructed-spells",
+        "constructed-streak",
+        "constructed-tail",
+        "constructed-tailclash",
+        "constructed-tenure",
+        "constructed-turns",
+        "league-championship",
+        "survey-championship",
+        "constructed-standclash",
+    ];
+    assert_eq!(stems.len(), 39);
+    let mut goldens = 0;
+    for entry in std::fs::read_dir(examples()).expect("read examples") {
+        let entry = entry.expect("entry");
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.ends_with("-standclash.txt") {
+            goldens += 1;
+        }
+    }
+    assert_eq!(goldens, 39);
+    for stem in stems {
+        let golden = read_text(&examples().join(format!("{stem}-standclash.txt")));
+        let source = examples().join(format!("{stem}.json"));
+        let out = run_ok(&["standclash", source.to_str().expect("utf8")]);
+        assert_eq!(out, golden, "standclash golden for {stem}");
+    }
+}
