@@ -5749,3 +5749,146 @@ fn the_golden_census_covers_forty_runbalance_goldens() {
         assert_eq!(out, golden, "runbalance golden for {stem}");
     }
 }
+
+#[test]
+fn the_survey_championship_matches_its_reignends_golden() {
+    // The Round 51 enrolment. The survey
+    // championship under the reignends
+    // command standing byte for byte as its
+    // reignends golden stands, at the closing
+    // DH-101's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under TT-1, TT-2, TT-3, TT-4, TT-5,
+    // TT-6, TT-7, and TT-8, the closing runs,
+    // the first spells, the longest reigns,
+    // the longest spells, the exchange, the
+    // sections standing for the first longer
+    // series, the first strikes, and the last
+    // spells moving the rendered report there.
+    let source = examples().join("survey-championship.json");
+    let out = run_ok(&["reignends", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("survey-championship-reignends.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("reignends, 6 series, 0 first longer, 1 last longer, 5 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("survey-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::reignends::reignends_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_league_championship_matches_its_reignends_golden() {
+    // The Round 51 enrolment. The league
+    // championship under the reignends
+    // command standing byte for byte as its
+    // reignends golden stands, at the closing
+    // DH-101's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under TT-1, TT-2, TT-3, TT-4, TT-5,
+    // TT-6, TT-7, and TT-8, the closing runs,
+    // the first spells, the longest reigns,
+    // the longest spells, the exchange, the
+    // sections standing for the first longer
+    // series, the first strikes, and the last
+    // spells moving the rendered report there.
+    let source = examples().join("league-championship.json");
+    let out = run_ok(&["reignends", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("league-championship-reignends.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("reignends, 10 series, 1 first longer, 2 last longer, 7 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("league-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::reignends::reignends_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_golden_census_covers_forty_one_reignends_goldens() {
+    // The Round 51 enrolment. The golden
+    // census over the forty one enrolled
+    // stems, the count of reignends goldens
+    // standing at forty one, one for each
+    // enrolled championship, the constructed
+    // reignends championship standing last
+    // among them, each golden standing byte
+    // for byte as the reignends command
+    // renders its championship. Fails under
+    // TT-1, TT-2, TT-3, TT-4, TT-5, TT-6,
+    // TT-7, and TT-8, one golden at least
+    // standing apart from the report its
+    // command renders under each of the
+    // eight.
+    let stems = [
+        "championship",
+        "constructed-closing",
+        "constructed-cluster",
+        "constructed-comeback",
+        "constructed-crossclash",
+        "constructed-crosshead",
+        "constructed-crossings",
+        "constructed-crosstail",
+        "constructed-deadlock",
+        "constructed-depths",
+        "constructed-distance",
+        "constructed-endclash",
+        "constructed-firstclash",
+        "constructed-firstreign",
+        "constructed-firstspell",
+        "constructed-firststand",
+        "constructed-firststrike",
+        "constructed-lastclash",
+        "constructed-laststand",
+        "constructed-lastreign",
+        "constructed-lastspell",
+        "constructed-lead",
+        "constructed-leadchanges",
+        "constructed-opening",
+        "constructed-outset",
+        "constructed-peak",
+        "constructed-place",
+        "constructed-rally",
+        "constructed-recovery",
+        "constructed-reigns",
+        "constructed-spells",
+        "constructed-streak",
+        "constructed-tail",
+        "constructed-tailclash",
+        "constructed-tenure",
+        "constructed-turns",
+        "league-championship",
+        "survey-championship",
+        "constructed-standclash",
+        "constructed-runbalance",
+        "constructed-reignends",
+    ];
+    assert_eq!(stems.len(), 41);
+    let mut goldens = 0;
+    for entry in std::fs::read_dir(examples()).expect("read examples") {
+        let entry = entry.expect("entry");
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.ends_with("-reignends.txt") {
+            goldens += 1;
+        }
+    }
+    assert_eq!(goldens, 41);
+    for stem in stems {
+        let golden = read_text(&examples().join(format!("{stem}-reignends.txt")));
+        let source = examples().join(format!("{stem}.json"));
+        let out = run_ok(&["reignends", source.to_str().expect("utf8")]);
+        assert_eq!(out, golden, "reignends golden for {stem}");
+    }
+}

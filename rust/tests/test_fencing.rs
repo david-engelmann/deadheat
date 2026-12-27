@@ -52,6 +52,7 @@ use deadheat::races::{
 };
 use deadheat::rallies::rally_report;
 use deadheat::recovery::recovery_report;
+use deadheat::reignends::reignends_report;
 use deadheat::reigns::reigns_report;
 use deadheat::runbalance::runbalance_report;
 use deadheat::seats::attempt_summary;
@@ -2546,5 +2547,43 @@ fn the_runbalance_report_stands_whole_at_the_championship_example() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-runbalance.txt"))
         .expect("the runbalance golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_reignends_report_stands_whole_at_the_championship_example() {
+    // Round 51. The fencing pin over the
+    // championship example, the reignends
+    // report standing whole at its header and
+    // its closing line, two matched over its
+    // two series and no section standing for
+    // either. Fails under TT-1, TT-2, TT-4,
+    // TT-7, and TT-8, the closing runs, the
+    // first spells, the longest spells, the
+    // first strikes, and the last spells
+    // moving the report there. Passes under
+    // TT-3, the longest reigns standing at
+    // the first reigns over both series and
+    // both standing matched there. Passes
+    // under TT-5, matched standing unchanged
+    // under the exchange. Passes under TT-6,
+    // no series standing first longer for a
+    // section to stand for.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = reignends_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "reignends",
+            "reignends, 2 series, 0 first longer, 0 last longer, 2 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-reignends.txt"))
+        .expect("the reignends golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
