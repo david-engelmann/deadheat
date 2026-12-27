@@ -1,0 +1,199 @@
+{
+ "models": [
+  "runbalance-ash",
+  "runbalance-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "runbalance-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107401
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "runbalance-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107424
+    }
+   ],
+   "task": "runbalance drill two race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "runbalance-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107447
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "runbalance-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107470
+    }
+   ],
+   "task": "runbalance drill two race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "runbalance-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107493
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "runbalance-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107516
+    }
+   ],
+   "task": "runbalance drill two race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "runbalance-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107539
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "runbalance-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107562
+    }
+   ],
+   "task": "runbalance drill two race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "runbalance-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107585
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "runbalance-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107608
+    }
+   ],
+   "task": "runbalance drill two race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "runbalance-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107631
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "runbalance-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107654
+    }
+   ],
+   "task": "runbalance drill two race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "runbalance-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107677
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "runbalance-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107700
+    }
+   ],
+   "task": "runbalance drill two race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "runbalance-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107723
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "runbalance-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107746
+    }
+   ],
+   "task": "runbalance drill two race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "runbalance-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 107769
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "runbalance-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 107792
+    }
+   ],
+   "task": "runbalance drill two race nine"
+  }
+ ],
+ "task": "the constructed runbalance drill two",
+ "wins_target": 5
+}
