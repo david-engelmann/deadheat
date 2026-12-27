@@ -1,0 +1,14 @@
+reignends
+series 1, the constructed reignends drill one
+reignends-ash against reignends-birch, first to 5 wins
+race 1, reignends drill one race one, reignends-birch wins
+race 2, reignends drill one race two, reignends-ash wins
+race 3, reignends drill one race three, reignends-birch wins
+race 4, reignends drill one race four, reignends-birch wins
+race 5, reignends drill one race five, reignends-ash wins
+race 6, reignends drill one race six, reignends-ash wins
+race 7, reignends drill one race seven, reignends-birch wins
+race 8, reignends drill one race eight, reignends-birch wins
+first reign 1, last reign 2 over the decided record
+series winner, reignends-birch, reignends-ash 3 race wins, reignends-birch 5 race wins, 0 no results
+reignends, 2 series, 1 first longer, 1 last longer, 0 matched, 0 no winner
