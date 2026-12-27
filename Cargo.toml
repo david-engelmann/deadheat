@@ -258,6 +258,10 @@ name = "test_standclash"
 path = "rust/tests/test_standclash.rs"
 
 [[test]]
+name = "test_runbalance"
+path = "rust/tests/test_runbalance.rs"
+
+[[test]]
 name = "test_shorthand"
 path = "rust/tests/test_shorthand.rs"
 

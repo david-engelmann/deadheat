@@ -5607,3 +5607,145 @@ fn the_golden_census_covers_thirty_nine_standclash_goldens() {
         assert_eq!(out, golden, "standclash golden for {stem}");
     }
 }
+
+#[test]
+fn the_survey_championship_matches_its_runbalance_golden() {
+    // The Round 50 enrolment. The survey
+    // championship under the runbalance
+    // command standing byte for byte as its
+    // runbalance golden stands, at the closing
+    // DH-99's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under SS-1, SS-2, SS-3, SS-4, SS-5,
+    // SS-6, SS-7, and SS-8, the closing runs,
+    // the first strikes, the last reigns, the
+    // first spells, the exchange, the sections
+    // standing for the streak longer series,
+    // the longest reigns, and the longest
+    // spells moving the rendered report there.
+    let source = examples().join("survey-championship.json");
+    let out = run_ok(&["runbalance", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("survey-championship-runbalance.txt"));
+    assert_eq!(out, golden);
+    assert!(out.trim_end().ends_with(
+        "runbalance, 6 series, 4 streak longer, 1 cluster longer, 1 matched, 0 no winner"
+    ));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("survey-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::runbalance::runbalance_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_league_championship_matches_its_runbalance_golden() {
+    // The Round 50 enrolment. The league
+    // championship under the runbalance
+    // command standing byte for byte as its
+    // runbalance golden stands, at the closing
+    // DH-99's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under SS-1, SS-2, SS-3, SS-4, SS-5,
+    // SS-6, SS-7, and SS-8, the closing runs,
+    // the first strikes, the last reigns, the
+    // first spells, the exchange, the sections
+    // standing for the streak longer series,
+    // the longest reigns, and the longest
+    // spells moving the rendered report there.
+    let source = examples().join("league-championship.json");
+    let out = run_ok(&["runbalance", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("league-championship-runbalance.txt"));
+    assert_eq!(out, golden);
+    assert!(out.trim_end().ends_with(
+        "runbalance, 10 series, 8 streak longer, 0 cluster longer, 2 matched, 0 no winner"
+    ));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("league-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::runbalance::runbalance_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_golden_census_covers_forty_runbalance_goldens() {
+    // The Round 50 enrolment. The golden
+    // census over the forty enrolled
+    // stems, the count of runbalance goldens
+    // standing at forty, one for each
+    // enrolled championship, the constructed
+    // runbalance championship standing last
+    // among them, each golden standing byte
+    // for byte as the runbalance command
+    // renders its championship. Fails under
+    // SS-1, SS-2, SS-3, SS-4, SS-5, SS-6,
+    // SS-7, and SS-8, one golden at least
+    // standing apart from the report its
+    // command renders under each of the
+    // eight.
+    let stems = [
+        "championship",
+        "constructed-closing",
+        "constructed-cluster",
+        "constructed-comeback",
+        "constructed-crossclash",
+        "constructed-crosshead",
+        "constructed-crossings",
+        "constructed-crosstail",
+        "constructed-deadlock",
+        "constructed-depths",
+        "constructed-distance",
+        "constructed-endclash",
+        "constructed-firstclash",
+        "constructed-firstreign",
+        "constructed-firstspell",
+        "constructed-firststand",
+        "constructed-firststrike",
+        "constructed-lastclash",
+        "constructed-laststand",
+        "constructed-lastreign",
+        "constructed-lastspell",
+        "constructed-lead",
+        "constructed-leadchanges",
+        "constructed-opening",
+        "constructed-outset",
+        "constructed-peak",
+        "constructed-place",
+        "constructed-rally",
+        "constructed-recovery",
+        "constructed-reigns",
+        "constructed-spells",
+        "constructed-streak",
+        "constructed-tail",
+        "constructed-tailclash",
+        "constructed-tenure",
+        "constructed-turns",
+        "league-championship",
+        "survey-championship",
+        "constructed-standclash",
+        "constructed-runbalance",
+    ];
+    assert_eq!(stems.len(), 40);
+    let mut goldens = 0;
+    for entry in std::fs::read_dir(examples()).expect("read examples") {
+        let entry = entry.expect("entry");
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.ends_with("-runbalance.txt") {
+            goldens += 1;
+        }
+    }
+    assert_eq!(goldens, 40);
+    for stem in stems {
+        let golden = read_text(&examples().join(format!("{stem}-runbalance.txt")));
+        let source = examples().join(format!("{stem}.json"));
+        let out = run_ok(&["runbalance", source.to_str().expect("utf8")]);
+        assert_eq!(out, golden, "runbalance golden for {stem}");
+    }
+}
