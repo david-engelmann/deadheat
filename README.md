@@ -2,7 +2,7 @@
 
 Deadheat races two attempts at the same task, one attempt per model, and decides the winner from the recorded results.
 
-Deadheat is a Rust library with a command line tool of the same name, scoring `24,765` two-lane races per second from a `1188 KiB` standalone binary. It reads recorded race, series, and championship files in JSON, decides each race from the record alone, and prints forty four analytical readings alongside `run`, `adopt`, and `discard`. A local runner can build a race record by running one shell command per attempt, each in its own directory, and taking the suite result, the elapsed time, the token spend, and the patch from what the command leaves behind.
+Deadheat is a Rust library with a command line tool of the same name, scoring `24,765` two-lane races per second from a `1188 KiB` standalone binary. It reads recorded race, series, and championship files in JSON, decides each race from the record alone, and prints forty five analytical readings alongside `run`, `adopt`, and `discard`. A local runner can build a race record by running one shell command per attempt, each in its own directory, and taking the suite result, the elapsed time, the token spend, and the patch from what the command leaves behind.
 
 [![ci](https://github.com/david-engelmann/deadheat/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/ci.yml) [![cross-platform](https://github.com/david-engelmann/deadheat/actions/workflows/cross-platform.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/cross-platform.yml) [![docs](https://github.com/david-engelmann/deadheat/actions/workflows/docs.yml/badge.svg)](https://github.com/david-engelmann/deadheat/actions/workflows/docs.yml) [![MIT license](https://img.shields.io/badge/license-MIT-c25e00.svg)](LICENSE)
 
@@ -851,6 +851,17 @@ deadheat standclash examples/championship.json
 ```text
 standclash
 standclash, 2 series, 0 first longer, 0 last longer, 2 matched, 0 no winner
+```
+
+The runbalance command reads a championship file and reports the series that stood cluster longer, whose longest stand stood above its longest run over the decided record, standing the decided races of each beside the longest run and the longest stand of the series and its race split.
+
+```sh
+deadheat runbalance examples/championship.json
+```
+
+```text
+runbalance
+runbalance, 2 series, 2 streak longer, 0 cluster longer, 0 matched, 0 no winner
 ```
 
 The standings command prints the standings table held in a standings file. The adopt command writes the losing attempt patch into a patches folder and the discard command removes it.
