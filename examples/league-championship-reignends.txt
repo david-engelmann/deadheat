@@ -1,0 +1,21 @@
+reignends
+series 2, the constructed league series, apex-1 against crest-1
+apex-1 against crest-1, first to 4 wins
+race 1, league race one, apex-1 wins
+race 2, league race two, crest-1 wins
+race 3, league race three, crest-1 wins
+race 4, league race four, apex-1 wins
+race 5, league race five, apex-1 wins
+race 6, league race six, apex-1 wins
+first reign 1, last reign 2 over the decided record
+series winner, apex-1, apex-1 4 race wins, crest-1 2 race wins, 0 no results
+series 9, the constructed league series, crest-1 against ember-1
+crest-1 against ember-1, first to 4 wins
+race 1, league race one, crest-1 wins
+race 2, league race two, ember-1 wins
+race 3, league race three, crest-1 wins
+race 4, league race four, crest-1 wins
+race 5, league race five, crest-1 wins
+first reign 1, last reign 3 over the decided record
+series winner, crest-1, crest-1 4 race wins, ember-1 1 race wins, 0 no results
+reignends, 10 series, 1 first longer, 2 last longer, 7 matched, 0 no winner
