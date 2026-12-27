@@ -262,6 +262,10 @@ name = "test_runbalance"
 path = "rust/tests/test_runbalance.rs"
 
 [[test]]
+name = "test_reignends"
+path = "rust/tests/test_reignends.rs"
+
+[[test]]
 name = "test_shorthand"
 path = "rust/tests/test_shorthand.rs"
 

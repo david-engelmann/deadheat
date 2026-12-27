@@ -1,0 +1,178 @@
+{
+ "models": [
+  "reignends-ash",
+  "reignends-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "reignends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108101
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "reignends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108124
+    }
+   ],
+   "task": "reignends drill one race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "reignends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108147
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "reignends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108170
+    }
+   ],
+   "task": "reignends drill one race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "reignends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108193
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "reignends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108216
+    }
+   ],
+   "task": "reignends drill one race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "reignends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108239
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "reignends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108262
+    }
+   ],
+   "task": "reignends drill one race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "reignends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108285
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "reignends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108308
+    }
+   ],
+   "task": "reignends drill one race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "reignends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108331
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "reignends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108354
+    }
+   ],
+   "task": "reignends drill one race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "reignends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108377
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "reignends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108400
+    }
+   ],
+   "task": "reignends drill one race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "reignends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 108423
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "reignends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 108446
+    }
+   ],
+   "task": "reignends drill one race eight"
+  }
+ ],
+ "task": "the constructed reignends drill one",
+ "wins_target": 5
+}
