@@ -1,0 +1,28 @@
+reigns
+series 1, the constructed runbalance drill one
+runbalance-ash against runbalance-birch, first to 5 wins
+race 1, runbalance drill one race one, runbalance-birch wins
+race 2, runbalance drill one race two, runbalance-birch wins
+race 3, runbalance drill one race three, runbalance-ash wins
+race 4, runbalance drill one race four, runbalance-ash wins
+race 5, runbalance drill one race five, runbalance-ash wins
+race 6, runbalance drill one race six, runbalance-birch wins
+race 7, runbalance drill one race seven, runbalance-birch wins
+race 8, runbalance drill one race eight, runbalance-ash wins
+race 9, runbalance drill one race nine, runbalance-birch wins
+longest reign 3, front count 5 over the decided record
+series winner, runbalance-birch, runbalance-ash 4 race wins, runbalance-birch 5 race wins, 0 no results
+series 2, the constructed runbalance drill two
+runbalance-ash against runbalance-birch, first to 5 wins
+race 1, runbalance drill two race one, runbalance-ash wins
+race 2, runbalance drill two race two, runbalance-ash wins
+race 3, runbalance drill two race three, runbalance-birch wins
+race 4, runbalance drill two race four, runbalance-birch wins
+race 5, runbalance drill two race five, runbalance-ash wins
+race 6, runbalance drill two race six, runbalance-birch wins
+race 7, runbalance drill two race seven, runbalance-birch wins
+race 8, runbalance drill two race eight, runbalance-ash wins
+race 9, runbalance drill two race nine, runbalance-ash wins
+longest reign 3, front count 5 over the decided record
+series winner, runbalance-ash, runbalance-ash 5 race wins, runbalance-birch 4 race wins, 0 no results
+reigns, 2 series, 0 unbroken, 2 broken, 0 no winner

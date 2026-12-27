@@ -1,0 +1,15 @@
+runbalance
+series 1, the constructed runbalance drill one
+runbalance-ash against runbalance-birch, first to 5 wins
+race 1, runbalance drill one race one, runbalance-birch wins
+race 2, runbalance drill one race two, runbalance-birch wins
+race 3, runbalance drill one race three, runbalance-ash wins
+race 4, runbalance drill one race four, runbalance-ash wins
+race 5, runbalance drill one race five, runbalance-ash wins
+race 6, runbalance drill one race six, runbalance-birch wins
+race 7, runbalance drill one race seven, runbalance-birch wins
+race 8, runbalance drill one race eight, runbalance-ash wins
+race 9, runbalance drill one race nine, runbalance-birch wins
+longest run 2, longest stand 3 over the decided record
+series winner, runbalance-birch, runbalance-ash 4 race wins, runbalance-birch 5 race wins, 0 no results
+runbalance, 2 series, 0 streak longer, 1 cluster longer, 1 matched, 0 no winner

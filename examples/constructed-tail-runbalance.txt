@@ -1,0 +1,2 @@
+runbalance
+runbalance, 2 series, 1 streak longer, 0 cluster longer, 1 matched, 0 no winner
