@@ -266,6 +266,10 @@ name = "test_reignends"
 path = "rust/tests/test_reignends.rs"
 
 [[test]]
+name = "test_spellends"
+path = "rust/tests/test_spellends.rs"
+
+[[test]]
 name = "test_shorthand"
 path = "rust/tests/test_shorthand.rs"
 
