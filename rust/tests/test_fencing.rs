@@ -57,6 +57,7 @@ use deadheat::reigns::reigns_report;
 use deadheat::runbalance::runbalance_report;
 use deadheat::seats::attempt_summary;
 use deadheat::series::{series_report, Series};
+use deadheat::spellends::spellends_report;
 use deadheat::spells::spells_report;
 use deadheat::standclash::standclash_report;
 use deadheat::streaks::streak_report;
@@ -2585,5 +2586,43 @@ fn the_reignends_report_stands_whole_at_the_championship_example() {
     );
     let golden = std::fs::read_to_string(root.join("examples").join("championship-reignends.txt"))
         .expect("the reignends golden");
+    assert_eq!(lines.join("\n") + "\n", golden);
+}
+
+#[test]
+fn the_spellends_report_stands_whole_at_the_championship_example() {
+    // Round 52. The fencing pin over the
+    // championship example, the spellends
+    // report standing whole at its header and
+    // its closing line, two matched over its
+    // two series and no section standing for
+    // either. Fails under UU-1, UU-2, UU-4,
+    // UU-7, and UU-8, the closing runs, the
+    // first reigns, the longest reigns, the
+    // first strikes, and the last reigns
+    // moving the report there. Passes under
+    // UU-3, the longest spells standing at
+    // none over both series as their first
+    // spells do. Passes under UU-5, matched
+    // standing unchanged under the exchange.
+    // Passes under UU-6, no series standing
+    // first longer for a section to stand
+    // for.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &root.join("examples").join("championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let lines = spellends_report(&championship.expect("a championship"));
+    assert_no_forgery(&lines);
+    assert_eq!(
+        lines,
+        vec![
+            "spellends",
+            "spellends, 2 series, 0 first longer, 0 last longer, 2 matched, 0 no winner",
+        ]
+    );
+    let golden = std::fs::read_to_string(root.join("examples").join("championship-spellends.txt"))
+        .expect("the spellends golden");
     assert_eq!(lines.join("\n") + "\n", golden);
 }
