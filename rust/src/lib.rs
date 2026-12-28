@@ -56,6 +56,7 @@ pub mod scan;
 pub mod seats;
 pub mod series;
 pub mod specs;
+pub mod spellends;
 pub mod spells;
 pub mod standclash;
 pub mod streaks;

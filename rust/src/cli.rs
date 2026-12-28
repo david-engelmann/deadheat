@@ -54,6 +54,7 @@ use crate::reignends::reignends_report;
 use crate::reigns::reigns_report;
 use crate::runbalance::runbalance_report;
 use crate::series::{load_series_file, series_report};
+use crate::spellends::spellends_report;
 use crate::spells::spells_report;
 use crate::standclash::standclash_report;
 use crate::streaks::streak_report;
@@ -394,7 +395,7 @@ fn spec_max_invocation(spec: &ParserSpec) -> usize {
 
 fn top_spec() -> ParserSpec {
     let mut commands = action(
-        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash,crossclash,tailclash,endclash,standclash,runbalance,reignends}",
+        "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash,crossclash,tailclash,endclash,standclash,runbalance,reignends,spellends}",
         None,
     );
     commands.subactions = vec![
@@ -585,16 +586,20 @@ fn top_spec() -> ParserSpec {
             "reignends",
             Some("print the reignends report for one championship file"),
         ),
+        action(
+            "spellends",
+            Some("print the spellends report for one championship file"),
+        ),
     ];
     let mut spec = ParserSpec {
         prog: "deadheat",
         description: Some("Race two attempts at one task and keep the standings."),
         opt_usage: "[-h]",
         pos_usage:
-            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash,crossclash,tailclash,endclash,standclash,runbalance,reignends} ...",
+            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash,crossclash,tailclash,endclash,standclash,runbalance,reignends,spellends} ...",
         opt_parts: vec!["[-h]"],
         pos_parts: vec![
-            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash,crossclash,tailclash,endclash,standclash,runbalance,reignends}",
+            "{race,adopt,discard,standings,closecall,series,championship,flip,totals,pairing,comeback,distance,run,rally,deadlock,streak,cluster,closing,opening,turns,lead,crossings,tenure,depths,spells,reigns,place,peak,recovery,laststand,firststand,firststrike,firstreign,lastreign,leadchanges,outset,tail,crosshead,crosstail,firstspell,lastspell,firstclash,lastclash,crossclash,tailclash,endclash,standclash,runbalance,reignends,spellends}",
             "...",
         ],
         positionals: vec![commands],
@@ -999,6 +1004,14 @@ fn sub_spec(command: &str) -> ParserSpec {
         ),
         "runbalance" => (
             "deadheat runbalance",
+            vec![action("file", None)],
+            vec![help_action()],
+            "[-h]",
+            "file",
+            vec!["file"],
+        ),
+        "spellends" => (
+            "deadheat spellends",
             vec![action("file", None)],
             vec![help_action()],
             "[-h]",
@@ -1450,7 +1463,7 @@ fn is_help_token(text: &PText, has_standings: bool) -> bool {
     false
 }
 
-const COMMANDS: [&str; 49] = [
+const COMMANDS: [&str; 50] = [
     "race",
     "adopt",
     "discard",
@@ -1500,6 +1513,7 @@ const COMMANDS: [&str; 49] = [
     "standclash",
     "runbalance",
     "reignends",
+    "spellends",
 ];
 
 /// Run the command line over the given arguments at the given
@@ -1575,7 +1589,7 @@ fn invalid_choice(spec: &ParserSpec, columns: usize, value: &PText) -> Outcome {
         spec,
         columns,
         &format!(
-            "argument command: invalid choice: {} (choose from 'race', 'adopt', 'discard', 'standings', 'closecall', 'series', 'championship', 'flip', 'totals', 'pairing', 'comeback', 'distance', 'run', 'rally', 'deadlock', 'streak', 'cluster', 'closing', 'opening', 'turns', 'lead', 'crossings', 'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash', 'crossclash', 'tailclash', 'endclash', 'standclash', 'runbalance', 'reignends')",
+            "argument command: invalid choice: {} (choose from 'race', 'adopt', 'discard', 'standings', 'closecall', 'series', 'championship', 'flip', 'totals', 'pairing', 'comeback', 'distance', 'run', 'rally', 'deadlock', 'streak', 'cluster', 'closing', 'opening', 'turns', 'lead', 'crossings', 'tenure', 'depths', 'spells', 'reigns', 'place', 'peak', 'recovery', 'laststand', 'firststand', 'firststrike', 'firstreign', 'lastreign', 'leadchanges', 'outset', 'tail', 'crosshead', 'crosstail', 'firstspell', 'lastspell', 'firstclash', 'lastclash', 'crossclash', 'tailclash', 'endclash', 'standclash', 'runbalance', 'reignends', 'spellends')",
             py_repr(value)
         ),
     )
@@ -1777,6 +1791,7 @@ fn run_subcommand(
         "standclash" => command_standclash(&values[0]),
         "runbalance" => command_runbalance(&values[0]),
         "reignends" => command_reignends(&values[0]),
+        "spellends" => command_spellends(&values[0]),
         _ => unreachable!("a known command"),
     }
 }
@@ -2212,6 +2227,17 @@ fn command_reignends(file: &PText) -> Outcome {
     }
     Outcome::plain(
         reignends_report(&championship.expect("a clean championship")),
+        0,
+    )
+}
+
+fn command_spellends(file: &PText) -> Outcome {
+    let (championship, defects) = load_championship_file(&path_from_arg(file));
+    if !defects.is_empty() {
+        return print_defects("invalid championship file", defects);
+    }
+    Outcome::plain(
+        spellends_report(&championship.expect("a clean championship")),
         0,
     )
 }
