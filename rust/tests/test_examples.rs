@@ -5892,3 +5892,154 @@ fn the_golden_census_covers_forty_one_reignends_goldens() {
         assert_eq!(out, golden, "reignends golden for {stem}");
     }
 }
+
+#[test]
+fn the_survey_championship_matches_its_spellends_golden() {
+    // The Round 52 enrolment. The survey
+    // championship under the spellends
+    // command standing byte for byte as its
+    // spellends golden stands, at the closing
+    // DH-103's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under UU-1, UU-2, UU-4, UU-7, and UU-8,
+    // the closing runs, the first reigns, the
+    // longest reigns, the first strikes, and
+    // the last reigns moving the rendered
+    // report there. Passes under UU-3, the
+    // longest spells standing at the first
+    // spells over the survey six. Passes
+    // under UU-5, matched standing unchanged
+    // under the exchange. Passes under UU-6,
+    // no series standing first longer for a
+    // section to stand for.
+    let source = examples().join("survey-championship.json");
+    let out = run_ok(&["spellends", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("survey-championship-spellends.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("spellends, 6 series, 0 first longer, 0 last longer, 6 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("survey-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::spellends::spellends_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_league_championship_matches_its_spellends_golden() {
+    // The Round 52 enrolment. The league
+    // championship under the spellends
+    // command standing byte for byte as its
+    // spellends golden stands, at the closing
+    // DH-103's examples entry states, the
+    // command surface and the library surface
+    // both asserted over the same file. Fails
+    // under UU-1, UU-2, UU-4, UU-5, UU-6,
+    // UU-7, and UU-8, the closing runs, the
+    // first reigns, the longest reigns, the
+    // exchange, the sections standing for the
+    // first longer series, the first strikes,
+    // and the last reigns moving the rendered
+    // report there. Passes under UU-3, the
+    // longest spells standing at the first
+    // spells over the league ten and no
+    // section standing either way.
+    let source = examples().join("league-championship.json");
+    let out = run_ok(&["spellends", source.to_str().expect("utf8")]);
+    let golden = read_text(&examples().join("league-championship-spellends.txt"));
+    assert_eq!(out, golden);
+    assert!(out
+        .trim_end()
+        .ends_with("spellends, 10 series, 1 first longer, 0 last longer, 9 matched, 0 no winner"));
+    let (championship, defects) = deadheat::championship::load_championship_file(
+        &examples().join("league-championship.json"),
+    );
+    assert_eq!(defects, Vec::<String>::new());
+    let rendered = deadheat::spellends::spellends_report(&championship.expect("a championship"))
+        .join("\n")
+        + "\n";
+    assert_eq!(rendered, golden);
+}
+
+#[test]
+fn the_golden_census_covers_forty_two_spellends_goldens() {
+    // The Round 52 enrolment. The golden
+    // census over the forty two enrolled
+    // stems, the count of spellends goldens
+    // standing at forty two, one for each
+    // enrolled championship, the constructed
+    // spellends championship standing last
+    // among them, each golden standing byte
+    // for byte as the spellends command
+    // renders its championship. Fails under
+    // UU-1, UU-2, UU-3, UU-4, UU-5, UU-6,
+    // UU-7, and UU-8, one golden at least
+    // standing apart from the report its
+    // command renders under each of the
+    // eight.
+    let stems = [
+        "championship",
+        "constructed-closing",
+        "constructed-cluster",
+        "constructed-comeback",
+        "constructed-crossclash",
+        "constructed-crosshead",
+        "constructed-crossings",
+        "constructed-crosstail",
+        "constructed-deadlock",
+        "constructed-depths",
+        "constructed-distance",
+        "constructed-endclash",
+        "constructed-firstclash",
+        "constructed-firstreign",
+        "constructed-firstspell",
+        "constructed-firststand",
+        "constructed-firststrike",
+        "constructed-lastclash",
+        "constructed-laststand",
+        "constructed-lastreign",
+        "constructed-lastspell",
+        "constructed-lead",
+        "constructed-leadchanges",
+        "constructed-opening",
+        "constructed-outset",
+        "constructed-peak",
+        "constructed-place",
+        "constructed-rally",
+        "constructed-recovery",
+        "constructed-reigns",
+        "constructed-spells",
+        "constructed-streak",
+        "constructed-tail",
+        "constructed-tailclash",
+        "constructed-tenure",
+        "constructed-turns",
+        "league-championship",
+        "survey-championship",
+        "constructed-standclash",
+        "constructed-runbalance",
+        "constructed-reignends",
+        "constructed-spellends",
+    ];
+    assert_eq!(stems.len(), 42);
+    let mut goldens = 0;
+    for entry in std::fs::read_dir(examples()).expect("read examples") {
+        let entry = entry.expect("entry");
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.ends_with("-spellends.txt") {
+            goldens += 1;
+        }
+    }
+    assert_eq!(goldens, 42);
+    for stem in stems {
+        let golden = read_text(&examples().join(format!("{stem}-spellends.txt")));
+        let source = examples().join(format!("{stem}.json"));
+        let out = run_ok(&["spellends", source.to_str().expect("utf8")]);
+        assert_eq!(out, golden, "spellends golden for {stem}");
+    }
+}
