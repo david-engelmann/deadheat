@@ -1,0 +1,241 @@
+{
+ "models": [
+  "spellends-ash",
+  "spellends-birch"
+ ],
+ "races": [
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "spellends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109101
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "spellends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109124
+    }
+   ],
+   "task": "spellends drill one race one"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "spellends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109147
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "spellends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109170
+    }
+   ],
+   "task": "spellends drill one race two"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "spellends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109193
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "spellends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109216
+    }
+   ],
+   "task": "spellends drill one race three"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "spellends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109239
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "spellends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109262
+    }
+   ],
+   "task": "spellends drill one race four"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "spellends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109285
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "spellends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109308
+    }
+   ],
+   "task": "spellends drill one race five"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "spellends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109331
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "spellends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109354
+    }
+   ],
+   "task": "spellends drill one race six"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "spellends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109377
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 130.0,
+     "model": "spellends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109400
+    }
+   ],
+   "task": "spellends drill one race seven"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 100.0,
+     "model": "spellends-ash",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109423
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 140.0,
+     "model": "spellends-birch",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109446
+    }
+   ],
+   "task": "spellends drill one race eight"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "spellends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109469
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "spellends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109492
+    }
+   ],
+   "task": "spellends drill one race nine"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 140.0,
+     "model": "spellends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109515
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "spellends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109538
+    }
+   ],
+   "task": "spellends drill one race ten"
+  },
+  {
+   "attempts": [
+    {
+     "environment": "lane one",
+     "finished_at": 130.0,
+     "model": "spellends-ash",
+     "patch": "loser diff",
+     "result": "red",
+     "tokens": 109561
+    },
+    {
+     "environment": "lane two",
+     "finished_at": 100.0,
+     "model": "spellends-birch",
+     "patch": "winner diff",
+     "result": "green",
+     "tokens": 109584
+    }
+   ],
+   "task": "spellends drill one race eleven"
+  }
+ ],
+ "task": "the constructed spellends drill one",
+ "wins_target": 6
+}
