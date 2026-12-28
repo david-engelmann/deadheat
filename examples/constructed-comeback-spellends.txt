@@ -1,0 +1,2 @@
+spellends
+spellends, 1 series, 0 first longer, 0 last longer, 1 matched, 0 no winner

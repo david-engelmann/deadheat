@@ -1,0 +1,17 @@
+spellends
+series 2, the constructed spellends drill two
+spellends-ash against spellends-birch, first to 6 wins
+race 1, spellends drill two race one, spellends-birch wins
+race 2, spellends drill two race two, spellends-ash wins
+race 3, spellends drill two race three, spellends-birch wins
+race 4, spellends drill two race four, spellends-birch wins
+race 5, spellends drill two race five, spellends-ash wins
+race 6, spellends drill two race six, spellends-ash wins
+race 7, spellends drill two race seven, spellends-birch wins
+race 8, spellends drill two race eight, spellends-birch wins
+race 9, spellends drill two race nine, spellends-ash wins
+race 10, spellends drill two race ten, spellends-ash wins
+race 11, spellends drill two race eleven, spellends-ash wins
+first spell 1, last spell 3 over the decided record
+series winner, spellends-ash, spellends-ash 6 race wins, spellends-birch 5 race wins, 0 no results
+spellends, 2 series, 0 first longer, 1 last longer, 1 matched, 0 no winner
